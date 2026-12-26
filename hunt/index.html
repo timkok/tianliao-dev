@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<meta name="description" content="在地图上画个圈，带孩子玩一场户外寻宝。Draw a loop for a family scavenger hunt.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://photon.komoot.io; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>圈圈寻宝 · LoopQuest</title>
+<link rel="icon" href="fox.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="shell">
+<header>
+  <div class="brand"><img alt="" src="fox.svg" width="42" height="42"><strong id="wordmark">圈圈寻宝</strong><b id="brandAlt">LoopQuest</b></div>
+  <nav><button id="resume" data-act="resume" hidden></button><button id="language" data-act="lang">EN</button><button id="guide" data-act="guide"></button></nav>
+</header>
+<main id="layout">
+  <section id="atlas" aria-label="Map">
+    <div id="surface" tabindex="0" role="application" aria-label="寻宝地图 · Map">
+      <div id="raster"></div><canvas id="terrain"></canvas>
+      <svg id="loops" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="pins"></div>
+    </div>
+    <div id="mapui">
+      <div id="searchWrap">
+        <form id="search"><span id="searchicon"></span><input type="search" autocomplete="off" maxlength="150" id="query"><button id="go"></button></form>
+        <button data-act="gps" id="gps"></button>
+        <div id="results" hidden></div>
+      </div>
+      <div class="plusbox"><button data-act="plus" aria-label="Zoom in">+</button><button data-act="minus" aria-label="Zoom out">−</button><button data-act="fit" id="fit"></button></div>
+      <div id="mapnote" hidden></div>
+      <div id="tools"></div>
+      <div id="scale"></div>
+    </div>
+    <div id="attrib"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap</a></div>
+  </section>
+  <aside id="sheet"></aside>
+</main>
+</div>
+<main id="play" hidden></main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请在浏览器开启 JavaScript。Please enable JavaScript to play.</noscript>
+<script src="field.js"></script>
+<script src="atlas.js"></script>
+<script src="game.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body></html>
