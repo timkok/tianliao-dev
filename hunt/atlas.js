@@ -147,16 +147,24 @@ function drawBase(list){
  let road=key==='transportation_name',poi=key==='poi',wet=key==='water_name';
  if(poi&&(!tagKind(f.c+' '+f.sub)||V.z<15)||road&&V.z<12)continue;
  let name=!en&&f.zh?f.zh:f.n;if(name.length>32)continue;
- let a=f.paths[0],s=k/f.extent,angle=0,p=a[0],fs=road?12:poi?12.5:wet?15:16;
+ let a=f.paths[0],s=k/f.extent,angle=0,p=a[0],fs=road?12.5:poi?12.5:wet?15:16;
+ if(road&&f.paths.length>1){
+ const visible=f.paths.find(line=>line.some(p=>p[0]*s+o.u>=8&&p[0]*s+o.u<W-8&&p[1]*s+o.v>=8&&p[1]*s+o.v<H-8));
+ if(visible)a=visible
+ }
  if(a.length>1){
- let max=0;for(let j=1;j<a.length;j++){let [x,y]=a[j-1],dx=a[j][0]-x,dy=a[j][1]-y,len=Math.hypot(dx,dy);if(len>max){angle=Math.atan2(dy,dx);p=[x+dx/2,y+dy/2];max=len}}
- if(max*s<name.length*fs*.59)continue;
+ let max=0;for(let j=1;j<a.length;j++){let [x,y]=a[j-1],dx=a[j][0]-x,dy=a[j][1]-y,len=Math.hypot(dx,dy);let px=clamp(x+dx/2,(14-o.u)/s,(W-14-o.u)/s),py=clamp(y+dy/2,(14-o.v)/s,(H-14-o.v)/s);let u=clamp(((px-x)*dx+(py-y)*dy)/(len*len||1),.02,.98);let xx=x+u*dx,yy=y+u*dy;if(len>max&&xx*s+o.u>6&&xx*s+o.u<W-6&&yy*s+o.v>6&&yy*s+o.v<H-6){angle=Math.atan2(dy,dx);p=[xx,yy];max=len}}
+ if(max*s<name.length*fs*.36)continue;
  if(angle>Math.PI/2)angle-=Math.PI;if(angle< -Math.PI/2)angle+=Math.PI
  }
  let u=o.u+s*p[0],v=o.v+s*p[1];if(u<0||v<0||u>W||v>H)continue;
  labels.push({u,v,fs,name,angle,c:road?'#778077':wet?'#397e9a':poi?'#37755c':'#46675f',priority:road?1:poi?2:3})
  }
  }
+ if(V.z>=14.5){
+ for(const [p,zh,name,water] of [[[32.77715,-79.92292],'查尔斯顿港','Charleston Harbor',true],[[32.77915,-79.92863],'法国区','French Quarter',false],[[32.06854,-81.09598],'福赛斯公园','Forsyth Park',false]]){
+ const [u,v]=mapXY(p);if(u>50&&u<W-50&&v>60&&v<H-55)labels.push({u,v,fs:14.5,name:t(zh,name),angle:0,c:water?'#377793':'#367757',priority:5})
+ }}
  let occupied=[];g.textAlign='center';g.textBaseline='middle';g.lineWidth=3.6;g.strokeStyle='#fffff5eb';g.lineJoin='round';
  for(let a of labels.sort((a,b)=>b.priority-a.priority)){
  const {u,v,fs,name,angle,c}=a;g.font=(fs>14?'750 ':'580 ')+fs+'px system-ui,sans-serif';
@@ -171,12 +179,12 @@ function pathSVG(points,live=false){
  return '<path d="'+d+'" fill="#14aa6d" fill-opacity=".105" fill-rule="evenodd" stroke="#fffdf5" stroke-width="6" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#087754" stroke-width="3.6" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>'
 }
 function showPins(){
- const data=routeView&&game?game.cards.filter(a=>a.f).map(a=>({...a.f,index:game.cards.indexOf(a)+1})):zones.flatMap(z=>pointsIn(z));
+ const data=routeView&&game?game.plan.cards.filter(a=>a.f).map(a=>({...a.f,index:game.plan.cards.indexOf(a)+1})):zones.flatMap(z=>pointsIn(z));
  let html='',seen=[],small=V.w<530;
  for(let a of data.slice(0,30)){
  let [x,y]=mapXY(a.p);if(x<0||y<0||x>V.w||y>V.h)continue;
- if(seen.some(b=>Math.hypot(x-b.x,y-b.y)<24))continue;
- const dot=seen.some(b=>Math.hypot(x-b.x,y-b.y)<(small?47:62));
+ if(!a.index&&seen.some(b=>Math.hypot(x-b.x,y-b.y)<24))continue;
+ const dot=!a.index&&seen.some(b=>Math.hypot(x-b.x,y-b.y)<(small?47:62));
  let print=!seen.some(b=>Math.abs(b.x-x)<(small?90:123)&&Math.abs(b.y-y)<32);
  let color=({leaf:'#9adea6',wave:'#94d8fa',house:'#ff9f7a',tower:'#ffc65a',anchor:'#8ad8ec',fruit:'#ffda56'})[a.i]||'#fff0bf';
  html+='<div class="pin '+(dot?'dot':'')+'" style="left:'+x+'px;top:'+y+'px;--pin:'+color+'">'+(print?'<b>'+safe(label(a))+'</b>':'')+'<span>'+(a.index?'<strong>'+a.index+'</strong>':ico(a.i))+'</span></div>';
@@ -222,10 +230,12 @@ function updateZones(next,fit=true){
  zones=next;toggleMode('');if(fit)focusBounds()
 }
 function chooseArea(p){
+ ++gpsSeq;seq++;
  let a=block(p);if(mode==='add'&&zones.length>=5)return;
  updateZones(mode==='add'?[...zones,a]:[a],false);focusBounds([a]);$('query').value='';
 }
 function trace(poly){
+ ++gpsSeq;seq++;
  let [a,b]=bbox(poly),d=dist(a,b),q=poly[0];if(d<12||poly.length<5){
  let m=dist(coords(0,0),coords(0,Math.min(V.w,V.h)*.31));poly=circle(q,clamp(m,24,2400));
  }else{

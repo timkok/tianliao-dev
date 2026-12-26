@@ -75,7 +75,7 @@ function placeResults(list,head){
  setResults(head,list.map((a,j)=>btn('place-'+j,ico(a.b==='forest'?'leaf':'pin')+'<span>'+safe(label(a))+(a.meta?'<br><small>'+safe(a.meta)+'</small>':'')+'</span>','stretch')).join(''))
 }
 function examples(){
- shut();expanded=false;panel();placeResults(places.map(a=>({...a,meta:en?'':a.e})),t('选个地方试试','Pick a place'))
+ shut();if(routeView)goMap();expanded=false;panel();placeResults(places.map(a=>({...a,meta:en?'':a.e})),t('选个地方试试','Pick a place'))
 }
 let lastSearch=0;
 async function lookUp(s){
@@ -184,7 +184,7 @@ function goMap(route=false){
  $('play').hidden=true;$('shell').hidden=false;panel();toolbar();window.scrollTo(0,0);
  resizeMap(true);
  if(route&&game.phase!=='intro')focusBounds([zones[game.plan.cards[Math.min(game.idx,game.plan.cards.length-1)].a]]);
- if(!route&&location.hash)history.replaceState(null,'',location.pathname+location.search)
+ if(!route&&location.hash){if(game?.shared&&game.phase!=='finish'){oldGame=game;header()}history.replaceState(null,'',location.pathname+location.search)}
 }
 async function make(){
  if(busy)return;
@@ -255,7 +255,7 @@ async function act(a){
  case 'route':return goMap(true);
  case 'backgame':routeView=false;return renderGame();
  case 'home':return goMap();
- case 'resume':if(oldGame){game=oldGame;return renderGame()}return;
+ case 'resume':if(oldGame){game=oldGame;if(game.shared)history.replaceState(null,'',location.pathname+'#q='+packPlan(game.plan));return renderGame()}return;
  case 'share':return share();
  case 'copy':try{await navigator.clipboard.writeText(shareURL);$('copyStatus').textContent=t('链接已复制','Link copied')}catch{$('copytext').select();$('copyStatus').textContent=t('请长按复制上方链接','Select and copy the link')}return;
  case 'send':try{await navigator.share({title:t('圈圈寻宝','LoopQuest'),url:shareURL})}catch{}return;
