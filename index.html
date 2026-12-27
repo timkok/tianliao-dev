@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i4r1Loac1XeehXid2oMlrjhUrhLjO1HFPGU6YcS+rwI=' 'sha256-Nkl2rswhPBZEL40A3DqxYMdj6+TMZ86u5tWlo2/y8tY=' 'sha256-UDhwrGSc2Hp91uZ6FgECp0TYXSF1eWWvS7rnNSd5tEU=' 'sha256-ni7p+2L4jf4Y23lALPvPsTbn0lnyajRq1sLeKC6SEX4=' 'sha256-NXD68QbTQvCui59FCKLi/w45seMF+zt6x2BzmDkodtQ=' 'sha256-hPY6kVkMOwsTI57LJ2zxF+xxPHOvytuxCqWZ0UU2PhY=' 'sha256-AxTX2UWJdvFj9QRSN3WzKLgeBZ2941PjxfKscoYoQYM=' 'sha256-69OZr5CVis7KxNo0KbSKpfeHF1RCtY4UT8fEKw2XZkA=' 'sha256-CuyYP/SVjOcZe8A2b02nLf/5vT7OzeBBvohwKARdZNs='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i4r1Loac1XeehXid2oMlrjhUrhLjO1HFPGU6YcS+rwI=' 'sha256-i68aB8PfGoaN/UzzP949Xr+yQqGZb67HNTYyYTvQU9w=' 'sha256-UDhwrGSc2Hp91uZ6FgECp0TYXSF1eWWvS7rnNSd5tEU=' 'sha256-ni7p+2L4jf4Y23lALPvPsTbn0lnyajRq1sLeKC6SEX4=' 'sha256-NXD68QbTQvCui59FCKLi/w45seMF+zt6x2BzmDkodtQ=' 'sha256-hPY6kVkMOwsTI57LJ2zxF+xxPHOvytuxCqWZ0UU2PhY=' 'sha256-AxTX2UWJdvFj9QRSN3WzKLgeBZ2941PjxfKscoYoQYM=' 'sha256-mqHnGIo60k2T7ppLV6Xa9Qmht2LTmcgS/hzDKIcIfx8=' 'sha256-CuyYP/SVjOcZe8A2b02nLf/5vT7OzeBBvohwKARdZNs='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f8f6">
-<link rel="icon" href="data:,"><title>Tian AI Lab</title><style>:root{
+<meta name="description" content="在 Tian AI Lab 体验中英文互动工具，练习电话对话、分析比赛与市场准入数据、校对口述指令，或做一段听音练习。">
+<link rel="canonical" href="https://tianliao.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%234439cb' d='M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z'/%3E%3Ccircle cx='29' cy='26' r='3' fill='%23fb764b'/%3E%3C/svg%3E">
+<title>双语互动工具 · Tian AI Lab</title><style>:root{
   --bg:#f6f7f9;--paper:#fff;--ink:#18213a;--muted:#58637a;--line:#dfe3ec;--subtle:#f0f3f8;
   --accent:#4439cb;--deep:#3025ab;--pale:#efedff;--green:#08745c;--mint:#e3f6ef;--amber:#885113;--warm:#fff2d8;--coral:#f8734b;
   --shadow:0 3px 5px #17204c04,0 12px 30px #1a254406;
@@ -61,8 +64,11 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}
 .product-nav{position:relative}
 .product-nav summary{padding:10px;display:flex;gap:5px;align-items:center;font-weight:550;color:var(--muted);list-style:none}
 summary::-webkit-details-marker{display:none}
-.product-nav .pop{position:absolute;inset:100% auto auto 0;padding:8px;z-index:10;border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 15px 50px #19204720;width:max-content;max-width:min(315px,85vw);display:grid}
+.product-nav .pop{position:absolute;inset:100% auto auto 0;padding:8px;z-index:10;border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 15px 50px #19204720;width:max-content;max-width:min(315px,85vw);display:grid;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
 .pop .btn{justify-content:flex-start}
+.mast .mobile-only{display:none}
+.mast .btn[aria-current="page"]{color:var(--accent);background:var(--pale)}
+.product-nav[open] summary svg{transform:rotate(180deg)}
 .btn{
   font-size:.9rem;line-height:1.42;display:inline-flex;gap:8px;border:1px solid #d5dbe6;border-radius:10px;align-items:center;
   justify-content:center;background:white;padding:10px 16px;min-height:43px;text-align:center;font-weight:580;max-width:100%;transition:background .16s,border-color .16s,color .16s
@@ -122,6 +128,14 @@ li+li{margin-top:6px}
   .mast{gap:12px}
   .mast .row{gap:4px}
 }
+@media(max-width:860px){
+  .mast .desktop-only{display:none}
+  .mast .mobile-only{display:block}
+  .pop .mobile-only{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;display:grid}
+  .mast .language,.product-nav summary{min-width:44px;min-height:44px}
+  .topnav{margin-left:auto;margin-right:7px}
+  .product-nav .pop{left:auto;right:-46px;max-width:calc(100vw - 40px)}
+}
 @media(max-width:720px){
   .container{width:calc(100% - 32px)}
   main.container{padding-block:20px 34px}
@@ -129,8 +143,6 @@ li+li{margin-top:6px}
   .brand{gap:4px;font-size:1.12rem}
   .brand svg{width:29px}
   .mast .navlink,.mast .backup{display:none}
-  .topnav{margin-left:auto;margin-right:7px}
-  .product-nav .pop{left:auto;right:-44px;max-width:calc(100vw - 40px)}
   .product-nav summary,.mast .btn{padding-inline:7px;font-size:.82rem}
   .tool-heading{margin-bottom:16px;gap:10px}
   .tool-heading>.row{padding:0}
@@ -200,8 +212,24 @@ li+li{margin-top:6px}
 .product-scope{margin-top:auto;font-size:.78rem;color:var(--muted);line-height:1.6}
 .learn-more{font-size:.85rem;color:var(--muted)}
 .about-site{max-width:760px}
-@media(max-width:1050px){.tool-showcase{grid-template-columns:repeat(3,1fr)}.stage{padding:22px}.story h1{font-size:2.8rem}.hero{gap:26px}}
+.experiments{margin-top:38px}
+.experiments .two{align-items:stretch;gap:16px}
+.experiment{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:white;border:1px solid var(--line);padding:18px;border-radius:16px}
+.experiment:hover{border-color:#c0bbf6}
+.experiment .sub{margin-top:4px;font-size:.86rem}
+.experiment .icon.book{color:#006859;background:#e3f6ef}
+.experiment .icon.flag{color:var(--amber);background:var(--warm)}
+@media(max-width:720px){.experiments{margin-top:26px}.experiment{padding:14px;gap:10px}}
+@media(max-width:1050px){.stage{padding:22px}.story h1{font-size:2.8rem}.hero{gap:26px}}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:6px}.tool-showcase{grid-template-columns:repeat(2,1fr)}.story p{max-width:37em}.story h1 br{display:none}.story{gap:15px}}
+@media(min-width:861px) and (max-width:1050px){
+ .tool-showcase{grid-template-columns:repeat(6,1fr)}
+ .showcase{grid-column:span 2}
+ .showcase:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(min-width:721px) and (max-width:860px){
+ .showcase:last-child{grid-column:1/-1;display:grid;grid-template-columns:30% 1fr}
+}
 @media(max-width:720px){
  .hero{padding:10px 0 36px;gap:22px}.story h1{font-size:clamp(2.04rem,9.4vw,3rem);letter-spacing:-.045em}.story h1 br{display:block}.story p{font-size:.96rem}
  .story .btn{font-size:.86rem;min-height:42px}.stage{padding:18px 15px 12px;gap:14px;border-radius:18px}.stage .notes{height:112px}
@@ -319,7 +347,7 @@ li+li{margin-top:6px}
 @media(max-width:900px){.music-options{grid-template-columns:1fr 1fr;gap:14px}.note-grid{grid-template-columns:1fr 1fr}.note-grid .bar:nth-child(3){border-left:0}.notes{height:126px}}
 @media(max-width:600px){.pitch-view{grid-template-columns:repeat(6,1fr)}.pitch-gauge{height:74px}.music-options select{padding-inline:6px}.note-grid:not(.mini) .bar{padding-inline:3px}.music-transport{gap:7px}.music-transport .btn{padding-inline:12px}.letter{font-size:.69rem}.pitch-dot{height:14px}.music-options{align-items:start}}
 </style></head>
-<body><aside style="text-align:center;background:#102e2b;padding:8px 14px;font:600 14px/1.5 system-ui"><a lang="en" style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/en/">Tian AI Lab in English · Try Showing Notes</a></aside><div id="app"><p>请在支持 JavaScript 的现代浏览器打开本地文件。 Open locally in a modern browser with JavaScript enabled.</p></div>
+<body><div id="app"><noscript><main class="container"><h1>Tian AI Lab</h1><p>请开启 JavaScript 体验互动工具。 <span lang="en">Enable JavaScript to try the toolkit.</span></p><a href="/en/" lang="en">Showing Notes</a> · <a href="/hunt/">圈圈寻宝</a></main></noscript></div>
 <div id="live" aria-live="polite" role="status" class="toast" hidden></div><dialog id="modal"></dialog>
 <script type="module">globalThis["TL_ui"] = function createUI(cfg) {
   const local = cfg.mode==='console', key='tian.lab.'+cfg.mode+'.state'
@@ -393,7 +421,13 @@ li+li{margin-top:6px}
 </script>
 <script type="module">globalThis["TL_home"] = function site(c){
   const {t,l,e,i,link,btn,cfg,act,$}=c
-  const title=()=>t('工具体验','Explore tools')
+  const title=where=>where==='#/about'?t('数据说明','Data and privacy'):t('双语互动工具','Bilingual tools')
+  const extras=()=>[
+    {href:'/en/',icon:'book',name:t('看房笔记（英文）','Showing Notes'),
+     summary:t('核对买家临时改动的时间和要求，整理英文跟进草稿。','Check a buyer’s change of plans before drafting a follow-up.')},
+    {href:t('/hunt/','/hunt/?lang=en'),icon:'flag',name:t('圈圈寻宝','LoopQuest'),
+     summary:t('在地图上画个圈，为孩子生成一场寻宝游戏。地图需要联网。','Draw a loop on the map for a family scavenger hunt. Maps use an internet connection.')}
+  ]
   const init=()=>({selection:-1,speed:88})
   function validate(a){
     if(c.exact(a,['scene'])&&['refund','rental'].includes(a.scene)){delete a.scene;Object.assign(a,init())}
@@ -415,10 +449,10 @@ li+li{margin-top:6px}
       return `<section class="hero">
         <div class="story stack">
         <div class="over">${t('离线视唱练习','Sight-singing studio')}</div>
-        <h1>${t('听一段旋律，<br>找出<span>偏低的音。</span>','Can you hear<br>the <span>flat note?</span>')}</h1>
+        <h1>${t('听一段旋律，<br>找出<span>偏低的音。</span>','Can you hear <br>the <span>flat note?</span>')}</h1>
         <p>${t('先听示范，再听对比。六个音里，只有一个音变低了。点选它，看看相差多少音分。','Play the reference, then the comparison. One of six notes is lower. Pick it to see the difference in cents.')}</p>
         <div class="row">${link(target.route,t('进入完整练习','Full exercise')+i('arrow'),'primary')}
-        ${btn('explore',t('查看全部工具','All tools'),'ghost','down')}</div>
+        ${link('#/tools',t('查看全部工具','All tools'),'ghost','down')}</div>
         </div>
         <div class="stage stack" id="studio">
           <div class="row between"><span class="row stage-title">${i('music',22)} ${t('窗边的光','Window light')}</span><span class="mono">4⁄4　·　<span id="playing">${state.bpm} BPM</span></span></div>
@@ -448,10 +482,11 @@ li+li{margin-top:6px}
   }
   function render(where){
     if(where==='#/about')return `${link('#/',t('返回官网','Back home'),'ghost back','back')}
-      <section class="panel stack about-site"><span class="over">Tian AI Lab</span><h1>${t('这些工具如何使用数据','How these tools use data')}</h1>
+      <section class="panel stack about-site"><span class="over">Tian AI Lab</span><h1>${t('五款练习工具如何使用数据','How the five practice tools use data')}</h1>
         <p>${t('每个演示都使用虚构素材或原创旋律。通过改变输入，可以看到判断依据和结果如何变化。所有计算在当前浏览器完成。','Every demo uses fictional data or original melodies. Change an input to see how the reasoning and result change. All computation stays in this browser.')}</p>
         <p>${t('本地存储会保留你的练习。请仅输入虚构内容，下载的文件由你保管。这里没有外部服务、录音或代办。','This browser saves your practice. Use fictional inputs and keep downloaded files safe. No connected services, recording or actions on your behalf.')}</p>
-        <div>${btn('clean',t('清除演示进度','Clear demo progress'),'','reset')}</div></section>`
+        <p>${t('圈圈寻宝是独立的地图应用。地图服务会收到显示区域的请求，搜索地名时还会收到搜索词。打开位置权限完全自愿。','LoopQuest is a separate map app. Map services receive requests for the area you view and the places you search for. Sharing your location is optional.')}</p>
+        <div>${btn('clean',t('清除五款工具的练习进度','Clear practice in all five tools'),'','reset')}</div></section>`
     if(where!=='#/')return
     return `${feature()}
       <section id="explore" class="stack" tabindex="-1"><div class="row between">
@@ -460,6 +495,12 @@ li+li{margin-top:6px}
         <div class="product-caption stack tight"><div class="row between"><h3>${e(l(m.name))}</h3>${i('diagonal',17)}</div>
         <p>${e(l(m.summary))}</p><div class="product-scope"><span>${e(l(m.data))}</span><br>${e(l(m.limit))}</div></div></a>`).join('')}</div>
         <div class="row between learn-more"><span>${t('本地练习会保存在当前浏览器。','Progress stays in this browser.')}</span>${link('#/about',t('数据说明','Data and privacy')+i('arrow',14),'ghost compact')}</div>
+      </section>
+      <section class="experiments stack">
+        <h2>${t('更多实验','More experiments')}</h2>
+        <div class="two">${extras().map(x=>`<a class="experiment" href="${x.href}">
+          ${c.icon(x.icon)}<div><h3>${x.name}</h3><p class="sub">${x.summary}</p></div>${i('diagonal',17)}
+        </a>`).join('')}</div>
       </section>`
   }
   function bind(root){
@@ -472,12 +513,12 @@ li+li{margin-top:6px}
           root.querySelectorAll('[data-note]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.note===k)))
         }
         set(c.state.home.selection)
-        act(root,{note:el=>set(+el.dataset.note),retry:()=>{stop();set(-1)},explore:()=>{$('#explore').focus();$('#explore').scrollIntoView()}})
+        act(root,{note:el=>set(+el.dataset.note),retry:()=>{stop();set(-1)}})
       }catch{$('.hero')?.remove()}
     }
     act(root,{clean:()=>c.dialog(t('清除本地演示进度？','Clear local demo progress?'),`<p class="sub">${t('此操作会重置当前浏览器的演示练习。','This resets this browser’s demo exercises.')}</p><br>${btn('resetDemo',t('确定重置','Confirm reset'),'primary')}`,box=>act(box,{resetDemo:()=>{const fresh=c.fresh();fresh.lang=c.state.lang;c.restore(fresh)}}))})
   }
-  return {title,init,validate,render,bind}
+  return {title,extras,init,validate,render,bind}
 }
 </script>
 <script type="module">globalThis["TL_mod_phone"] = function phone(c,data){
@@ -1320,6 +1361,11 @@ li+li{margin-top:6px}
   }catch(err){
     try{ if(raw!==null)validate(JSON.parse(raw));c.blocked=true }catch{damaged=true}
   }
+  function readLanguage(){
+    const lang=new URLSearchParams(location.search).get('lang')
+    if(lang==='en'||lang==='zh')c.state.lang=lang
+  }
+  readLanguage()
   function warnings(){
     return damaged?t('本地记录损坏，已暂停写入。可下载原始记录，再导入有效备份。','Damaged local data. Writes paused. Save the original and restore a valid backup.'):
       conflict?t('另一窗口更新了记录，已暂停保存。先导出当前工作，再刷新。','Another window saved changes. Export this work and reload.'):
@@ -1345,16 +1391,20 @@ li+li{margin-top:6px}
   c.backup=()=>c.download('Tian-'+cfg.mode+'-'+Date.now()+'.json',JSON.stringify(c.state,null,2),'application/json')
   window.addEventListener('storage',ev=>{if(ev.key===c.key||ev.key===null){conflict=true;showProblem()}})
   const brand=()=>`<a class="brand" href="#/">${c.logo}<span>Tian AI Lab</span></a>`
-  const top=()=>`<a href="#content" id="skip" class="skip">${t('跳至内容','Skip to content')}</a>
+  const moreLinks=()=>home.extras().map(x=>link(x.href,x.name+i('diagonal',14),'ghost')).join('')+
+    link('#/about',t('关于','About'),'ghost')
+  const top=()=>`<a href="#content" id="skip" data-action="skip" class="skip">${t('跳至内容','Skip to content')}</a>
     <header><div class="container row between mast">${brand()}
       <nav class="row topnav" aria-label="${t('主菜单','Main menu')}">
       ${c.local?link('#/',t('项目库','Library'),'ghost navlink','grid'):''}
-      <details class="product-nav"><summary>${t('工具','Tools')} ${i('down',15)}</summary><div class="pop">
-      ${mods.map(m=>link(m.route,e(l(m.name)),'ghost',m.slug)).join('')}</div></details>
-      ${link('#/about',t('关于','About'),'ghost navlink')}
+      <details class="product-nav"><summary><span class="desktop-only">${t('工具','Tools')}</span><span class="mobile-only">${t('菜单','Menu')}</span> ${i('down',15)}</summary><div class="pop">
+      ${link('#/tools',t('全部工具','All tools'),'ghost','grid')}
+      ${mods.map(m=>link(m.route,e(l(m.name)),'ghost',m.slug)).join('')}
+      <div class="mobile-only">${moreLinks()}</div></div></details>
+      <div class="row desktop-only">${moreLinks()}</div>
       </nav>
       <div class="row controls">${c.local&&c.meta?btn('backup',t('导出备份','Backup'),'ghost backup','download'):''}
-        ${btn('lang',t('EN','中文'),'language','globe','aria-label="'+t('English','中文')+'"')}
+        ${btn('lang',t('EN','中文'),'language','globe','id="language" aria-label="'+t('English','中文')+'"')}
       </div></div></header>
     <div class="container warning row" id="save-alert" role="alert" ${warnings()?'':'hidden'}><span>${e(warnings())}</span>
     ${damaged?btn('raw',t('保留损坏原件','Save damaged file'))+btn('clearBroken',t('留存后重新开始','Save and restart')):''}
@@ -1377,27 +1427,37 @@ li+li{margin-top:6px}
   let last=''
   function render(focus=false){
     const saved=document.activeElement?.id
-    const where=location.hash||'#/'
+    const where=location.hash==='#content'?'#/':location.hash||'#/'
+    const catalog=where==='#/tools'
     const meta=mods.find(x=>x.route===where)
     if(c.cleanup)try{c.cleanup()}catch{}
     c.cleanup=null;c.meta=meta
     if($('#modal').open)$('#modal').close()
     document.documentElement.lang=t('zh-Hans','en')
-    document.title=(meta?l(meta.name):home.title())+' · Tian AI Lab'
+    document.title=(meta?l(meta.name):home.title(where))+' · Tian AI Lab'
     app.innerHTML=top()+`<main id="content" tabindex="-1" class="container"></main>
-      <footer class="container between row"><span class="mono">TIAN AI LAB　/　V${cfg.version}</span><span class="row">${i('lock',15)}${c.local?t('仅限本地 · 未接入身份验证','Local only · No authentication'):t('离线演示 · 仅含样例','Offline demo · Sample data')}</span></footer>`
+      <footer class="container between row"><span class="mono">TIAN AI LAB　/　V${cfg.version}</span><span class="row">${i('lock',15)}${c.local?t('仅限本地 · 未接入身份验证','Local only · No authentication'):t('五款练习工具 · 本地处理','Five practice tools · Local processing')}</span></footer>`
     const body=$('#content')
+    for(const a of app.querySelectorAll('.topnav a')){
+      if(a.getAttribute('href')===where)a.setAttribute('aria-current','page')
+    }
     const changed=last!==where
     if(changed)$('#live').hidden=true
     last=where
     try{
       if(meta&&changed&&c.tools[meta.slug])home.opened?.(meta)
-      body.innerHTML=meta?goTool(meta):home.render(where)??fallback(t('没有找到这个入口','Entry not found'))
+      body.innerHTML=meta?goTool(meta):home.render(catalog?'#/':where)??fallback(t('没有找到这个入口','Entry not found'))
       if(meta&&c.tools[meta.slug])c.tools[meta.slug].bind(c.state.tools[meta.slug],$('#workspace'))
       else if(!meta)home.bind(body,where)
     }catch(err){console.error('Render failure',err);c.fail()}
-    if(changed||focus===true){window.scrollTo(0,0);body.focus({preventScroll:true})}
+    if(catalog&&(changed||focus))goToContent('#explore')
+    else if(focus){window.scrollTo(0,0);body.focus({preventScroll:true})}
     else if(saved)document.getElementById(saved)?.focus({preventScroll:true})
+  }
+  function goToContent(selector){
+    const target=$(selector)||$('#content')
+    target.focus({preventScroll:true})
+    target.scrollIntoView()
   }
   c.render=render
   c.commit=(desc='',draw=true)=>{
@@ -1405,16 +1465,38 @@ li+li{margin-top:6px}
     c.save();if(draw)render()
   }
   act(app,{
-    lang:()=>{c.state.lang=t('en','zh');c.save();render()},
+    skip:(_,ev)=>{ev.preventDefault();goToContent('#content')},
+    lang:()=>{
+      c.state.lang=t('en','zh')
+      if(location.protocol==='https:'||location.protocol==='http:'){
+        const url=new URL(location.href)
+        url.searchParams.set('lang',c.state.lang)
+        history.replaceState(history.state,'',url)
+      }
+      c.save();render()
+    },
     backup:c.backup,
     raw:()=>c.download('Tian-recovery-original.txt',raw),
     clearBroken:()=>{c.download('Tian-recovery-original.txt',raw);damaged=false;c.save();render()}
   })
-  document.addEventListener('click',ev=>{if(!ev.target.closest('.product-nav'))$('.product-nav')?.removeAttribute('open')})
-  window.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('.product-nav')?.removeAttribute('open')})
-  window.addEventListener('hashchange',()=>render(true))
+  document.addEventListener('click',ev=>{
+    const anchor=ev.target.closest('a')
+    if(anchor||!ev.target.closest('.product-nav'))$('.product-nav')?.removeAttribute('open')
+    if(!ev.defaultPrevented&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&anchor?.getAttribute('href')===location.hash){
+      ev.preventDefault()
+      goToContent(location.hash==='#/tools'?'#explore':'#content')
+    }
+  })
+  document.addEventListener('focusin',ev=>{
+    if(!ev.target.closest('.product-nav'))$('.product-nav')?.removeAttribute('open')
+  })
+  window.addEventListener('keydown',ev=>{
+    const menu=$('.product-nav[open]')
+    if(ev.key==='Escape'&&menu){menu.open=false;$('summary',menu).focus()}
+  })
+  window.addEventListener('hashchange',()=>{readLanguage();render(true)})
   window.addEventListener('pagehide',()=>c.cleanup?.())
-  render(true)
+  render()
 }
 </script>
 <script type="module">globalThis.TL_main({"mode":"site","version":"1.0.0","products":[{"slug":"phone","route":"#/tools/phone","name":["电话事务演练","Phone rehearsal"],"version":"1.0.0","summary":["用虚构案件练习英语开场，判断何时转交本人。","Practice an opening line and decide when to hand off."],"data":["虚构对话","Fictional dialogue"],"limit":["仅文字模拟，不拨号，不办理业务。","Text only. No calls or transactions."]},{"slug":"sports","route":"#/tools/sports","name":["大学橄榄球回放","College football replay"],"version":"1.0.0","summary":["先比较赛前估计，再揭晓比分，看看哪个基准误差更小。","Compare pregame estimates, then reveal the score and measure the error."],"data":["虚构球队与赛季","Fictional teams and seasons"],"limit":["仅供回放练习，无实时预测或投注。","Replay only. No live forecasts or wagering."]},{"slug":"access","route":"#/tools/access","name":["市场准入证据与决策","Market access evidence"],"version":"1.0.0","summary":["调整两组汇总数，分清观察增量与组间差分。","Change two groups of counts to separate observed change from the net difference."],"data":["虚构条款与汇总数","Fictional rules and counts"],"limit":["不能用于个人保障或因果判定。","No individual coverage or causal decisions."]},{"slug":"voice","route":"#/tools/voice","name":["口述派工校对","Instruction review"],"version":"1.0.0","summary":["给一段中英混合指令标出改口和限制，逐条确认。","Spot corrections and constraints in mixed-language text, then confirm each item."],"data":["虚构口述文本","Fictional transcript"],"limit":["规则解析可能有误，只生成草稿。","Rule-based drafts require review. Nothing is sent."]},{"slug":"music","route":"#/tools/music","name":["离线视唱练习","Sight-singing studio"],"version":"1.0.0","summary":["点击音符、循环短句，在两段合成旋律间找出音高差。","Play individual notes and loop a phrase to find a pitch difference."],"data":["原创旋律与合成音符","Original synthesized melodies"],"limit":["比较音符序列，不采集声音。","Compares note sequences. No audio capture."]}],"sources":{},"dataset":{"phone":{"refund":[{"id":"review","label":"受理进度","ask":"Is my return request in the review queue?","options":[["opened","y","It is in the review queue.","申请已进入审核"],["mail","c","We have an email, but no case yet.","仅收到邮件"]]},{"id":"approval","label":"审批结果","ask":"Is there a decision on the return?","options":[["refundYes","y","The return is approved.","申请已批准"],["hold","c","A decision is still pending.","审批中"],["refundNo","n","We declined the return.","申请遭拒"]]},{"id":"posting","label":"原路核对","ask":"Does your ledger show a completed credit to the payment source?","options":[["refundPosted","y","A credit entry has cleared on the original method.","虚构账本显示已入账"],["later","c","We expect a credit next week.","只有预计时间"]]}],"rental":[{"id":"route","label":"目的地","ask":"Does the shuttle serve Pine Lodge?","options":[["covered","y","Pine Lodge is on this route.","目的地在路线内"],["outside","n","This route ends before Pine Lodge.","超出路线"]]},{"id":"availability","label":"时段","ask":"Is there space on the ten o’clock shuttle?","options":[["space","y","One place is available at ten.","十点有一个位置"],["maybe","c","Space is subject to change.","座位待核"]]},{"id":"fee","label":"费用","ask":"Is the fare included in a one-way rental?","options":[["included","y","This rental includes that fare.","车费已包含"],["paid","n","It requires a separate ticket.","需另购车票"]]},{"id":"record","label":"记录","ask":"Can you see a seat on the existing file?","options":[["onList","y","The file shows one seat at ten.","记录中有一个座位"],["notSet","n","The file has no seat listed.","未见座位记录"]]}]},"sports":{"teams":{"b":"Blue Harbor Owls","l":"Lakeview Pines","f":"Frost Hill Foxes","r":"Red Peak Comets"},"pre":[["D100",2030,1,"2030-08-29","2030-09-02",false,["b",1570,0,0,null,null,[],[]],["l",1520,0,0,null,null,[],[]],0.604912902,0.610402422,0.571463117,0.55],["D101",2030,1,"2030-08-29","2030-09-02",false,["f",1470,0,0,null,null,[],[]],["r",1490,0,0,null,null,[],[]],0.515824985,0.50431724,0.471249436,0.55],["D102",2030,2,"2030-09-05","2030-09-09",false,["l",1520,1,0,null,null,[],["D100"]],["f",1470,1,0,null,null,[],["D101"]],0.624001759,0.596629173,0.571463117,0.55],["D103",2030,2,"2030-09-05","2030-09-09",false,["r",1490,1,0,null,null,[],["D101"]],["b",1570,1,0,null,null,[],["D100"]],0.42010024,0.40475696,0.38686318,0.55],["D104",2030,3,"2030-09-12","2030-09-16",false,["b",1570,2,1,null,null,[],["D100","D103"]],["f",1470,2,1,null,null,[],["D101","D102"]],0.680070676,0.672509643,0.640065,0.55],["D105",2030,3,"2030-09-12","2030-09-16",false,["l",1520,2,1,null,null,[],["D100","D102"]],["r",1490,2,1,null,null,[],["D101","D103"]],0.596629173,0.571463117,0.543066492,0.55],["D106",2030,4,"2030-09-19","2030-09-23",false,["l",1520,3,2,null,null,[],["D100","D102","D105"]],["b",1570,3,2,null,null,[],["D100","D103","D104"]],0.462652683,0.449800647,0.428536883,0.55],["D107",2030,4,"2030-09-19","2030-09-23",false,["r",1490,3,2,null,null,[],["D101","D103","D105"]],["f",1470,3,2,null,null,[],["D101","D102","D104"]],0.572872251,0.567228844,0.528750564,0.55],["D108",2030,5,"2030-09-26","2030-09-30",false,["f",1470,4,3,null,null,[],["D102","D104","D107"]],["l",1520,4,3,null,null,[],["D102","D105","D106"]],0.482737476,0.459791772,0.428536883,0.55],["D109",2030,5,"2030-09-26","2030-09-30",false,["b",1570,4,3,null,null,[],["D103","D104","D106"]],["r",1490,4,3,null,null,[],["D103","D105","D107"]],0.64535245,0.6360769,0.61313682,0.55],["D110",2030,6,"2030-10-03","2030-10-07",false,["f",1470,5,4,null,null,[],["D104","D107","D108"]],["b",1570,5,4,null,null,[],["D104","D106","D109"]],0.401986234,0.375998241,0.359935,0.55],["D111",2030,6,"2030-10-03","2030-10-07",false,["r",1490,5,4,null,null,[],["D105","D107","D109"]],["l",1520,5,4,null,null,[],["D105","D106","D108"]],0.511510891,0.491366164,0.456933508,0.55],["D112",2031,1,"2031-08-29","2031-09-02",false,["b",1548,0,0,null,null,[],[]],["l",1520,0,0,null,null,[],[]],0.574280204,0.57989976,0.540208228,0.55],["D113",2031,1,"2031-08-29","2031-09-02",false,["f",1492,0,0,null,null,[],[]],["r",1534,0,0,null,null,[],[]],0.484175015,0.472684027,0.439849855,0.55],["D114",2031,2,"2031-09-05","2031-09-09",false,["l",1520,1,0,null,null,[],["D112"]],["f",1492,1,0,null,null,[],["D113"]],0.593855385,0.565815203,0.540208228,0.55],["D115",2031,2,"2031-09-05","2031-09-09",false,["r",1534,1,0,null,null,[],["D113"]],["b",1548,1,0,null,null,[],["D112"]],0.514387184,0.498560888,0.479863278,0.55],["D116",2031,3,"2031-09-12","2031-09-16",false,["b",1548,2,1,null,null,[],["D112","D115"]],["f",1492,2,1,null,null,[],["D113","D114"]],0.622650196,0.614501361,0.57989976,0.55],["D117",2031,3,"2031-09-12","2031-09-16",false,["l",1520,2,1,null,null,[],["D112","D114"]],["r",1534,2,1,null,null,[],["D113","D115"]],0.534483945,0.508633836,0.479863278,0.55],["D118",2031,4,"2031-09-19","2031-09-23",false,["l",1520,3,2,null,null,[],["D112","D114","D117"]],["b",1548,3,2,null,null,[],["D112","D115","D116"]],0.494243792,0.481300222,0.459791772,0.55],["D119",2031,4,"2031-09-19","2031-09-23",false,["r",1534,3,2,null,null,[],["D113","D115","D117"]],["f",1492,3,2,null,null,[],["D113","D114","D116"]],0.603536319,0.598013766,0.560150145,0.55],["D120",2031,5,"2031-09-26","2031-09-30",false,["f",1492,4,3,null,null,[],["D114","D116","D119"]],["l",1520,4,3,null,null,[],["D114","D117","D118"]],0.514387184,0.491366164,0.459791772,0.55],["D121",2031,5,"2031-09-26","2031-09-30",false,["b",1548,4,3,null,null,[],["D115","D116","D118"]],["r",1534,4,3,null,null,[],["D115","D117","D119"]],0.554469374,0.544494573,0.520136722,0.55],["D122",2031,6,"2031-10-03","2031-10-07",false,["f",1492,5,4,null,null,[],["D116","D119","D120"]],["b",1548,5,4,null,null,[],["D116","D118","D121"]],0.464084073,0.437015272,0.42010024,0.55],["D123",2031,6,"2031-10-03","2031-10-07",false,["r",1534,5,4,null,null,[],["D117","D119","D121"]],["l",1520,5,4,null,null,[],["D117","D118","D120"]],0.574280204,0.554469374,0.520136722,0.55]],"results":{"D100":[[21,null,null],[17,null,null]],"D101":[[10,null,null],[24,null,null]],"D102":[[14,null,null],[20,null,null]],"D103":[[31,null,null],[28,null,null]],"D104":[[24,null,null],[10,null,null]],"D105":[[34,null,null],[31,null,null]],"D106":[[7,null,null],[21,null,null]],"D107":[[28,null,null],[26,null,null]],"D108":[[23,null,null],[17,null,null]],"D109":[[17,null,null],[31,null,null]],"D110":[[27,null,null],[24,null,null]],"D111":[[22,null,null],[20,null,null]],"D112":[[24,null,null],[28,null,null]],"D113":[[21,null,null],[14,null,null]],"D114":[[16,null,null],[23,null,null]],"D115":[[24,null,null],[10,null,null]],"D116":[[14,null,null],[27,null,null]],"D117":[[31,null,null],[28,null,null]],"D118":[[24,null,null],[20,null,null]],"D119":[[31,null,null],[13,null,null]],"D120":[[21,null,null],[17,null,null]],"D121":[[18,null,null],[16,null,null]],"D122":[[34,null,null],[23,null,null]],"D123":[[24,null,null],[21,null,null]]}},"access":[{"id":"Blue","request":{"date":"2032-03-01","contract":"DEMO-A","channel":"Medical","phase":"initial","months":"4"},"rules":[{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Medical","phase":"initial","start":"2032-01-01","end":"2032-05-31","cap":5,"ref":"Blue · A"},{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Medical","phase":"initial","start":"2032-06-01","end":"2032-12-31","cap":3,"ref":"Blue · B"}]},{"id":"Cedar","request":{"date":"2032-03-01","contract":"","channel":"Medical","phase":"initial","months":"4"},"rules":[{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Medical","phase":"initial","start":"2032-01-01","end":"2032-12-31","cap":5,"ref":"Cedar · A"}]},{"id":"Hill","request":{"date":"2032-03-01","contract":"DEMO-A","channel":"Medical","phase":"initial","months":"4"},"rules":[{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Pharmacy","phase":"initial","start":"2032-01-01","end":"2032-12-31","cap":5,"ref":"Hill · A"}]}],"voice":{"zh":"新开61和62，62先别开，74只修第二轮，85继续跑不要重启","en":"Start 61 and 62, hold 62, only fix round 2 for 74, keep 85 running without a restart.","limits":"Open 68, budget $12, by 2031-06-04 15:00 ET. Keep 73 running.","unclear":"开63还是65？接着修那个。"}}});</script>

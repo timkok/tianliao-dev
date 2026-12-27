@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let en=false;
+let en=new URLSearchParams(location.search).get('lang')==='en';
 const t=(zh,eng)=>en?eng:zh, tx=s=>Array.isArray(s)?t(...s):s, label=x=>en?x.e:x.z;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), rad=Math.PI/180, avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
 const icons={

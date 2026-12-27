@@ -16,6 +16,8 @@ function segments(cl,items){return '<div class="'+cl+'">'+items.join('')+'</div>
 const ageSet=[[5,7],[8,10],[12,14]];
 function header(){
  document.documentElement.lang=en?'en':'zh-Hans';$('language').textContent=en?'中文':'EN';
+ $('lab').href=en?'/?lang=en':'/?lang=zh';
+ $('lab').setAttribute('aria-label',t('返回 Tian AI Lab','Back to Tian AI Lab'));
  $('wordmark').textContent=t('圈圈寻宝','LoopQuest');$('brandAlt').textContent=t('LoopQuest','圈圈寻宝');
  $('resume').hidden=routeView||!oldGame||oldGame.phase==='finish';$('resume').innerHTML=ico('book')+t('继续','Resume');
  $('guide').innerHTML=ico('help')+'<span class="hideSm">'+t('怎么玩','Help')+'</span>';$('guide').setAttribute('aria-label',t('怎么玩','Help'));
