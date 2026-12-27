@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bfgUkQpjG3wUvnP2RE1wlPoA05F4YZYw1fEv1wJj9uA=' 'sha256-kicpg0JceUIMAm/kzuLZeprME0I2B1AfcJqh3SDZtRg=' 'sha256-f4b2EwxFO2XD8PPKhwvnmMhJ+QKayMNCX+nMog3lINY=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-YAuLywCAx6y/anKvSADWymRSw1Qu0Rr+BswgDu4ApEU=' 'sha256-qFooYq/8qkY6XpzTd6vbB00nL5qkjbsJVNGVUVeFbxo=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-2aszAnDXkCXU/MKakejjBHRikPSxFqnIcJrVN7nU7/M=' 'sha256-BLAkoft0h/WIbJQRXKb67rwKZiEUr49+2x6E6Kq5yfw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bfgUkQpjG3wUvnP2RE1wlPoA05F4YZYw1fEv1wJj9uA=' 'sha256-kicpg0JceUIMAm/kzuLZeprME0I2B1AfcJqh3SDZtRg=' 'sha256-f4b2EwxFO2XD8PPKhwvnmMhJ+QKayMNCX+nMog3lINY=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-YAuLywCAx6y/anKvSADWymRSw1Qu0Rr+BswgDu4ApEU=' 'sha256-YVwFf/VF6Cr8TF0QeYdwdC/JNJ6ky1Ifd0B5T6SkXGY=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-Fuwy5DBMe/q0S2iASpRTKccSn4XO0sUmZozsrh1sA94=' 'sha256-BLAkoft0h/WIbJQRXKb67rwKZiEUr49+2x6E6Kq5yfw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0b1929">
 <meta name="description" content="在 Tian AI Lab 试用七款双语产品。校对口述、撰写看房草稿、演练英语电话、分析数据、练耳或在地图上设计寻宝游戏。">
@@ -224,6 +224,7 @@ li+li{margin-top:6px}
 .highlight .keep,.highlight .repair{color:var(--green);background:var(--mint)}
 .highlight .limit{color:#16419a;background:#e3edff}
 .project-num{font-size:.96rem;color:var(--accent);font-weight:700}
+#review-output{scroll-margin-block-start:12px}
 .review-item{padding-top:16px;border-top:1px solid var(--line)}
 .refchips{gap:4px}
 .refchips .btn{font-size:.78rem;padding:6px 8px;border-radius:7px;background:var(--bg);text-align:left}
@@ -1401,6 +1402,10 @@ main.container #explore{padding-block:0}
   function output(s) {
     if(!s.analyzed)return `<div class="inset">${t('请先校对。修改原文后需重新确认。','Review the edited text. Previous confirmations have been cleared.')}</div>`
     const v=parse(s.text)
+    const count=v.questions.length||v.rows.length
+    const summary=v.questions.length
+      ?t('有 '+count+' 个问题需要澄清，已暂停生成草稿。',count+(count===1?' question.':' questions.')+' Drafts paused.')
+      :t('共 '+count+' 条，已确认 '+s.confirmed.length+' 条。',count+(count===1?' item. ':' items. ')+(s.confirmed.length?s.confirmed.length+' reviewed.':'None reviewed yet.'))
     const rows=v.rows.map(r=>{
       const checked=s.confirmed.includes(r.id)
       return `<article class="review-item stack tight" data-project="${r.id}">
@@ -1411,7 +1416,9 @@ main.container #explore{padding-block:0}
         <div class="row between"><label><input type="checkbox" data-confirm="${r.id}" ${checked?'checked':''}>${t('已核对本条','Reviewed')}</label>
         ${btn('copyOne',t('复制草稿','Copy draft'),'compact','copy','data-id="'+r.id+'" '+(checked?'':'disabled'))}</div></article>`
     }).join('')
-    return `<div class="row between"><h2>${v.questions.length?t('需要澄清','Clarify first'):t('逐条确认','Review each item')}</h2>
+    return `<div class="row between">
+      <h2 id="review-heading" tabindex="-1" aria-describedby="review-summary save-problem">${v.questions.length?t('需要澄清','Clarify first'):t('逐条确认','Review each item')}</h2>
+      <span id="review-summary" hidden>${summary}</span>
       ${badge(v.questions.length?t('暂停生成','Drafts paused'):s.confirmed.length+' / '+v.rows.length,v.questions.length?'hold':'ink')}</div>
       ${v.questions.length?`<ol class="warning questions-only">${v.questions.map(q=>`<li>${e(l(q))}</li>`).join('')}</ol>${btn('copyAll',t('复制澄清问题','Copy questions'),'','copy')}`:rows}
       <div class="row">${btn('exportDraft',v.questions.length?t('导出问题','Export questions'):t('导出已确认项','Export reviewed items'),'primary','download',exportText(s)?'':'disabled')}</div>`
@@ -1422,7 +1429,7 @@ main.container #explore{padding-block:0}
       <div class="row between"><h2>${t('原始口述文本','Original transcript')}</h2>${badge(t('仅文字 · 本地规则','Text only · local rules'),'ink')}</div>
       <div class="row">${Object.entries({zh:'中文',en:'English',limits:t('预算与时限','Budget & time'),unclear:t('有歧义','Ambiguity')}).map(([k,v])=>btn('example',v,'compact','','data-key="'+k+'"')).join('')}</div>
       <label>${t('输入或修改虚构指令','Enter or edit fictional instructions')}<textarea rows="5" maxlength="2000" id="transcript" spellcheck="false">${e(s.text)}</textarea></label>
-      <div class="row between">${btn('review',t('校对指令','Review instructions'),'primary','check')+btn('empty',t('清空输入','Clear'),'ghost')}</div>
+      <div class="row between">${btn('review',t('校对指令','Review instructions'),'primary','check','aria-controls="review-output"')+btn('empty',t('清空输入','Clear'),'ghost')}</div>
       <div class="stack tight" id="sourceText" ${s.analyzed?'':'hidden'}><h3>${t('原文定位','Source positions')}</h3>
       <p class="highlight preline">${highlight(s.text,v)}</p><p class="sub small">${t('点击原句查看对应位置。编号按原文字符位置标出。','Use a source excerpt to locate the words. Ranges are 1-based UTF-16 offsets.')}</p></div>
       <p class="sub small">${t('每句写明项目号。复杂条件、代词和多重否定请人工改写。仅生成草稿，不访问麦克风、不读取剪贴板、不执行派工。','State the ID in each clause. Rewrite complex conditions, pronouns and negations. Drafts only. No microphone, clipboard reads or dispatch.')}</p>
@@ -1445,7 +1452,18 @@ main.container #explore{padding-block:0}
       $('[data-confirm="'+id+'"]')?.focus({preventScroll:true})
     })
     act(root,{
-      review:()=>edit(area.value,true),
+      review:()=>{
+        edit(area.value,true)
+        // Commit replaces the panel. Only an explicit review should move focus.
+        const heading=$('#review-heading')
+        if(!heading)return
+        heading.focus({preventScroll:true})
+        const panel=$('#review-output'), box=panel.getBoundingClientRect()
+        const viewport=window.visualViewport, top=viewport?.offsetTop??0
+        if(box.top<top||box.bottom>top+(viewport?.height??innerHeight)){
+          panel.scrollIntoView({block:'start',inline:'nearest'})
+        }
+      },
       example:el=>edit(examples[el.dataset.key],true),
       empty:()=>{area.value='';edit('',false);area.focus()},
       locate:el=>{const v=parse(s.text).spans[+el.dataset.index];area.focus();area.setSelectionRange(v.start,v.end);area.scrollIntoView({block:'center'})},
@@ -1942,7 +1960,7 @@ main.container #explore{padding-block:0}
         ${btn('theme','','square','','id="theme"')}
         ${btn('lang',t('EN','中文'),'language','globe','id="language" lang="'+t('en','zh-Hans')+'" aria-label="'+t('EN · English','中文')+'"')}
       </div></div></header>
-    <div class="container warning row" id="save-alert" role="alert" ${warnings()?'':'hidden'}><span>${e(warnings())}</span>
+    <div class="container warning row" id="save-alert" role="alert" ${warnings()?'':'hidden'}><span id="save-problem">${e(warnings())}</span>
     ${damaged?btn('raw',t('下载原件','Download original'))+(reviewable?btn('reviewOld',t('复核旧口述','Review earlier text')):'')+btn('clearBroken',t('用当前练习替换','Use current work')):''}
     ${btn('backup',t('导出当前工作','Export current work'))+btn('import',t('导入备份','Restore backup'),'','',conflict?'hidden':'')+btn('reload',t('载入另一窗口的记录','Load changes from the other tab'),'','',conflict?'':'hidden')}</div>`
   function fallback(msg) {

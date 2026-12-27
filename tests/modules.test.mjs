@@ -93,6 +93,18 @@ test('review distinguishes holds, corrections and ambiguity before drafting',()=
   assert.equal(voice.exportText({...voice.init(),confirmed:[]}), '')
 })
 
+test('review exposes a focus target and counts only for analyzed transcripts',()=>{
+  const voice=c.tools.voice
+  const sample={text:'项目 09 暂停。',analyzed:true,confirmed:[]}
+  const result=voice.render(sample)
+  assert.match(result,/data-action="review" aria-controls="review-output"/)
+  assert.match(result,/<h2 id="review-heading" tabindex="-1" aria-describedby="review-summary save-problem">逐条确认/)
+  assert.match(result,/<span id="review-summary" hidden>共 1 条，已确认 0 条。<\/span>/)
+  assert.match(voice.render({...sample,confirmed:['09']}),/共 1 条，已确认 1 条。/)
+  assert.match(voice.render({...sample,text:'Open 11 and 12, budget $50.'}),/需要澄清，已暂停生成草稿/)
+  assert.doesNotMatch(voice.render({...sample,analyzed:false}),/id="review-heading"/)
+})
+
 test('musical diagnostics preserve the original examples and reject incomplete comparison input',()=>{
   const music=c.tools.music
   const s=music.init()
