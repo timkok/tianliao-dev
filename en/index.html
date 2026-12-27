@@ -13,6 +13,7 @@
 :root{--ink:#102e2b;--muted:#49615b;--teal:#006859;--line:#cbd8d1;--field:#819d92;--page:#f7f6ef;--paper:white;--soft:#edf5f0;--focus:#b24410;color-scheme:light}
 :root[data-theme=dark]{--ink:#f2f7f1;--muted:#bacfc7;--teal:#85e3cb;--line:#38564b;--field:#71968c;--page:#0a1d1c;--paper:#122a29;--soft:#1e3c36;--focus:#ffbc62;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 body{margin:0;color:var(--ink);background:var(--page);font:17px/1.6 "Avenir Next","Segoe UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;overflow-wrap:anywhere}
 main,header,footer{width:min(1120px,91%);margin:auto}
 header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}

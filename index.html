@@ -17,6 +17,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23084fba' d='M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z'/%3E%3Ccircle cx='29' cy='26' r='3' fill='%23fb764b'/%3E%3C/svg%3E">
 <title>双语交互实验室 · Tian AI Lab</title><style>
 :root{font-synthesis:none;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-text-size-adjust:100%}
+/* Centered content must clear the cutout on either side in landscape. */
+:root{--safe-width:calc(100vw - 2 * max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))}
 *{box-sizing:border-box;min-width:0}
 body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
 body{overflow-wrap:anywhere}
@@ -52,7 +54,7 @@ h3{font-size:1.06rem}
 .stack{display:flex;flex-direction:column;gap:16px}
 .tight{gap:8px}
 .gap{gap:24px}
-.container{width:min(1176px,100% - clamp(32px,8vw,100px));margin-inline:auto}
+.container{width:min(1176px,100% - clamp(32px,8vw,100px));max-width:calc(var(--safe-width) - 24px);margin-inline:auto}
 main.container{padding-top:34px;min-height:calc(100vh - 178px);padding-bottom:48px}
 header{background:var(--paper);border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;font-weight:780;white-space:nowrap}
@@ -110,14 +112,14 @@ summary::-webkit-details-marker{display:none}
 .tool-root .row h2{margin-right:auto}
 details:not(.product-nav)>summary{font-weight:600;padding-block:8px;color:var(--ink)}
 details:not(.product-nav)[open]>summary{margin-bottom:6px}
-dialog{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:18px;max-width:min(680px,94vw);width:100%;max-height:86vh;color:var(--ink);box-shadow:0 25px 80px #141b4433}
+dialog{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:18px;max-width:min(680px,94vw,var(--safe-width) - 12px);width:100%;max-height:86vh;color:var(--ink);box-shadow:0 25px 80px #141b4433}
 dialog::backdrop{background:#18213a66;backdrop-filter:blur(3px)}
 dialog form{margin-bottom:14px}
-.toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);color:white;background:#18213a;box-shadow:var(--shadow);max-width:90vw;width:max-content;padding:13px 20px;border-radius:14px;pointer-events:none;font-size:.93rem}
+.toast{position:fixed;z-index:100;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:white;background:#18213a;box-shadow:var(--shadow);max-width:min(90vw,var(--safe-width) - 12px);width:max-content;padding:13px 20px;border-radius:14px;pointer-events:none;font-size:.93rem}
 .toast.bad{background:#8c3527}
-.skip{position:fixed;top:10px;left:12px;padding:12px;background:var(--paper);z-index:10}
+.skip{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));padding:12px;background:var(--paper);z-index:10}
 .skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:23px 0 28px;font-size:.9rem;line-height:1.5;gap:16px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:23px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:.9rem;line-height:1.5;gap:16px;color:var(--muted)}
 ul,ol{padding-left:1.35em}
 li+li{margin-top:6px}
 .facts{display:grid;grid-template-columns:minmax(110px,.33fr) 1fr;gap:12px;font-size:.93rem}
@@ -394,7 +396,7 @@ footer .mono{font-size:.82rem;letter-spacing:.08em}
   .trial-line{gap:8px;grid-template-columns:4em 1fr auto 2.2em}
 }
 @media(max-width:860px){
-  .hero-inner{grid-template-columns:minmax(0,1fr);gap:26px;max-width:640px;padding-block:28px 38px}
+  .hero-inner{grid-template-columns:minmax(0,1fr);gap:26px;max-width:min(640px,var(--safe-width) - 24px);padding-block:28px 38px}
   .story{gap:15px}
   .story h1,:lang(en) .story h1{font-size:clamp(2.3rem,8vw,3.5rem)}
   .story p,:lang(en) .story p{max-width:100%}
