@@ -213,23 +213,35 @@ li+li{margin-top:6px}
 .rule-source{padding:13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:.89rem}
 .rule-source.selected{border-color:var(--green);background:var(--mint)}
 .access select[aria-invalid=true]{box-shadow:0 0 0 2px #cc5939}
+/* The calculator also occupies a half-width column on tablets. */
+#calc-output,.access .stack:has(>.rates){container-type:inline-size}
 .rates{display:grid;grid-template-columns:minmax(70px,1fr) 1fr 1fr;align-items:center;gap:12px;text-align:center;font-size:.89rem}
 .rates b{font-weight:500;color:var(--muted)}
 .rates strong{color:var(--accent);text-align:left}
 .rates strong:last-of-type{color:var(--green)}
 .rates input{text-align:center;font-variant-numeric:tabular-nums}
-.delta-group{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.delta-group>div{padding:14px;border-radius:12px;background:var(--pale);color:var(--accent);font-size:.83rem}
+.delta-group{display:flex;flex-wrap:wrap;gap:10px}
+.delta-group>div{flex:1 0 0;min-width:min-content;padding:14px;border-radius:12px;background:var(--pale);color:var(--accent);font-size:.83rem}
 .delta-group>div:nth-child(2){background:var(--mint);color:var(--green)}
 .delta-group>div:last-child{background:var(--ink);color:var(--paper)}
-.delta-group b{display:block;font-size:clamp(1.45rem,2.3vw,2rem);font-variant-numeric:tabular-nums}
+.delta-group b{display:block;white-space:nowrap;font-size:clamp(1.125rem,4.25cqi,1.65rem);font-variant-numeric:tabular-nums}
 .chart-key{display:flex;justify-content:space-evenly;gap:6px 12px;flex-wrap:wrap;color:var(--accent);font-size:.88rem;font-variant-numeric:tabular-nums}
-.chart-key span{display:flex;align-items:center;gap:8px}
+.chart-key span{display:flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:normal}
 .chart-key span:before{content:"";width:25px;border-top:3px solid}
 .chart-key span:last-child{color:var(--green)}
 .chart-key span:last-child:before{border-top-style:dashed}
 .slope{display:block;width:100%;height:auto;max-height:195px}
-@media(max-width:600px){.delta-group{gap:6px}.delta-group>div{padding:9px;font-size:.76rem}.rates{gap:7px}.rates input:not([type=checkbox]){padding-inline:4px}}
+@container (max-width:30rem){
+  .delta-group{gap:6px}
+  .delta-group>div{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:.5em;padding:8px 12px}
+  .delta-group b{margin-inline-start:auto;font-size:clamp(1.125rem,6.5cqi,1.45rem)}
+}
+@container (max-width:22rem){
+  .rates{grid-template-columns:1fr 1fr;gap:7px}
+  .rates span{display:none}
+  .rates strong{grid-column:1/-1;text-align:center}
+  .rates input:not([type=checkbox]){padding-inline:4px;font-size:min(1rem,8.4cqi)}
+}
 
 .preline{white-space:pre-wrap}
 .voice textarea{line-height:1.8}
@@ -387,7 +399,9 @@ footer .mono{font-size:.82rem;letter-spacing:.08em}
 .trial-bars div{height:11px;background:#8ca8c8;border-radius:0 3px 3px 0}
 .trial-bars div+div{background:var(--neon)}
 .trial-line:last-child .trial-bars div+div{background:var(--signal)}
-#net-change{font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+#trial-result{container-type:inline-size}
+#trial-result .response{flex-wrap:wrap}
+#net-change{margin-inline-start:auto;white-space:nowrap;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
 #studio .note-grid{background:#0e203b8a;border:1px solid #ffffff29;padding-block:5px}
 #studio .notes{background:linear-gradient(transparent calc(100% - 1px),#ffffff2e 0) 0 0/100% 15%;height:133px}
 #studio .note-button{color:#86edda}
@@ -443,6 +457,11 @@ footer .mono{font-size:.82rem;letter-spacing:.08em}
   .modes{gap:14px}
   .modes .btn{gap:4px;font-size:.84rem}
   .launches .btn{padding-inline:11px}
+}
+@container (max-width:16rem){
+  .trial-line{grid-template-columns:1fr auto;row-gap:5px}
+  .trial-line b{grid-column:2;grid-row:1}
+  .trial-bars{grid-column:1;grid-row:2}
 }
 
 /* Searchable directory */
