@@ -3,7 +3,8 @@ let toastTimer=0,busy=false,results=[],seq=0,shareURL='',gpsSeq=0,refit=false;
 const holder=$('modal'),recents=new Map();
 function toast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2900)}
 function modal(title,body){
- holder.innerHTML='<div class="topline"><h2>'+safe(title)+'</h2>'+btn('close',ico('x'),'',t('关闭','Close'))+'</div>'+body;
+ holder.setAttribute('aria-labelledby','modal-title');
+ holder.innerHTML='<div class="topline"><h2 id="modal-title">'+safe(title)+'</h2>'+btn('close',ico('x'),'',t('关闭','Close'))+'</div>'+body;
  if(!holder.open)holder.showModal()
 }
 function shut(){if(holder.open)holder.close()}
@@ -17,7 +18,10 @@ const ageSet=[[5,7],[8,10],[12,14]];
 function header(){
  document.documentElement.lang=en?'en':'zh-Hans';$('language').textContent=en?'中文':'EN';
  $('lab').href=en?'/?lang=en':'/?lang=zh';
- $('lab').setAttribute('aria-label',t('返回 Tian AI Lab','Back to Tian AI Lab'));
+ $('lab').setAttribute('aria-label',t('圈圈寻宝 LoopQuest · 返回 Tian AI Lab','LoopQuest 圈圈寻宝 · Back to Tian AI Lab'));
+ $('lab').title=t('返回 Tian AI Lab','Back to Tian AI Lab');
+ document.title=t('圈圈寻宝','LoopQuest')+' · Tian AI Lab';
+ $('surface').setAttribute('aria-label',t('寻宝地图，方向键移动，加减键缩放','Hunt map. Use arrow keys to move and + or − to zoom.'));
  $('wordmark').textContent=t('圈圈寻宝','LoopQuest');$('brandAlt').textContent=t('LoopQuest','圈圈寻宝');
  $('resume').hidden=routeView||!oldGame||oldGame.phase==='finish';$('resume').innerHTML=ico('book')+t('继续','Resume');
  $('guide').innerHTML=ico('help')+'<span class="hideSm">'+t('怎么玩','Help')+'</span>';$('guide').setAttribute('aria-label',t('怎么玩','Help'));
@@ -29,6 +33,7 @@ function header(){
 }
 function panel(){
  const sheet=$('sheet'),last=sheet.querySelector('.scroller')?.scrollTop||0;
+ const active=sheet.contains(document.activeElement)?document.activeElement:null;
  header();
  sheet.hidden=false;sheet.classList.toggle('expanded',expanded);
  if(routeView){
@@ -46,7 +51,13 @@ function panel(){
  h+='<div class="sub">'+btn('more',ico('sliders')+t('场景与其他需求','Setting & needs'),'micro')+btn('examples',ico('map')+t('换个示例','Try a place'),'micro')+'</div></div>';
  let foot=mode?btn('cancel',t('取消画圈','Cancel drawing'),'outline stretch'):routeView?btn('backgame',ico('map')+t('回到寻宝','Back to hunt'),'prime stretch'):btn('make',ico('chest')+(busy?t('寻找线索中…','Finding clues…'):t('生成寻宝','Build hunt')+'　·　'+gameCount(countCards())),'prime stretch','',busy?'disabled':'');
  sheet.innerHTML=h+'<div class="foot">'+(expanded&&!mode?btn('expand',t('收起设置，看地图','Close settings'),'micro stretch'):'')+foot+'</div>';
- sheet.querySelector('.scroller').scrollTop=last
+ sheet.querySelector('.scroller').scrollTop=last;
+ // The settings sheet is re-rendered in place. Preserve keyboard position.
+ if(active){
+  const button=[...sheet.querySelectorAll('button,select')].find(node=>node.getClientRects().length&&
+    (active.id?node.id===active.id:node.dataset.act===active.dataset.act));
+  (button||sheet.querySelector('.drag'))?.focus({preventScroll:true})
+ }
 }
 function guide(){
  modal(t('怎么玩','How to play'),'<ol><li>'+t('地图可以拖动、双指缩放。点「画圈」后用手指圈住想逛的地方，或轻点一次生成圆。','Drag to pan. Pinch to zoom. Choose Draw and trace any shape, or tap for a circle.')+'</li><li>'+t('点「加一圈」可选最多五处。也可以搜索地名、经纬度，或输入“去波多黎各雨林走 30 分钟”。','Add up to five loops. Search a place, coordinates or “El Yunque for 30 minutes”.')+'</li><li>'+t('调整年龄、时长、难度，点「生成寻宝」。分享二维码或自己开始。收集印章，按前三枚的顺序开宝箱。','Set ages, duration and difficulty. Build your hunt, then share a QR code or play. The first three stamps unlock the chest.')+'</li></ol><div class="tip">'+t('家长负责选路。地图只标参考点，不保证通行、开放或无障碍。只从公共区域观察，不临水、不攀爬、不进私宅。','An adult chooses a safe path. Markers do not guarantee access or opening hours. Stay on public paths, away from water and private property. No climbing.')+'</div><p class="muted">'+t('出题用内置题库与地图信息。位置权限完全可选。地图服务会收到浏览区域的图块请求，地名搜索使用 Photon。偏好和反馈不发给地图服务。','Clues use map data and a built-in library. Location is optional. Map providers receive tile requests for the area shown. Place search uses Photon. Preferences and feedback stay on this device.')+'</p><p class="muted">'+t('最近一局及题目反馈保存在此浏览器。选喜欢会优先，太难会降级，没找到会尽量避开。分享链接包含任务和地点，谨慎转发。','One recent hunt and clue ratings are stored here. Likes favor a clue, hard ratings simplify it, and missing clues are avoided. Shared links contain locations and clues. Share with care.')+'</p><div class="actions">'+btn('examples',t('试试示例','Try examples'))+btn('erase',t('管理本机记录','Local data'))+'</div>')
@@ -70,7 +81,7 @@ function more(){
  modal(t('场景与其他需求','Setting & needs'),'<div class="chiprow">'+biomes.map((v,i)=>pick('bio-'+i,tx(biomeNames[i]),C.b===v,'pref')).join('')+'</div><p>'+t('还能怎么配合孩子？','What else would help?')+'</p><textarea class="input" id="needs" rows="3" maxlength="160" placeholder="'+t('比如：安静一点，少走路，每隔几题就休息','Try quiet play, less walking or breaks')+'"></textarea><p class="muted">'+t('只在设备上识别短句、少走路、休息、安静、颜色这几类偏好，也可以改年龄、难度和时间。不用填写姓名或诊断。','Recognizes short clues, less walking, breaks, quiet play and color preferences, plus age, level and time. Stays here. No names or diagnoses needed.')+'</p>'+btn('apply',t('应用设置','Apply'),'prime stretch'))
 }
 function setResults(head,body){
- $('results').innerHTML='<div class="between"><strong>'+safe(head)+'</strong>'+btn('dismiss',ico('x'),'',t('关闭','Close'))+'</div>'+body;$('results').hidden=false
+ $('results').innerHTML='<div class="between"><strong role="status">'+safe(head)+'</strong>'+btn('dismiss',ico('x'),'',t('关闭','Close'))+'</div>'+body;$('results').hidden=false
 }
 function placeResults(list,head){
  results=list;
@@ -95,8 +106,21 @@ async function lookUp(s){
  return {p,e:n,z:n,meta,b:i==='leaf'?'park':i==='anchor'?'water':'auto',chosen:i&&x.name?{z:n,e:n,i,p,k:'osm'}:null}
  });
  if(list.length){recents.set(s,list);placeResults(list,t('选一个地点','Select a place'));return}
- }catch{if(id!==seq)return}
+ }catch{
+  if(id!==seq)return
+  return placePrompt(s,true)
+ }
  setResults(t('暂时没找到地点','No result right now'),'<div class="muted">'+t('试试英文地名加城市，或输入纬度、经度。也可以直接在地图画圈。','Try a place name plus city or latitude, longitude. You can also draw on the map.')+'</div>'+btn('examples',t('打开示例','Try examples'),'soft stretch'))
+}
+function placePrompt(text,failed=false){
+ const headline=failed?t('地点服务暂不可用','Place search unavailable'):t('确认要搜索的地名','Confirm place search');
+ setResults(headline,'<p class="muted">'+t('仅把下方的公共地名发送到 Photon。请删去姓名、地址及私人需求。','Only the text below goes to Photon. Remove names, addresses and private details.')+'</p>'+
+  '<input class="input" id="justplace" aria-label="'+t('公共地名','Public place name')+'" maxlength="80" autocomplete="off" value="'+safe(text.slice(0,80))+'">'+
+  btn('confirmplace',t(failed?'重试搜索':'搜索这个地名',failed?'Retry search':'Search this place'),'soft stretch')+
+  btn('examples',t('离线示例','Built-in examples'),'stretch'));
+ const field=$('justplace');
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();act('confirmplace')}};
+ field.focus({preventScroll:true})
 }
 function searchText(){
  const raw=$('query').value.trim();++seq;
@@ -107,10 +131,9 @@ function searchText(){
  if(match)return chooseArea(match);
  if(!s&&hits.length){$('results').hidden=true;$('query').value='';return}
  if(!s)return examples();
- if(hits.length||s!==raw||s.length>56||/孩子|家庭|过敏|诊断|症|敏感|儿子|女儿|不想|需求|[，;。]|kids?|children|adhd|autis|allerg|anxiety|daughter|son\b|quiet|family|special needs|[0-9]{6}/i.test(s)){
- setResults(t('只确认要搜索的地名','Confirm the place name'),'<p class="muted">'+t('只保留公共地名再搜索，其他内容请删掉。','Send only a public place to the search provider.')+'</p><input class="input" id="justplace" maxlength="80" value="'+safe(s)+'">'+btn('confirmplace',t('搜索这个地名','Search this place'),'soft stretch'));return
- }
- lookUp(s)
+ // Never send a raw walk description or preference to a geocoder.
+ // A public place is sent only after the user sees and confirms it.
+ placePrompt(s)
 }
 function locate(){
  if(!navigator.geolocation)return toast(t('无法定位，可以搜索地名','Location unavailable. Search a place.'));
@@ -159,7 +182,9 @@ function unpackPlan(text){
  return {k:catalog[k],a,d:d%3,bonus:Math.floor(d/3)-1,stamp:Math.floor(s/10),icon:badgeTypes[s%10],f:point}
  });
  let chapters=loops.map((z,i)=>{let n=cards.filter(c=>c.a===i).length;if(!n)throw Error();return {...z,z:zoneNameAt(z,false),e:zoneNameAt(z,true),n,minutes:Math.round(minutes*n/cards.length),metres:0}});
- en=!!english;return {v:1,seed,minutes,cards,chapters,areas:loops,quiet:!!(flags&1),rest:!!(flags&2),shape:!!(flags&4),still:!!(flags&8),short:!!(flags&16)}
+ const lang=new URLSearchParams(location.search).get('lang');
+ en=['en','zh'].includes(lang)?lang==='en':!!english;
+ return {v:1,seed,minutes,cards,chapters,areas:loops,quiet:!!(flags&1),rest:!!(flags&2),shape:!!(flags&4),still:!!(flags&8),short:!!(flags&16)}
 }
 function share(){
  shareURL=location.origin+location.pathname+'#q='+packPlan(game.plan);
@@ -176,7 +201,7 @@ function linkGame(){
  if(!location.hash.startsWith('#q='))return false;
  try{
  let p=unpackPlan(location.hash.slice(3));zones=p.areas;game=startState(p);game.shared=true;
- try{const [h,g]=JSON.parse(sessionStorage.getItem('loop.link'));if(h===location.hash&&g.shared)game=g}catch{}
+ try{const [h,g]=JSON.parse(sessionStorage.getItem('loop.link'));if(h===location.hash&&g?.shared&&validGame(g))game=g}catch{}
  header();renderGame();return true
  }catch{return false}
 }
@@ -229,11 +254,30 @@ async function act(a){
  case 'guide':return guide();
  case 'close':return shut();
  case 'erase':return modal(t('本机记录','Local records'),'<p>'+t('清除本浏览器上的寻宝存档和反馈？已发出的分享链接仍然有效。','Clear local hunt progress and ratings? Previously shared links will still work.')+'</p>'+btn('eraseyes',t('清除本机记录','Clear data'),'outline stretch'));
- case 'eraseyes':votes={};game=null;oldGame=null;saveLocal(voteBox,null);saveLocal(vault,null);try{sessionStorage.removeItem('loop.link')}catch{}shut();return goMap();
- case 'lang':en=!en;header();if(!$('play').hidden)return renderGame();panel();toolbar();return redraw();
+ case 'eraseyes':{
+  votes={};game=null;oldGame=null;recents.clear();historyZones=[];zones=[block(places[0])];
+  $('query').value='';
+  const ratings=saveLocal(voteBox,null),hunt=saveLocal(vault,null);
+  let link=true;
+  try{sessionStorage.removeItem('loop.link')}catch{link=false}
+  shut();goMap();
+  return toast(ratings&&hunt&&link?t('已清除寻宝存档与反馈','Saved hunt and ratings cleared.'):t('无法清除全部记录，请检查浏览器存储设置。','Check browser storage. Some records could not be cleared.'))
+ }
+ case 'lang':{
+  en=!en;
+  const url=new URL(location.href);url.searchParams.set('lang',en?'en':'zh');
+  history.replaceState(null,'',url);header();
+  if(!$('play').hidden)return renderGame();
+  panel();toolbar();return redraw()
+ }
  case 'examples':return examples();
  case 'dismiss':seq++;$('results').hidden=true;return;
- case 'confirmplace':return lookUp($('justplace').value.trim());
+ case 'confirmplace':{
+  const field=$('justplace'),text=field.value.trim();
+  if(!text){field.focus();return toast(t('请填写公共地名','Enter a public place.'))}
+  return lookUp(text)
+ }
+ case 'retrymap':return retryMap();
  case 'place':return chooseArea(results[v]);
  case 'gps':return locate();
  case 'plus':return zoom(1);
@@ -257,7 +301,7 @@ async function act(a){
  case 'route':return goMap(true);
  case 'backgame':routeView=false;return renderGame();
  case 'home':return goMap();
- case 'resume':if(oldGame){game=oldGame;if(game.shared)history.replaceState(null,'',location.pathname+'#q='+packPlan(game.plan));return renderGame()}return;
+ case 'resume':if(oldGame){game=oldGame;if(game.shared)history.replaceState(null,'',location.pathname+location.search+'#q='+packPlan(game.plan));return renderGame()}return;
  case 'share':return share();
  case 'copy':try{await navigator.clipboard.writeText(shareURL);$('copyStatus').textContent=t('链接已复制','Link copied')}catch{$('copytext').select();$('copyStatus').textContent=t('请长按复制上方链接','Select and copy the link')}return;
  case 'send':try{await navigator.share({title:t('圈圈寻宝','LoopQuest'),url:shareURL})}catch{}return;
@@ -284,5 +328,7 @@ window.addEventListener('hashchange',()=>{if(!linkGame())goMap()});
 connectMap();
 if(!linkGame()){
  const bad=location.hash.startsWith('#q=');
- goMap();if(bad)toast(t('分享链接不完整，请重新扫码','Invalid hunt link. Scan again.'))
+ goMap();
+ if(bad)toast(t('分享链接不完整，请重新扫码','Invalid hunt link. Scan again.'));
+ else if(brokenGame)toast(t('上局存档不可用。可开启新一局。','Previous hunt unavailable. Start a new one.'))
 }

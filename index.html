@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i4r1Loac1XeehXid2oMlrjhUrhLjO1HFPGU6YcS+rwI=' 'sha256-i68aB8PfGoaN/UzzP949Xr+yQqGZb67HNTYyYTvQU9w=' 'sha256-UDhwrGSc2Hp91uZ6FgECp0TYXSF1eWWvS7rnNSd5tEU=' 'sha256-ni7p+2L4jf4Y23lALPvPsTbn0lnyajRq1sLeKC6SEX4=' 'sha256-NXD68QbTQvCui59FCKLi/w45seMF+zt6x2BzmDkodtQ=' 'sha256-hPY6kVkMOwsTI57LJ2zxF+xxPHOvytuxCqWZ0UU2PhY=' 'sha256-AxTX2UWJdvFj9QRSN3WzKLgeBZ2941PjxfKscoYoQYM=' 'sha256-mqHnGIo60k2T7ppLV6Xa9Qmht2LTmcgS/hzDKIcIfx8=' 'sha256-CuyYP/SVjOcZe8A2b02nLf/5vT7OzeBBvohwKARdZNs='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R1MvAiYLua1cbqijW4hYfPpkrxgWX2fPCh2v0whCYmM=' 'sha256-uAzkotP3aowfwbm9IEVfCtniA/FcAk9nyfwCblLq4HY=' 'sha256-db6qAdnpoLcxZ3Uq+rzL9UuZFhH+mEQ7OViSqii40PI=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-AvobItG3YOUfux2qigD4pdgcUuqRi241yk/r6Ikcrw4=' 'sha256-Y3Te3FU+ykefBqwd1+Xx2Xi5pPdpamMtP/hoSogc1uQ=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-dBKW6/vMSjlQXQtmIOYgm66QMF2EMthehH8wfI3Q8Ck=' 'sha256-CuyYP/SVjOcZe8A2b02nLf/5vT7OzeBBvohwKARdZNs='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f8f6">
 <meta name="description" content="在 Tian AI Lab 体验中英文互动工具，练习电话对话、分析比赛与市场准入数据、校对口述指令，或做一段听音练习。">
@@ -98,6 +98,9 @@ summary::-webkit-details-marker{display:none}
 .warning{background:var(--warm);color:#774614}
 #save-alert{margin-top:14px}
 .notice{background:var(--mint);color:#075948}
+.reset-actions{margin-top:18px}
+input[aria-invalid=true]{box-shadow:0 0 0 2px #b34530}
+#lookup-error{grid-column:1/-1}
 .rule{border:0;border-top:1px solid var(--line);height:0;width:100%;margin:2px 0}
 .cols,.two,.grid3,.grid4{display:grid;gap:20px;align-items:start}
 .cols{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
@@ -115,8 +118,8 @@ dialog::backdrop{background:#18213a66;backdrop-filter:blur(3px)}
 dialog form{margin-bottom:14px}
 .toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);color:white;background:#18213a;box-shadow:var(--shadow);max-width:90vw;width:max-content;padding:13px 20px;border-radius:14px;pointer-events:none;font-size:.93rem}
 .toast.bad{background:#8c3527}
-.skip{position:fixed;top:-200px;left:12px;padding:12px;background:white;z-index:10}
-.skip:focus{top:10px}
+.skip{position:fixed;top:10px;left:12px;padding:12px;background:white;z-index:10}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:23px 0 28px;font-size:.8rem;color:var(--muted)}
 ul,ol{padding-left:1.35em}
 li+li{margin-top:6px}
@@ -409,7 +412,7 @@ li+li{margin-top:6px}
   }
   async function copy(txt) {
     try{await navigator.clipboard.writeText(txt);flash(t('已复制到剪贴板','Copied'))}
-    catch{dialog(t('请选择文字并手动复制','Select the text and copy manually'),`<textarea readonly rows="9">${e(txt)}</textarea>`,root=>{$('textarea',root).select()})}
+    catch{dialog(t('请选择文字并手动复制','Select the text and copy manually'),`<textarea aria-labelledby="dtitle" readonly rows="9">${e(txt)}</textarea>`,root=>{$('textarea',root).select()})}
   }
   const now=()=>new Date().toISOString()
   const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
@@ -423,7 +426,7 @@ li+li{margin-top:6px}
   const {t,l,e,i,link,btn,cfg,act,$}=c
   const title=where=>where==='#/about'?t('数据说明','Data and privacy'):t('双语互动工具','Bilingual tools')
   const extras=()=>[
-    {href:'/en/',icon:'book',name:t('看房笔记（英文）','Showing Notes'),
+    {href:t('/en/?lang=zh','/en/?lang=en'),icon:'book',name:t('看房笔记','Showing Notes'),
      summary:t('核对买家临时改动的时间和要求，整理英文跟进草稿。','Check a buyer’s change of plans before drafting a follow-up.')},
     {href:t('/hunt/','/hunt/?lang=en'),icon:'flag',name:t('圈圈寻宝','LoopQuest'),
      summary:t('在地图上画个圈，为孩子生成一场寻宝游戏。地图需要联网。','Draw a loop on the map for a family scavenger hunt. Maps use an internet connection.')}
@@ -486,7 +489,9 @@ li+li{margin-top:6px}
         <p>${t('每个演示都使用虚构素材或原创旋律。通过改变输入，可以看到判断依据和结果如何变化。所有计算在当前浏览器完成。','Every demo uses fictional data or original melodies. Change an input to see how the reasoning and result change. All computation stays in this browser.')}</p>
         <p>${t('本地存储会保留你的练习。请仅输入虚构内容，下载的文件由你保管。这里没有外部服务、录音或代办。','This browser saves your practice. Use fictional inputs and keep downloaded files safe. No connected services, recording or actions on your behalf.')}</p>
         <p>${t('圈圈寻宝是独立的地图应用。地图服务会收到显示区域的请求，搜索地名时还会收到搜索词。打开位置权限完全自愿。','LoopQuest is a separate map app. Map services receive requests for the area you view and the places you search for. Sharing your location is optional.')}</p>
-        <div>${btn('clean',t('清除五款工具的练习进度','Clear practice in all five tools'),'','reset')}</div></section>`
+        <h2>${t('五款工具的练习记录','Practice data for the five tools')}</h2>
+        <p class="sub">${t('可以下载 JSON 文件，之后在这台或其他设备导入。备份含你填写的文字，不含寻宝和看房笔记。文件未加密，请妥善保管。','Download a JSON file to resume here or on another device. This unencrypted file includes your typed text. LoopQuest and Showing Notes are separate. Store it privately.')}</p>
+        <div class="row">${btn('backup',t('下载备份','Download backup'),'primary','download')+btn('import',t('导入备份','Restore backup'),'','upload')+btn('clean',t('清除练习进度','Clear practice'),'ghost','reset')}</div></section>`
     if(where!=='#/')return
     return `${feature()}
       <section id="explore" class="stack" tabindex="-1"><div class="row between">
@@ -508,7 +513,7 @@ li+li{margin-top:6px}
       try {
         const stop=c.tools.music.attachPlayer(player(),$('#studio'),true)
         const set=k=>{
-          c.state.home.selection=k;c.save()
+          if(c.state.home.selection!==k){c.state.home.selection=k;c.save()}
           $('#earFeedback').innerHTML=feedback()
           root.querySelectorAll('[data-note]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.note===k)))
         }
@@ -537,6 +542,7 @@ li+li{margin-top:6px}
       scenes.includes(j.scene)&&[0,1,2].includes(j.store)&&caseOK(j.code)&&Object.hasOwn(labels(),j.phase)&&j.phase!=='ready'&&
       [j.wait,j.drops].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1000000)&&Array.isArray(j.answers)&&
       j.answers.every((a,k)=>data[j.scene][k]?.options.some(o=>a===o[0]))&&
+      (!['active','queue','dropped'].includes(j.phase)||j.answers.length<data[j.scene].length)&&
       (j.phase!=='done'||j.answers.length===data[j.scene].length&&j.answers.every((a,k)=>data[j.scene][k].options.some(o=>o[0]===a&&o[1]==='y'))))
   }
   const fill=s=>s.replaceAll('{date}','October 12').replaceAll('{time}','8:30 a.m.')
@@ -571,24 +577,24 @@ li+li{margin-top:6px}
   function render(s){
     const {job,questions,answers,phase,opening,identity,result}=details(s)
     const active=phase==='active', n=answers.length, q=questions[n]
-    const canResume=['follow','queue','dropped'].includes(phase)&&q
+    const canResume=['follow','queue','dropped'].includes(phase)&&q&&!answers.some(a=>a[0]==='refundNo')
     return `<div class="cols phone-grid">
       <section class="panel stack">
         <div class="row between"><h2>${t('练习案件','Practice case')}</h2>${badge(t('虚构 · 仅文字','Fiction · text only'))}</div>
         <div class="scene-tabs">${scenes.map(k=>btn('scene',title(k),'','','aria-pressed="'+(k===s.scene)+'" data-key="'+k+'"')).join('')}</div>
         <div class="two">
           <label>${t('虚构商家','Fictional business')}<select id="merchant">${stores.map((v,k)=>opt(k,v+(k===1?t('（同店别名）',' (alias)'):''),s.store)).join('')}</select></label>
-          <label>${t('模拟案号','Fictional case ID')}<input id="case" maxlength="18" autocomplete="off" value="${e(s.code)}" spellcheck="false"></label>
+          <label>${t('模拟案号','Fictional case ID')}<input id="case" aria-invalid="${!caseOK(s.code)}" ${caseOK(s.code)?'':'aria-describedby="case-error"'} maxlength="18" autocomplete="off" value="${e(s.code)}" spellcheck="false"></label>
         </div>
         <div id="assignment" class="stack tight">
-        ${!caseOK(s.code)?`<p class="warning" role="alert">${t('案号须以英文字母开头，使用 2–18 位字母、数字、空格或短横线。','Use 2–18 letters, digits, spaces or hyphens. Start with a letter.')}</p>`:''}
+        ${!caseOK(s.code)?`<p id="case-error" class="warning" role="alert">${t('输入 2–18 个字符，以英文字母开头，至少两个字母或数字，允许空格和短横线。','Use 2–18 characters. Start with a letter and include one more letter or digit. Spaces and hyphens are allowed.')}</p>`:''}
         <div class="row between">${btn('start',t('生成手卡并指派','Create card and assign'),'primary','check',caseOK(s.code)?'':'disabled')}
         ${s.jobs.length?btn('cases',t('案件记录','Cases')+' ('+s.jobs.length+')','ghost','book'):''}</div>
         ${job?`<p id="lock-note" class="sub small">${i('lock',14)} ${t('已有此任务，按商家、案号与动作拦截重复指派。','Existing task. Business, case and action block duplicates.')}</p>`:''}</div>
         <hr class="rule"><div class="row between"><h2>${t('文字演练','Text rehearsal')}</h2>${badge(labels()[phase],phase==='done'?'ok':phase==='active'?'ink':'hold')}</div>
         <div class="row small sub">${i('clock',16)} ${t('模拟等候','Wait')} ${job?.wait||0}s　${t('掉线','Drops')} ${job?.drops||0}　·　${n} / ${questions.length} ${t('答复','answers')}</div>
         <div class="progress" aria-hidden="true">${questions.map((r,k)=>`<span class="${k<n?'past':k===n?'current':''}"></span>`).join('')}</div>
-        <div id="outcome" class="${phase==='done'?'notice':['owner','dropped','follow'].includes(phase)?'warning':'note'}" role="status">${result}</div>
+        <div id="outcome" tabindex="-1" class="${phase==='done'?'notice':['owner','dropped','follow'].includes(phase)?'warning':'note'}" role="status">${result}</div>
         ${active&&q?`<div class="stack tight"><strong>${e(fill(q.ask))}</strong><p class="sub small">${t('选择虚构商家的答复','Choose the simulated reply')}</p>
           ${q.options.map(a=>btn('answer',`<span>${e(fill(a[2]))}${t('<small>'+e(a[3])+'</small>','')}</span>`,'answer','','data-key="'+e(a[0])+'"')).join('')}</div>`:''}
         <div class="row">
@@ -597,6 +603,7 @@ li+li{margin-top:6px}
         ${['active','dropped','queue'].includes(phase)?btn('follow',t('待跟进','Follow up')):''}
         ${job&&!['owner','done'].includes(phase)?btn('owner',t('要求付款或核身','Payment or ID request'),'','lock'):''}
         </div>
+        ${job&&n&&phase!=='owner'?btn('undoAnswer',t('撤回上条答复','Undo last reply'),'ghost compact','reset'):''}
         ${job&&n?`<details open><summary>${t('已留证据','Saved evidence')} · ${n}</summary><ol class="sub">${answers.map((a,k)=>`<li>${e(fill(a[2]))} ${t(e(a[3]),'')}</li>`).join('')}</ol></details>`:''}
       </section>
       <aside class="stack"><section class="panel stack hand">
@@ -635,11 +642,16 @@ li+li{margin-top:6px}
         s.jobs.push({scene:s.scene,store:s.store,code:s.code,phase:'active',answers:[],wait:0,drops:0})
         c.commit(['电话 · 创建演练','Phone · case created'])
       },
-      queue:()=>{job.wait+=30;phase('queue',['电话 · 排队','Phone · waiting'])},
-      drop:()=>{job.drops++;phase('dropped',['电话 · 掉线','Phone · disconnected'])},
+      queue:()=>{if(job.wait>999969)return flash(t('已达模拟等候上限。','Wait limit reached.'));job.wait+=30;phase('queue',['电话 · 排队','Phone · waiting'])},
+      drop:()=>{if(job.drops>=999999)return flash(t('已达模拟掉线上限。','Disconnect limit reached.'));job.drops++;phase('dropped',['电话 · 掉线','Phone · disconnected'])},
       follow:()=>phase('follow',['电话 · 待跟进','Phone · follow-up']),
       resume:()=>phase('active',['电话 · 继续','Phone · resumed']),
       owner:()=>phase('owner',['电话 · 须本人处理','Phone · handoff']),
+      undoAnswer:()=>{
+        if(!job?.answers.length||job.phase==='owner')return
+        job.answers.pop()
+        phase('active',['电话 · 撤回答复','Phone · reply undone'])
+      },
       answer:el=>{
         const questions=data[s.scene],q=questions[job.answers.length]
         const a=q.options.find(o=>o[0]===el.dataset.key)
@@ -709,7 +721,9 @@ li+li{margin-top:6px}
       <label>${t('赛季','Season')}<select id="season">${years.map(k=>opt(k,k,s.season)).join('')}</select></label>
       <label>${t('观察球队','Team perspective')}<select id="team">${options(s.season).map(id=>opt(id,teams[id],s.team)).join('')}</select></label>
       <label>${t('比赛 · UTC','Game · UTC')}<select id="game">${games(s.season,s.team).map(r=>opt(r[0],r[4].slice(5)+' · '+teams[(r[6][0]===s.team?r[7]:r[6])[0]],s.game)).join('')}</select></label>
-      <label>${t('按比赛编号定位','Find game by ID')}<span class="row finder"><input id="lookup" maxlength="16" value="${e(s.game)}" spellcheck="false">${btn('lookup',i('search'),'square','','aria-label="'+t('查找比赛','Find game')+'"')}</span></label></div>
+      <div class="label"><label for="lookup">${t('按比赛编号定位','Find game by ID')}</label><div class="row finder"><input id="lookup" list="game-ids" aria-describedby="lookup-error" maxlength="16" value="${e(s.game)}" spellcheck="false">${btn('lookup',i('search'),'square','','aria-label="'+t('查找比赛','Find game')+'"')}</div>
+        <datalist id="game-ids">${pre.map(r=>opt(r[0],r[1]+' · '+teams[r[6][0]]+' / '+teams[r[7][0]],'')).join('')}</datalist></div>
+      <p id="lookup-error" class="warning" role="alert" hidden></p></div>
       <div class="cols">
         <section class="stack">
           <div class="panel game-view stack gap"><div class="row between"><span class="mono">${s.season}　/　W${p.week}　/　${e(s.game)}</span>
@@ -742,12 +756,19 @@ li+li{margin-top:6px}
   }
   function bind(s,root){
     const choose=(r,team)=>{
-      if(!r)return flash(t('找不到比赛，保留原选择。','No matching game. Selection unchanged.'),true)
+      if(!r){
+        const input=$('#lookup'),error=$('#lookup-error')
+        error.hidden=false
+        error.textContent=t('找不到比赛，保留原选择。试试编号 ','No matching game. Selection unchanged. Try ')+pre.slice(0,3).map(r=>r[0]).join(' / ')
+        input.setAttribute('aria-invalid','true');input.focus();input.select()
+        return
+      }
       Object.assign(s,{game:r[0],season:r[1],team:[r[6][0],r[7][0]].includes(team)?team:r[6][0],revealed:false})
       c.commit(['体育 · 选择比赛','Sports · selected game'])
     }
     const search=()=>choose(byID.get($('#lookup').value.trim().toUpperCase()),s.team)
-    $('#lookup').onkeydown=ev=>{if(ev.key==='Enter')search()}
+    $('#lookup').oninput=()=>{$('#lookup-error').hidden=true;$('#lookup').removeAttribute('aria-invalid')}
+    $('#lookup').onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing)search()}
     $('#season').onchange=ev=>{
       const season=Number(ev.target.value),ids=options(season)
       const team=ids.includes(s.team)?s.team:ids[0]
@@ -863,7 +884,7 @@ li+li{margin-top:6px}
     return `<div class="rates"><span></span><b>${t('调整前','Before')}</b><b>${t('调整后','After')}</b>
       ${['a','b','c','d'].map((key,j)=>{
         const group=j<2?t('放宽组','Relaxed'):t('对照组','Control')
-        return (j%2?'':`<strong>${group}</strong>`)+`<input data-rate="${key}" inputmode="decimal" maxlength="24" value="${e(x[key])}" aria-label="${group} ${j%2?t('调整后','after'):t('调整前','before')}">`
+        return (j%2?'':`<strong>${group}</strong>`)+`<input data-rate="${key}" aria-invalid="${num(x[key])===null}" inputmode="decimal" maxlength="24" value="${e(x[key])}" aria-label="${group} ${j%2?t('调整后','after'):t('调整前','before')}">`
       }).join('')}</div>`
   }
   function render(s){
@@ -875,7 +896,7 @@ li+li{margin-top:6px}
       <div class="two gap"><div class="stack">
         <label>${t('选择案例','Case')}<select id="policy-case">${cases.map(d=>opt(d.id,d.id+' · '+(d.rules.some(q=>q.channel!==q.bodyChannel)?t('渠道冲突','Channel conflict'):!known(d.request.contract)?t('合同待核','Check contract'):t('期限变化','Term change')),s.id)).join('')}</select></label>
         <div class="two">${drop('contract',t('虚构合同','Contract'),['DEMO-X'])}${drop('channel',t('福利渠道','Channel'),['Medical','Pharmacy'])}</div>
-        <div class="two">${drop('phase',t('阶段','Phase'),['initial','continuation'])}<label>${t('申请月数','Months requested')}<input inputmode="numeric" maxlength="4" data-rule="months" value="${e(r.months)}"></label></div>
+        <div class="two">${drop('phase',t('阶段','Phase'),['initial','continuation'])}<label>${t('申请月数','Months requested')}<input inputmode="numeric" maxlength="4" data-rule="months" aria-invalid="${!/^[1-9]\d{0,3}$/.test(r.months)}" value="${e(r.months)}"></label></div>
         <label>${t('服务日','Service date')}<input data-rule="date" type="date" value="${e(r.date)}"></label>
         <div class="row">${btn('restoreCase',t('重置条件','Reset case'),'ghost','reset')}</div>
       </div><div id="rule-output" class="stack" aria-live="polite">${ruleOutput(s)}</div></div></section>
@@ -894,13 +915,18 @@ li+li{margin-top:6px}
   function bindRates(root,x,out,mini=false) {
     root.querySelectorAll('[data-rate]').forEach(el=>el.oninput=()=>{
       x[el.dataset.rate]=el.value
+      el.setAttribute('aria-invalid',String(num(el.value)===null))
       out.innerHTML=calcOutput(x,mini);c.save()
     })
   }
   function bind(s,root){
     const load=id=>{s.id=id;s.request={...cases.find(k=>k.id===id).request};c.commit(['准入 · 更换条件','Access · updated terms'])}
     $('#policy-case').onchange=ev=>load(ev.target.value)
-    root.querySelectorAll('[data-rule]').forEach(el=>el.oninput=()=>{s.request[el.dataset.rule]=el.value;$('#rule-output').innerHTML=ruleOutput(s);c.save()})
+    root.querySelectorAll('[data-rule]').forEach(el=>el.oninput=()=>{
+      s.request[el.dataset.rule]=el.value
+      el.setAttribute('aria-invalid',String(!el.value||el.dataset.rule==='months'&&!/^[1-9]\d{0,3}$/.test(el.value)))
+      $('#rule-output').innerHTML=ruleOutput(s);c.save()
+    })
     bindRates(root,s.did,$('#calc-output'))
     for(const id of ['denominator','shock'])$('#'+id).onchange=ev=>{s.did[id]=ev.target.checked;$('#calc-output').innerHTML=calcOutput(s.did);c.save()}
     act(root,{
@@ -945,7 +971,7 @@ li+li{margin-top:6px}
       const ids=unit.ids=[...new Set(numbers.map(m=>m[0].padStart(2,'0')))]
       const hasBudget=budget.test(v),hasTime=timing.test(v)
       const negRestart=/(?:不要|别|不许|无需|不再|禁止|不)\s*(?:重新启动|重启|重跑)|(?:do not|don't|don’t|without (?:a )?|never|no)\s*(?:restart|re-run|rerun)/i.test(v)
-      const hold=/(?:别|不要|禁止|不许|暂不|不再|不开|先不)\s*(?:再)?(?:新开|开|启动|执行|跑|建)|暂停|暂缓|推迟|取消|先放着|不开|不(?:启动|执行|运行|新开|跑)|别动|(?:do not|don't|don’t|never|no)\s+(?:open|start|launch|run)|\b(?:hold|pause|defer|cancel|skip|wait)\b/i.test(v)
+      const hold=/(?:别|不要|禁止|不许|暂不|不再|不开|先不|无需|不必|不应)\s*(?:再)?(?:新开|开|启动|执行|跑|新建|建)|暂停|暂缓|推迟|取消|先放着|不开|不(?:启动|执行|运行|新开|跑)|别动|\b(?:do not|don't|don’t|never|no|not)\s+(?:open|start|launch|run|create)|\b(?:hold|pause|defer|cancel|skip|wait)\b/i.test(v)
       const repair=/(?:续修|只改|修复|修订|修正|只修|修第|接着改|原窗口改|修改|补修)|\b(?:fix|revise|repair|patch)\b/i.test(v)
       const keep=/继续(?:跑|运行)?|保持(?:原|运行)|让它自己跑|照常跑|接着跑|维持|\b(?:keep|continue|resume|leave running)\b/i.test(v)
       const check=/进度|查看|只看|\bstatus\b|\bcheck progress\b/i.test(v)
@@ -958,7 +984,10 @@ li+li{margin-top:6px}
         (rows.get(last[0])?.kind==='check'&&/^(不要改|别改|不做修改)$/.test(v)))){
         unit.kind='limit';unit.ids=[last[0]];const r=rows.get(last[0]);r.limits.push(v);r.spans.push(unit);continue
       }
-      const ambiguous=danger.test(v)||(ids.length>1&&verbs.length>1)||ids.length>8||ids.some(id=>id==='00'||id.length>2)||
+      const unsupportedNegative=(!hold&&!negRestart&&/(?:不可|不允许|不得|不要|不再|禁止|别|无需|不必|不应|不想|不打算|不能|不能够|不会|请勿|勿|不准|暂不|未同意|不愿|拒绝|不同意|\b(?:not|never|no|avoid|without|cannot|\w+n['’]t)\b)/i.test(v))||
+        (hold&&(repair||keep||check))||
+        (/\b(?:not|no|never|\w+n['’]t)\s+(?:hold|pause|defer|cancel|skip|wait)\b|(?:别|不|勿)(?:要)?(?:暂缓|暂停|取消|推迟)/i.test(v))
+      const ambiguous=danger.test(v)||unsupportedNegative||(ids.length>1&&verbs.length>1)||ids.length>8||ids.some(id=>id==='00'||id.length>2)||
         (ids.length>1&&!/(?:和|与|及|、|跟|以及|\band\b|&)/i.test(v))||
         (ids.length>1&&(hold&&(repair||keep||check)||repair&&open||keep&&open))||
         (/重启|重跑|\brestart\b/i.test(v)&&!negRestart)||
@@ -1008,7 +1037,7 @@ li+li{margin-top:6px}
       }
       last=ids
     }
-    if(!spans.length)ask('请写明模拟项目编号和动作。','Provide a fictional project ID and an action.')
+    if(!spans.length||spans.at(-1)?.kind==='edit')ask('请写明模拟项目编号和最终动作。','Provide a fictional project ID and the final action.')
     return {rows:[...rows.values()],spans,questions}
   }
   function valid(s){
@@ -1199,8 +1228,8 @@ li+li{margin-top:6px}
       <span class="mono" aria-live="polite" id="playing">${s.bpm} BPM</span></div>`
   }
   function feedbackPanel(s){
-    const {alignment:a,comparison:b}=diagnostics(s)
-    if(!a)return `<p class="warning">${t('请填写 2–32 个音，用空格分隔。MIDI 值须在 36 至 96 之间，可带小数。','Enter 2–32 space-separated MIDI notes between 36 and 96. Decimals are allowed.')}</p>`
+    const {alignment:a}=diagnostics(s)
+    if(!a)return `<p role="alert" class="warning">${t('请填写 2–32 个音，用空格分隔。MIDI 值须在 36 至 96 之间，可带小数。','Enter 2–32 space-separated MIDI notes between 36 and 96. Decimals are allowed.')}</p>`
     const issues=a.events.filter(ev=>ev.status!=='ok')
     return `<div class="row between"><h3>${t('逐音偏差','Per-note deviation')}</h3>
       ${badge(t('整体偏移 ','Global shift ')+signed(a.offset)+t(' 半音',' semitones'),'ink')}</div>
@@ -1233,7 +1262,7 @@ li+li{margin-top:6px}
         <label>${t('比较样本','Comparison')}<select id="variant">${[['low',t('局部偏低','One flat note')],['up',t('整段升高两个半音','Up two semitones')],['match',t('与参照相同','Same as reference')],['edit',t('自定义音符序列','Edit note sequence')]].map(([v,n])=>opt(v,n,s.mode)).join('')}</select></label>
         <div class="inset stack tight"><span class="small">${t('参照 · MIDI','Reference · MIDI')}</span><span class="mono">${ref.join(' ')}</span>
         ${s.mode!=='edit'?`<span class="small">${t('比较 · MIDI','Comparison · MIDI')}</span><span class="mono">${sequence(s).actual.join(' ')}</span>`:''}</div>
-        ${s.mode==='edit'?`<label>${t('比较 · MIDI 数字，用空格分隔','Comparison · space-separated MIDI')}<textarea maxlength="300" rows="2" id="customNotes">${e(s.custom)}</textarea></label>`:''}
+        ${s.mode==='edit'?`<label>${t('比较 · MIDI 数字，用空格分隔','Comparison · space-separated MIDI')}<textarea maxlength="300" rows="2" id="customNotes" aria-invalid="${!decode(s.custom)}" aria-describedby="feedback">${e(s.custom)}</textarea></label>`:''}
         <label><input type="checkbox" id="relative" ${s.relative?'checked':''}>${t('允许整体移调','Allow global transposition')}</label>
         <p class="sub small">${t('这是音符序列对齐，未分析实际音频。没有麦克风或人声测试。','This aligns note sequences. No audio analysis, microphone or human voice testing.')}</p>
         <div class="row">${btn('report',t('导出报告','Export report'),'primary','download',sequence(s).actual?'':'disabled')+btn('wav',t('示范 WAV','Reference WAV'),'','music')}</div>
@@ -1249,7 +1278,7 @@ li+li{margin-top:6px}
       nodes=[]
       root.querySelectorAll('.note-button.now').forEach(el=>el.classList.remove('now'))
       if(status)status.textContent=s.bpm+' BPM'
-      $('#musicPlay',root)?.removeAttribute('aria-pressed')
+      for(const button of root.querySelectorAll('[data-action="play"],[data-action="compare"]'))button.setAttribute('aria-pressed','false')
     }
     function tone(hz,when,length,volume,type='sine'){
       const wave=ac.createOscillator(),envelope=ac.createGain()
@@ -1266,8 +1295,18 @@ li+li{margin-top:6px}
       const tag=run
       try{
         ac??=new (window.AudioContext||window.webkitAudioContext)()
-        if(ac.state!=='running')await ac.resume()
+        if(ac.state!=='running'){
+          // Some browsers never settle resume() without an available output.
+          status.textContent=t('正在连接音频…','Starting audio…')
+          let deadline
+          try{
+            await Promise.race([ac.resume(),new Promise((_,reject)=>{
+              deadline=setTimeout(()=>reject(Error('Audio output unavailable')),3000)
+            })])
+          }finally{clearTimeout(deadline)}
+        }
         if(tag!==run)return
+        if(ac.state!=='running')throw Error('Audio unavailable')
         const {reference,comparison,alignment}=diagnostics(s)
         if(mode==='compare'&&!comparison)return
         const ks=typeof one==='number'?[one]:small?[0,1,2,3,4,5]:indices(s,alignment)
@@ -1293,9 +1332,17 @@ li+li{margin-top:6px}
           }
           handles.push(setTimeout(()=>{if(tag===run){if(s.loop&&!small&&one===undefined)schedule();else stop()}},(elapsed+.04)*1000))
         }
-        $('#musicPlay',root)?.setAttribute('aria-pressed','true');schedule()
-      }catch{stop();c.flash(t('当前浏览器无法播放。可在工具中保存 WAV。','Playback unavailable. Save the WAV from the tool.'),true)}
+        if(one===undefined)$('[data-action="'+(mode==='compare'?'compare':'play')+'"]',root)?.setAttribute('aria-pressed','true')
+        schedule()
+      }catch{
+        if(tag!==run)return
+        stop()
+        if(ac&&ac.state!=='closed')ac.close().catch(()=>{})
+        ac=null
+        c.flash(t('暂时无法播放。请检查声音权限，或在完整练习中下载示范 WAV。','Playback unavailable. Check audio permissions or save the reference WAV from the full exercise.'),true)
+      }
     }
+    stop()
     act(root,{play:()=>play('reference'),stop,note:el=>play('one',+el.dataset.note),compare:()=>play('compare')})
     const previous=c.cleanup
     c.cleanup=()=>{stop();if(ac&&ac.state!=='closed')ac.close().catch(()=>{});previous?.()}
@@ -1314,6 +1361,7 @@ li+li{margin-top:6px}
     }
     if($('#customNotes'))$('#customNotes').oninput=ev=>{
       stop();s.custom=ev.target.value;c.save();$('#feedback').innerHTML=feedbackPanel(s)
+      ev.target.setAttribute('aria-invalid',String(!decode(s.custom)))
       for(const id of ['compare','report'])$('[data-action="'+id+'"]').disabled=!sequence(s).actual
     }
     act(root,{
@@ -1337,8 +1385,10 @@ li+li{margin-top:6px}
       c.tools[id]=module
     }catch(err){c.tools[id]=null}
   }
+  const requestedLanguage=()=>new URLSearchParams(location.search).get('lang')
+  c.state={lang:requestedLanguage()==='en'?'en':'zh'}
   function fresh(){
-    return {schema:'tian.local.v1',mode:cfg.mode,lang:'zh',tools:Object.fromEntries(mods.map(({slug})=>[slug,c.tools[slug]?.init()??{}])),home:home.init()}
+    return {schema:'tian.local.v1',mode:cfg.mode,lang:c.state.lang,tools:Object.fromEntries(mods.map(({slug})=>[slug,c.tools[slug]?.init()??{}])),home:home.init()}
   }
   c.fresh=fresh
   function validate(x) {
@@ -1362,8 +1412,14 @@ li+li{margin-top:6px}
     try{ if(raw!==null)validate(JSON.parse(raw));c.blocked=true }catch{damaged=true}
   }
   function readLanguage(){
-    const lang=new URLSearchParams(location.search).get('lang')
-    if(lang==='en'||lang==='zh')c.state.lang=lang
+    const lang=requestedLanguage()
+    if(lang==='en'||lang==='zh')setLanguage(lang)
+  }
+  function setLanguage(lang) {
+    const voice=c.state.tools.voice, samples=cfg.dataset.voice
+    // Switch a pristine sample only. Edited text and confirmations belong to the user.
+    if(voice?.analyzed && !voice.confirmed.length && voice.text===samples[c.state.lang])voice.text=samples[lang]
+    c.state.lang=lang
   }
   readLanguage()
   function warnings(){
@@ -1373,7 +1429,11 @@ li+li{margin-top:6px}
   }
   function showProblem(){
     const box=$('#save-alert')
-    if(box){box.hidden=!warnings();$('span',box).textContent=warnings()}
+    if(box){
+      box.hidden=!warnings();$('span',box).textContent=warnings()
+      $('[data-action="import"]',box).hidden=conflict
+      $('[data-action="reload"]',box).hidden=!conflict
+    }
   }
   c.save=()=>{
     if(damaged||conflict||c.blocked)return false
@@ -1385,11 +1445,75 @@ li+li{margin-top:6px}
     }catch{c.blocked=true;showProblem();return false}
   }
   c.restore=value=>{
-    c.state=validate(value);damaged=false
+    // Re-read before replacing anything, including when a second tab wrote
+    // between file selection and confirmation.
+    const next=validate(value)
+    if(conflict){$('#modal').close();showProblem();$('#save-alert').scrollIntoView({block:'center'});return false}
+    if(!c.blocked){
+      try{
+        if(localStorage.getItem(c.key)!==previous){conflict=true;$('#modal').close();showProblem();return false}
+      }catch{c.blocked=true}
+    }
+    next.lang=c.state.lang
+    c.state=next;damaged=false
     c.save();render()
+    return true
   }
   c.backup=()=>c.download('Tian-'+cfg.mode+'-'+Date.now()+'.json',JSON.stringify(c.state,null,2),'application/json')
-  window.addEventListener('storage',ev=>{if(ev.key===c.key||ev.key===null){conflict=true;showProblem()}})
+  function importBackup(){
+    if(conflict){showProblem();$('#save-alert').scrollIntoView({block:'center'});return}
+    c.dialog(t('从本机恢复练习','Restore practice from a file'),`
+      <div class="stack">
+        <p class="sub">${t('选择本工具箱导出的 JSON（不超过 512 KB）。文件只在本页读取，确认后才替换五款工具的练习。','Choose a JSON backup from this toolkit, up to 512 KB. The file stays on this device. Nothing changes until you confirm.')}</p>
+        <label>${t('备份文件','Backup file')}<input id="backup-file" type="file" accept=".json,application/json"></label>
+        <div id="import-result" class="stack" role="status"></div>
+        <div class="row">${btn('backup',t('先下载当前记录','Download current work'),'','download')}
+          ${damaged?btn('raw',t('保留损坏原件','Save damaged file')):''}
+          ${btn('acceptBackup',t('确认替换五款工具记录','Replace practice in all five tools'),'primary','check','disabled')}</div>
+      </div>`,box=>{
+        const field=$('#backup-file',box), result=$('#import-result',box), accept=$('[data-action="acceptBackup"]',box)
+        let candidate
+        field.onchange=async()=>{
+          candidate=null;accept.disabled=true;result.textContent=''
+          const file=field.files[0]
+          if(!file)return
+          try{
+            if(file.size>512*1024)throw Error()
+            const next=JSON.parse(await file.text())
+            if(field.files[0]!==file||!box.isConnected)return
+            if(!c.exact(next?.tools,mods.map(m=>m.slug))||mods.some(m=>!c.tools[m.slug]))throw Error()
+            candidate=validate(next)
+            result.innerHTML=`<p class="notice">${t('已验证文件格式。','Format verified.')} ${e(file.name)} · ${t('电话案件','Phone cases')} ${candidate.tools.phone.jobs.length} · ${t('已确认指令','Reviewed instructions')} ${candidate.tools.voice.confirmed.length}</p>
+              <p class="warning">${t('替换将覆盖当前练习。请先备份你想保留的内容。','Your current practice will be replaced. Back up anything you want to keep first.')}</p>`
+            accept.disabled=false
+          }catch{
+            if(field.files[0]!==file)return
+            candidate=null
+            result.textContent=t('无法导入。请选择完整的工具箱备份，检查文件格式和大小。原记录未改动。','Cannot restore. Check the file format, size and completeness. Existing work is unchanged.')
+          }
+        }
+        act(box,{backup:c.backup,raw:()=>c.download('Tian-recovery-original.txt',raw),acceptBackup:()=>{
+          if(candidate&&c.restore(candidate))flash(c.blocked?t('已载入本页，但无法持久保存。','Loaded in memory only.'):t('已恢复五款工具的练习。','Practice restored for all five tools.'))
+        }})
+      })
+  }
+  function resetCurrent(){
+    if(conflict||damaged){$('#save-alert').scrollIntoView({block:'center'});return}
+    const meta=c.meta
+    if(!meta||!c.tools[meta.slug])return
+    c.dialog(t('重置本工具？','Reset this tool?'),`
+      <p>${e(l(meta.name))} · ${t('恢复原始示例，其他工具不变。可以先导出当前记录。','Return to the original example. Other tools stay unchanged. Download your work first if needed.')}</p>
+      <div class="row reset-actions">${btn('backup',t('下载备份','Download backup'),'','download')+btn('confirmReset',t('确认重置','Confirm reset'),'primary','reset')}</div>`,box=>act(box,{backup:c.backup,confirmReset:()=>{
+        const next={...c.state,tools:{...c.state.tools,[meta.slug]:c.tools[meta.slug].init()}}
+        if(c.restore(next))flash(t('已恢复示例。','Example restored.'))
+      }}))
+  }
+  window.addEventListener('storage',ev=>{
+    if(ev.key===c.key||ev.key===null){
+      try{conflict=localStorage.getItem(c.key)!==previous}catch{c.blocked=true}
+      showProblem()
+    }
+  })
   const brand=()=>`<a class="brand" href="#/">${c.logo}<span>Tian AI Lab</span></a>`
   const moreLinks=()=>home.extras().map(x=>link(x.href,x.name+i('diagonal',14),'ghost')).join('')+
     link('#/about',t('关于','About'),'ghost')
@@ -1404,11 +1528,11 @@ li+li{margin-top:6px}
       <div class="row desktop-only">${moreLinks()}</div>
       </nav>
       <div class="row controls">${c.local&&c.meta?btn('backup',t('导出备份','Backup'),'ghost backup','download'):''}
-        ${btn('lang',t('EN','中文'),'language','globe','id="language" aria-label="'+t('English','中文')+'"')}
+        ${btn('lang',t('EN','中文'),'language','globe','id="language" aria-label="'+t('EN · English','中文')+'"')}
       </div></div></header>
     <div class="container warning row" id="save-alert" role="alert" ${warnings()?'':'hidden'}><span>${e(warnings())}</span>
     ${damaged?btn('raw',t('保留损坏原件','Save damaged file'))+btn('clearBroken',t('留存后重新开始','Save and restart')):''}
-    ${btn('backup',t('导出当前工作','Export current work'))}</div>`
+    ${btn('backup',t('导出当前工作','Export current work'))+btn('import',t('导入备份','Restore backup'),'','',conflict?'hidden':'')+btn('reload',t('载入另一窗口的记录','Load changes from the other tab'),'','',conflict?'':'hidden')}</div>`
   function fallback(msg) {
     return `<section class="panel stack"><h1>${msg}</h1><p>${t('可以返回首页打开其他工具。遇到文件损坏时，请从已校验的压缩包恢复。','Return home to try another tool. Restore a verified copy if a file is damaged.')}</p>${link('#/',t('返回首页','Back home'),'primary','back')}</section>`
   }
@@ -1421,12 +1545,22 @@ li+li{margin-top:6px}
     return `<div class="tool-heading"><div>
       ${link('#/',c.local?t('返回控制台','Back to console'):t('返回官网','Back home'),'ghost back','back')}
       <div class="row">${c.icon(slug)}<h1>${e(l(meta.name))}</h1></div></div>
-      <div class="row"><span class="sub mono">v${e(meta.version)}</span>${c.badge(c.local?home.level(meta):l(meta.data),'ink')}</div></div>
+      <div class="row">${c.badge(c.local?home.level(meta):l(meta.data),'ink')}${btn('resetCurrent',t('重置本工具','Reset tool'),'compact ghost','reset')}</div></div>
       <div class="tool-root ${slug}" id="workspace">${mod.render(s)}</div>`
   }
   let last=''
+  function rememberFocus(el){
+    if(!el||!app.contains(el))return ()=>{}
+    const keys=['action','key','value','song','note','rule','rate','confirm','id']
+    const id=el.id, attrs=keys.filter(k=>el.dataset[k]!=null).map(k=>[k,el.dataset[k]])
+    return ()=>{
+      const same=id?document.getElementById(id):attrs.length?[...app.querySelectorAll('button,input,select')].find(n=>attrs.every(([k,v])=>n.dataset[k]===v)):null
+      const next=same||$('#outcome')||$('#content')
+      if(next)next.focus({preventScroll:true})
+    }
+  }
   function render(focus=false){
-    const saved=document.activeElement?.id
+    const focusBack=rememberFocus(document.activeElement)
     const where=location.hash==='#content'?'#/':location.hash||'#/'
     const catalog=where==='#/tools'
     const meta=mods.find(x=>x.route===where)
@@ -1452,7 +1586,7 @@ li+li{margin-top:6px}
     }catch(err){console.error('Render failure',err);c.fail()}
     if(catalog&&(changed||focus))goToContent('#explore')
     else if(focus){window.scrollTo(0,0);body.focus({preventScroll:true})}
-    else if(saved)document.getElementById(saved)?.focus({preventScroll:true})
+    else focusBack()
   }
   function goToContent(selector){
     const target=$(selector)||$('#content')
@@ -1467,7 +1601,7 @@ li+li{margin-top:6px}
   act(app,{
     skip:(_,ev)=>{ev.preventDefault();goToContent('#content')},
     lang:()=>{
-      c.state.lang=t('en','zh')
+      setLanguage(t('en','zh'))
       if(location.protocol==='https:'||location.protocol==='http:'){
         const url=new URL(location.href)
         url.searchParams.set('lang',c.state.lang)
@@ -1475,7 +1609,10 @@ li+li{margin-top:6px}
       }
       c.save();render()
     },
-    backup:c.backup,
+    backup:c.backup,import:importBackup,resetCurrent,
+    reload:()=>c.dialog(t('载入最新记录？','Load latest practice?'),`
+      <p>${t('未保存的更改会丢失，请先下载当前工作。','Unsaved changes will be lost. Download current work first.')}</p>
+      <div class="row reset-actions">${btn('backup',t('下载备份','Download backup'),'','download')+btn('confirm',t('重新载入','Reload'),'primary','reset')}</div>`,box=>act(box,{backup:c.backup,confirm:()=>location.reload()})),
     raw:()=>c.download('Tian-recovery-original.txt',raw),
     clearBroken:()=>{c.download('Tian-recovery-original.txt',raw);damaged=false;c.save();render()}
   })
@@ -1495,7 +1632,11 @@ li+li{margin-top:6px}
     if(ev.key==='Escape'&&menu){menu.open=false;$('summary',menu).focus()}
   })
   window.addEventListener('hashchange',()=>{readLanguage();render(true)})
-  window.addEventListener('pagehide',()=>c.cleanup?.())
+  window.addEventListener('pagehide',()=>{c.cleanup?.();c.cleanup=null})
+  window.addEventListener('pageshow',ev=>{if(ev.persisted){
+    try{if(localStorage.getItem(c.key)!==previous)conflict=true}catch{c.blocked=true}
+    render()
+  }})
   render()
 }
 </script>

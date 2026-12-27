@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Tian AI Lab builds bilingual tools for small teams. Test how Showing Notes catches a change of plans before a real estate agent follows up.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="canonical" href="https://tianliao.dev/en/">
@@ -10,19 +10,52 @@
 nav a{display:inline-flex;align-items:center;min-height:44px}
 #demo,#about{scroll-margin-top:16px}
 @media(max-width:830px){header{gap:4px;padding:16px 0 10px}.intro{padding-top:24px}}
+.brand{text-decoration:none;color:var(--ink)}
+#review .row{justify-content:flex-start}
+#review #copy{width:auto;flex:1}
+#count{margin-left:auto;font-size:14px}
+#language{background:transparent}
+[lang=zh-Hans] body{font-family:"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+html:lang(zh) :is(h1,h2,blockquote){letter-spacing:0;line-height:1.3}
+@media(max-width:480px){nav{gap:10px}nav a{font-size:14px}#language{padding:8px}}
 </style></head><body>
-<header><strong>Tian AI Lab</strong><nav><a href="#demo">Try the demo</a><a href="#about">About</a><a href="/?lang=zh#/tools" lang="zh-Hans">中文工具箱</a></nav></header>
-<main><section class="intro"><div><span class="tag">Showing Notes / Interactive prototype</span>
-<h1>What changed after the showing?</h1>
-<p class="lead">A buyer moves the next visit and asks you to hold off on an offer. Review both instructions before drafting your follow-up.</p>
-<p>Try either fictional note in English or Chinese. Check the details you want to include, then copy the draft if it looks right.</p>
-<p class="note">The demo uses preset rules and examples. It runs in your browser and never contacts a client.</p></div>
+<header>
+  <a class="brand" id="home" href="/?lang=en"><strong>Tian AI Lab</strong></a>
+  <nav>
+    <a href="#demo" data-zh="试用">Try the demo</a>
+    <a href="#about" data-zh="关于">About</a>
+    <a id="catalog" href="/?lang=en#/tools" data-zh="全部工具">All tools</a>
+    <button id="language" lang="zh-Hans">中文</button>
+  </nav>
+</header>
+<main><section class="intro"><div><span class="tag" data-zh="看房笔记 · 交互原型">Showing Notes / Interactive prototype</span>
+<h1 data-zh="看完房，买家改了什么主意？">What changed after the showing?</h1>
+<p class="lead" data-zh="买家改了看房时间，又叮嘱先别出价。发出跟进消息前，逐条核对他的意思。">A buyer moves the next visit and asks you to hold off on an offer. Review both instructions before drafting your follow-up.</p>
+<p data-zh="选择一条虚构笔记，对照中英文原话。确认所有要求后，即可复制或下载英文草稿。">Select a fictional note in English or Chinese. Confirm every instruction to copy or download your English draft.</p>
+<p class="note" data-zh="演示使用预设案例和本地规则。不会联系客户或发送消息。">The demo uses preset rules and examples. It runs in your browser and never contacts a client.</p></div>
 <article class="book" id="demo" aria-label="Showing Notes demo">
-<div class="row"><select id="case" aria-label="Example"><option value="0">1. A change of day</option><option value="1">2. A missing time</option></select><div class="switch" role="group" aria-label="Source language"><button id="en" aria-pressed="true">English</button><button id="zh" aria-pressed="false" lang="zh-Hans">中文</button></div></div>
+<div class="row"><select id="case" aria-label="Example"><option value="0" data-zh="1. 看房日期改动">1. A change of day</option><option value="1" data-zh="2. 时间尚未确定">2. A missing time</option></select><div class="switch" role="group" aria-label="Source language"><button id="en" aria-pressed="true" lang="en">English</button><button id="zh" aria-pressed="false" lang="zh-Hans">中文</button></div></div>
 <blockquote id="quote">“Friday at three. <mark>Actually, Saturday at three.</mark> Please send the floor plan. Don’t make an offer yet.”</blockquote>
-<noscript>This interactive example needs JavaScript.</noscript>
-<div id="choices"></div><div id="review" hidden><small>Draft for review</small><div id="output" aria-live="polite"></div><button id="copy" class="primary">Copy draft</button><span id="status" role="status"></span></div>
-<p class="muted">Changing examples clears your selections. The draft stays here until you copy it.</p></article></section>
-<section class="story" id="about"><h2>About the lab</h2><div><p>Tian Liao founded Tian AI Lab in New Jersey to build bilingual software for independent professionals. Our first real estate prototype explores how agents can catch corrections in notes taken between appointments.</p><p>We are testing whether showing the original words alongside a draft helps people catch missing details. Our next step is to compare AI drafts with agent-written replies using fictional scenarios.</p><a href="mailto:hello@tianliao.dev">Share feedback with the founder</a></div></section>
-<section class="story"><h2>Other experiments</h2><div><p>Try <a href="/?lang=en#/tools/voice">instruction review</a> to spot conflicting requests or <a href="/?lang=en#/tools/phone">phone practice</a> to rehearse a difficult conversation.</p><a href="/?lang=en#/tools">Browse all five tools</a></div></section></main>
+<noscript>This interactive example needs JavaScript. 请打开 JavaScript 进行练习。</noscript>
+<div id="choices"></div>
+<div id="review" hidden>
+  <div class="row"><small data-zh="英文草稿">English draft</small><span id="count" role="status"></span></div>
+  <div id="output" aria-live="polite"></div>
+  <div class="row">
+    <button id="copy" class="primary" data-zh="复制草稿" disabled>Copy draft</button>
+    <button id="download" data-zh="下载 TXT" disabled>Save TXT</button>
+    <button id="reset" data-zh="重选">Reset</button>
+  </div>
+  <span id="status" role="status"></span>
+</div>
+<p id="saved" class="muted" data-zh="两则案例的勾选进度分别保存在当前标签页，关掉标签页后会清除。">Selections for each example stay in this tab until you close it.</p></article></section>
+<section class="story" id="about"><h2 data-zh="关于实验室">About the lab</h2><div><p data-zh="Tian Liao 在新泽西创立 Tian AI Lab，为独立从业者制作双语软件。首个房产原型关注经纪人如何在看房间隙的笔记中发现买家的改口。">Tian Liao founded Tian AI Lab in New Jersey to build bilingual software for independent professionals. Our first real estate prototype explores how agents can catch corrections in notes taken between appointments.</p><p data-zh="我们正在测试，将原话和草稿放在一起能否帮助经纪人发现遗漏。下一步计划用虚构案例比较 AI 草稿与经纪人的回复。">We are testing whether showing the original words alongside a draft helps people catch missing details. Our next step is to compare AI drafts with agent-written replies using fictional scenarios.</p><a href="mailto:hello@tianliao.dev" data-zh="向创始人反馈">Share feedback with the founder</a></div></section>
+<section class="story"><h2 data-zh="相关练习">Other experiments</h2><div>
+  <p data-zh="试试口述派工校对，找出前后冲突的要求。也可以在电话演练中练习一段英文对话。">Try instruction review to catch conflicting requests, or phone practice to rehearse a difficult conversation.</p>
+  <div class="row">
+    <a data-route="voice" href="/?lang=en#/tools/voice" data-zh="口述派工校对">Instruction review</a>
+    <a data-route="phone" href="/?lang=en#/tools/phone" data-zh="电话事务演练">Phone rehearsal</a>
+    <a data-route="" href="/?lang=en#/tools" data-zh="浏览全部工具">Browse all tools</a>
+  </div>
+</div></section></main>
 <footer><span>Tian AI Lab, New Jersey</span><a href="mailto:hello@tianliao.dev">hello@tianliao.dev</a></footer><script src="./demo.js"></script></body></html>

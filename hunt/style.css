@@ -143,3 +143,10 @@ nav{gap:4px}nav button{min-width:39px;padding:6px 9px;font-size:.875rem}#languag
 @media(max-width:370px){.compact{padding:0 11px}.compact .row button{font-size:.82rem}.brand strong{font-size:1rem}.compact .row button .i{display:none}.pref{padding:8px 10px}#tools button{padding:7px 9px}#scale{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #tools:has([data-act=backgame]){display:none}#sheet .scroller>h1{margin-top:8px}.location>div:first-child{min-width:0}.compact .title{line-height:1.35}
+
+#mapnote{gap:8px;width:max-content}
+#mapnote .micro{background:var(--mint);color:var(--green);padding-inline:12px;white-space:nowrap}
+#play h1:focus{outline:none}
+#raster{background:radial-gradient(#a7bcaa80 1px,transparent 1px) 0 0/16px 16px}
+@media(max-width:800px){#results{max-height:min(51dvh,calc(100dvh - var(--head) - var(--foot) - 82px))}}
+@media(max-width:370px){header:has(#resume:not([hidden])) .brand img{display:none}nav{gap:2px}#resume{padding-inline:5px}}

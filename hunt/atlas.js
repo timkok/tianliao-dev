@@ -75,11 +75,24 @@ function backupTiles(){
  for(let x=Math.max(0,Math.floor(V.c[0]*n-V.w/k/2));x<=Math.min(n-1,Math.floor(V.c[0]*n+V.w/k/2));x++)
  for(let y=Math.max(0,Math.floor(V.c[1]*n-V.h/k/2));y<=Math.min(n-1,Math.floor(V.c[1]*n+V.h/k/2));y++){
  let id=[z,x,y].join('/'),im=photoTiles.get(id);
- if(!im){im=new Image();im.alt='';im.onerror=()=>{attributionError=true;mapNote()};im.onload=()=>{attributionError=false;mapNote()};im.src='https://tile.openstreetmap.org/'+id+'.png';$('raster').append(im);photoTiles.set(id,im)}
+ if(!im){im=new Image();im.alt='';im.hidden=true;
+ im.onerror=()=>{if(im.isConnected){im.hidden=true;attributionError=true;mapNote()}};
+ im.onload=()=>{if(im.isConnected){im.hidden=false;refreshFallback()}};
+ im.src='https://tile.openstreetmap.org/'+id+'.png';$('raster').append(im);photoTiles.set(id,im)}
  let u=Math.round((x-V.c[0]*n)*k+V.w/2),v=Math.round((y-V.c[1]*n)*k+V.h/2);
  im.style.cssText='left:'+u+'px;top:'+v+'px;width:'+Math.ceil(k+.4)+'px;height:'+Math.ceil(k+.4)+'px';seen.add(id)
  }
  for(const [id,im] of photoTiles)if(!seen.has(id)){im.remove();photoTiles.delete(id)}
+ refreshFallback()
+}
+function refreshFallback(){
+ attributionError=[...photoTiles.values()].some(im=>im.complete&&!im.naturalWidth);
+ mapNote()
+}
+function retryMap(){
+ failed.clear();attributionError=false;
+ photoTiles.clear();$('raster').replaceChildren();
+ mapNote();redraw();$('surface').focus({preventScroll:true})
 }
 function tileP([x,y],tile,f){return geo([(tile.x+x/f.extent)/tile.n,(tile.y+y/f.extent)/tile.n])}
 function tagKind(value){
@@ -113,7 +126,11 @@ async function gather(){
 function drawBase(list){
  const g=$('terrain').getContext('2d'),W=V.w,H=V.h;g.clearRect(0,0,W,H);
  if(list.some(o=>failed.has(o.id))){$('raster').hidden=false;return}
- $('raster').hidden=true;g.fillStyle='#f3f1e7';g.fillRect(0,0,W,H);
+ if(!$('raster').hidden){
+  $('raster').hidden=true;photoTiles.clear();$('raster').replaceChildren();
+  attributionError=false;mapNote()
+ }
+ g.fillStyle='#f3f1e7';g.fillRect(0,0,W,H);
  const labels=[];
  for(let o of list){
  const data=tiles.get(o.id),k=o.k;
@@ -211,8 +228,11 @@ function redraw(){
  })
 }
 function mapNote(){
- let text=mode?t('用手指画一圈，松手就会合上。轻点可画标准圆。','Trace a loop or tap once for a circle.'):attributionError?t('底图暂不可用，标记仅供参考。可先体验任务。','Base map unavailable. Pins only. Try the clues.'):routeView?t('按编号看观察点，路线由家长现场判断。','Numbers show stops, not walking directions.'):'';
- $('mapnote').hidden=!text;$('mapnote').textContent=text
+ let text=mode?t('用手指画一圈，松手就会合上。轻点可画标准圆。','Trace a loop or tap once for a circle.'):attributionError?t('底图加载不全，可先体验任务。','Map incomplete. Try the clues.'):routeView?t('按编号看观察点，路线由家长现场判断。','Numbers show stops, not walking directions.'):'';
+ const note=$('mapnote'),retry=!mode&&attributionError;
+ if(note.dataset.message===text&&!!note.querySelector('button')===retry)return
+ note.dataset.message=text;note.hidden=!text;
+ note.innerHTML='<span>'+safe(text)+'</span>'+(retry?btn('retrymap',t('重试','Retry'),'micro'):'')
 }
 function toggleMode(next){
  mode=next;drawPath=[];expanded=false;$('results').hidden=true;if(!routeView)panel();toolbar();redraw()
@@ -291,5 +311,5 @@ function connectMap(){
  el.addEventListener('keydown',e=>{let moves={ArrowLeft:[-65,0],ArrowRight:[65,0],ArrowUp:[0,-65],ArrowDown:[0,65]};
  if(moves[e.key]){e.preventDefault();let [x,y]=moves[e.key];V.c=world(coords(V.w/2+x,V.h/2+y));redraw()}
  if(e.key==='+'||e.key==='-')zoom(e.key==='+'?1:-1);if(e.key==='Enter'&&mode)trace([geo(V.c)]);if(e.key==='Escape')toggleMode('')});
- window.addEventListener('resize',()=>resizeMap(false));window.addEventListener('online',()=>{failed.clear();attributionError=false;mapNote();redraw()})
+ window.addEventListener('resize',()=>resizeMap(false));window.addEventListener('online',()=>{if(failed.size||attributionError)retryMap()})
 }
