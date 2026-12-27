@@ -4,23 +4,91 @@
 <meta name="description" content="Tian AI Lab builds bilingual tools for small teams. Test how Showing Notes catches a change of plans before a real estate agent follows up.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="canonical" href="https://tianliao.dev/en/">
-<meta name="referrer" content="no-referrer"><title>Tian AI Lab | Showing Notes</title>
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f6ef">
+<link rel="alternate" hreflang="en" href="https://tianliao.dev/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tianliao.dev/en/?lang=zh">
+<title>Tian AI Lab | Showing Notes</title>
 <style>
-*{box-sizing:border-box}body{--ink:#102e2b;--teal:#006859;--line:#cbd8d1;color:var(--ink);background:#f7f6ef;margin:0;font:17px/1.5 system-ui,sans-serif}main,header,footer{width:min(1120px,90%);margin:auto}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid var(--line)}a{color:var(--teal);text-underline-offset:4px}nav a,header strong,footer a{font-size:15px}header strong{font-size:21px;letter-spacing:-.8px}header strong:before{content:'✳';font-size:24px;margin-right:9px;color:var(--teal)}h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;line-height:1.07;letter-spacing:-.045em;margin:0}h1{font-size:clamp(43px,5.3vw,74px);max-width:14ch}h2{font-size:clamp(34px,4vw,50px)}.intro{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:6%;padding:60px 0}p{max-width:60ch;margin:15px 0}small,.tag{font:700 12px/1.5 system-ui,sans-serif;color:var(--teal);letter-spacing:.09em;text-transform:uppercase}.tag{display:block;margin-bottom:18px}.lead{font-size:clamp(17px,1.5vw,20px);max-width:37ch}.book{background:white;padding:clamp(18px,3vw,36px);border:1px solid var(--line);border-top:5px solid var(--teal);box-shadow:0 12px 24px #173d3020;border-radius:3px}.row{gap:8px}button,select{font:inherit;font-size:15px;min-height:44px;color:var(--ink);background:white;border:1px solid #98aca4;border-radius:6px;padding:8px 13px;cursor:pointer;max-width:100%}button:hover,select:hover{background:#eff7f2}button[aria-pressed=true],button.primary{background:var(--ink);color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b24410;outline-offset:3px}blockquote{font-size:clamp(24px,2.25vw,31px);letter-spacing:-.026em;line-height:1.25;margin:23px 0}mark{background:#ffe5a1;color:inherit}label{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16px}input{accent-color:var(--teal);height:19px;width:19px;flex-shrink:0}#output{font-size:16px;padding:15px;background:#edf5f0;border-left:3px solid var(--teal);margin:14px 0;white-space:pre-line}.muted{font-size:14px;color:#48615a}.story{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.5fr;gap:24px;padding:45px 0}.story p{margin-top:0}.note{font-size:15px;color:#49615b;margin-top:26px}footer{border-top:1px solid var(--line);border-bottom:none;font-size:14px}#copy{width:100%}.switch{display:flex;gap:5px}.switch button{padding:6px 10px}#status{font-size:14px;display:block;margin-top:5px} @media(max-width:830px){.intro,.story{grid-template-columns:1fr;gap:26px;padding:32px 0}header{gap:10px}nav{gap:14px}.lead,h1{max-width:100%}}@media(max-width:370px){.switch{flex-wrap:wrap}nav{gap:10px}nav a{font-size:14px}}
-nav a{display:inline-flex;align-items:center;min-height:44px}
+:root{--ink:#102e2b;--muted:#49615b;--teal:#006859;--line:#cbd8d1;--field:#819d92;--page:#f7f6ef;--paper:white;--soft:#edf5f0;--focus:#b24410;color-scheme:light}
+:root[data-theme=dark]{--ink:#f2f7f1;--muted:#bacfc7;--teal:#85e3cb;--line:#38564b;--field:#71968c;--page:#0a1d1c;--paper:#122a29;--soft:#1e3c36;--focus:#ffbc62;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--page);font:17px/1.6 "Avenir Next","Segoe UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1120px,91%);margin:auto}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:.88rem}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px}
+a:hover{text-decoration-thickness:2px}
+.brand{gap:8px;color:var(--ink);font:bold 1.36rem/1.1 "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:-.055em;text-decoration:none}
+.brand svg{color:var(--teal);width:34px}
+nav{gap:24px}
+nav a{font-size:.95rem;font-weight:600}
+h1,h2,blockquote{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:400;line-height:1.07;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.65rem,5.3vw,4.6rem);max-width:14ch}
+h2{font-size:clamp(2.125rem,4vw,3rem)}
+.intro{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:6%;padding:55px 0}
+p{max-width:60ch;margin:15px 0}
+small,.tag{font:700 .825rem/1.5 system-ui,sans-serif;color:var(--teal);letter-spacing:.09em;text-transform:uppercase}
+.tag{display:block;margin-bottom:18px}
+.lead{font-size:clamp(1.07rem,1.5vw,1.25rem);max-width:37ch}
+.book{background:var(--paper);padding:clamp(18px,3vw,36px);border:1px solid var(--line);border-top:5px solid var(--teal);box-shadow:0 12px 24px #173d3017;border-radius:4px}
+.row{gap:8px}
+button,select{font:inherit;font-size:1rem;min-height:44px;color:var(--ink);background:var(--paper);border:1px solid var(--field);border-radius:7px;padding:8px 13px;cursor:pointer;max-width:100%;touch-action:manipulation}
+:is(button:enabled,select):hover{background:var(--soft);border-color:var(--ink)}
+button[aria-pressed=true],button.primary,button:is(.primary,[aria-pressed=true]):hover:enabled{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.63;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+blockquote{font-size:clamp(1.48rem,2.25vw,1.94rem);letter-spacing:-.02em;line-height:1.34;margin:22px 0;text-wrap:pretty}
+mark{background:#ffe5a1;color:#102e2b}
+label{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:1rem;cursor:pointer}
+input{accent-color:var(--teal);height:19px;width:19px;flex-shrink:0;margin:0}
+#output{font-size:1rem;padding:15px;background:var(--soft);border-left:3px solid var(--teal);margin:14px 0;white-space:pre-line}
+.muted{font-size:.88rem;color:var(--muted);margin-bottom:0}
+.story{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.5fr;gap:24px;padding:45px 0}
+.story p{margin-top:0}
+.note{font-size:.94rem;color:var(--muted);margin-top:26px}
+.switch{display:flex;gap:5px}
+.switch button{padding:6px 11px}
 #demo,#about{scroll-margin-top:16px}
-@media(max-width:830px){header{gap:4px;padding:16px 0 10px}.intro{padding-top:24px}}
-.brand{text-decoration:none;color:var(--ink)}
+#review{margin-top:14px}
 #review .row{justify-content:flex-start}
-#review #copy{width:auto;flex:1}
-#count{margin-left:auto;font-size:14px}
+#review #copy{flex:1}
+#count{margin-left:auto;font-size:.9rem}
+#progress{display:flex;gap:4px;margin-top:8px}
+#progress span{height:5px;flex:1;background:var(--line);border-radius:3px}
+#progress .done{background:var(--teal)}
+#status{font-size:.9rem;display:block;margin-top:7px}
+#status:empty{margin:0}
 #language{background:transparent}
-[lang=zh-Hans] body{font-family:"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
-html:lang(zh) :is(h1,h2,blockquote){letter-spacing:0;line-height:1.3}
-@media(max-width:480px){nav{gap:10px}nav a{font-size:14px}#language{padding:8px}}
+:lang(zh):is(h1,h2,blockquote){letter-spacing:0;line-height:1.38}
+@media(max-width:950px){.intro{gap:4%}.book>div:first-child{align-items:flex-start;flex-direction:column}}
+@media(max-width:830px){
+  .intro,.story{grid-template-columns:1fr;gap:26px;padding:32px 0}
+  .book>div:first-child{align-items:center;flex-direction:row}
+  header{gap:6px;padding-block:11px}nav{gap:15px}.lead,h1{max-width:100%}
+  h1{font-size:clamp(2.38rem,8vw,3.3rem)}:lang(zh) h1{font-size:clamp(2.15rem,8vw,3rem)}
+  .tag{margin-bottom:12px}.note{margin:16px 0 0}
+}
+@media(max-width:530px){
+  header{padding:9px 0 7px}
+  .brand{font-size:1.19rem;gap:6px}.brand svg{width:29px}
+  nav{gap:12px}nav a{font-size:.9rem}
+  #language{padding:7px;min-width:42px}
+  .intro{padding-top:20px;gap:22px}
+  .switch button{padding-inline:9px}
+  #review .row:last-of-type button{font-size:.94rem;padding-inline:10px}
+  #review #copy{flex:auto}
+}
+@media(max-width:460px){:lang(en) header nav{width:100%}header:lang(en){gap:0}}
+@media(max-width:389px){
+  header nav{width:100%}
+  .book>div:first-child{align-items:stretch;flex-direction:column}
+  .switch button{flex:1}
+}
+@media print{header,footer,.story,#review button,#saved,.note{display:none}.intro{display:block}.book{break-inside:avoid;box-shadow:none}}
 </style></head><body>
 <header>
-  <a class="brand" id="home" href="/?lang=en"><strong>Tian AI Lab</strong></a>
+  <a class="brand" id="home" href="/?lang=en"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z"/><circle cx="29" cy="26" r="3" fill="#fb764b"/></svg><strong>Tian AI Lab</strong></a>
   <nav>
     <a href="#demo" data-zh="试用">Try the demo</a>
     <a href="#about" data-zh="关于">About</a>
@@ -40,6 +108,7 @@ html:lang(zh) :is(h1,h2,blockquote){letter-spacing:0;line-height:1.3}
 <div id="choices"></div>
 <div id="review" hidden>
   <div class="row"><small data-zh="英文草稿">English draft</small><span id="count" role="status"></span></div>
+  <div aria-hidden="true" id="progress"></div>
   <div id="output" aria-live="polite"></div>
   <div class="row">
     <button id="copy" class="primary" data-zh="复制草稿" disabled>Copy draft</button>
@@ -48,7 +117,7 @@ html:lang(zh) :is(h1,h2,blockquote){letter-spacing:0;line-height:1.3}
   </div>
   <span id="status" role="status"></span>
 </div>
-<p id="saved" class="muted" data-zh="两则案例的勾选进度分别保存在当前标签页，关掉标签页后会清除。">Selections for each example stay in this tab until you close it.</p></article></section>
+<p id="saved" class="muted" data-zh="两则案例的勾选进度分别保存在当前标签页。">Selections are saved separately for each example in this tab.</p></article></section>
 <section class="story" id="about"><h2 data-zh="关于实验室">About the lab</h2><div><p data-zh="Tian Liao 在新泽西创立 Tian AI Lab，为独立从业者制作双语软件。首个房产原型关注经纪人如何在看房间隙的笔记中发现买家的改口。">Tian Liao founded Tian AI Lab in New Jersey to build bilingual software for independent professionals. Our first real estate prototype explores how agents can catch corrections in notes taken between appointments.</p><p data-zh="我们正在测试，将原话和草稿放在一起能否帮助经纪人发现遗漏。下一步计划用虚构案例比较 AI 草稿与经纪人的回复。">We are testing whether showing the original words alongside a draft helps people catch missing details. Our next step is to compare AI drafts with agent-written replies using fictional scenarios.</p><a href="mailto:hello@tianliao.dev" data-zh="向创始人反馈">Share feedback with the founder</a></div></section>
 <section class="story"><h2 data-zh="相关练习">Other experiments</h2><div>
   <p data-zh="试试口述派工校对，找出前后冲突的要求。也可以在电话演练中练习一段英文对话。">Try instruction review to catch conflicting requests, or phone practice to rehearse a difficult conversation.</p>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f3e8">
+<meta name="theme-color" content="#f7f3e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c212c" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Port Scout • A quiet, illustrated scavenger hunt for Charleston and Savannah. Play on the road or from your seat.">
@@ -132,6 +133,20 @@ header{margin:0 0 18px;gap:7px}
 @media(max-width:370px){.wrap{width:calc(100% - 16px)}.main,.sheet{padding:14px}.day,.book{font-size:10.5px}.brand{font-size:20px}.brand svg{width:28px}.break,.lang{padding:7px 9px}.tag .place{font-size:13px}.task{font-size:17px}.mode button{font-size:13px}.tools button{padding:8px}.bar,.days{gap:3px}}
 @media(max-width:385px){.longname{display:none}.shortname{display:inline}}
 @media(max-height:740px) and (max-width:759px){.left .panorama{max-height:119px;background:#94d4df}.main{padding-top:13px}.mode{margin:10px 0}.task{margin:10px 0 13px}.option{min-height:48px}.tools{margin-top:9px}}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#f2f8fc;--jade:#88e6c6;--paper:#132f3c;--cream:#0c212c;--rust:#ffb196;--edge:#416272;--muted:#bdd4dc}
+ .break,.day[aria-current],.tag{background:#234a61}
+ .gold,.day b,.day b svg,.day[aria-current] b svg,.book,.primary,.mode button[aria-pressed=true]{color:#10384b}
+ .day,.mode,.mode button:not([aria-pressed=true]),.stoplist button,.tools button:first-child,.option .key,.rail,.stamphead .print{background:#1c4051;color:var(--ink)}
+ .stoplist button[aria-current]{background:#14534e}
+ .option{background:#122d39;border-color:#6f94a2;box-shadow:0 2px #0b2633}
+ .option:hover{background:#16493f}
+ .option .end{color:var(--jade)}
+ .bubble{background:#513d20;color:#fff2cc}
+ #offline.ready{color:var(--jade)}
+ button:focus-visible,a:focus-visible{outline-color:#ffce63}
+}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
 <body>

@@ -1,4 +1,16 @@
 "use strict";
+const prefersDark=matchMedia("(prefers-color-scheme: dark)");
+function refreshTheme(){
+  let theme="";
+  try{theme=localStorage.getItem("tian.lab.theme")}catch{}
+  const dark=theme?theme==="dark":prefersDark.matches;
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  document.querySelector('meta[name="theme-color"]').content=dark?"#0a1d1c":"#f7f6ef";
+}
+refreshTheme();
+prefersDark.addEventListener("change",refreshTheme);
+addEventListener("storage",e=>{if(e.key==="tian.lab.theme"||e.key===null)refreshTheme()});
+
 const byId=id=>document.getElementById(id);
 const scenarios=[
  {zh:["按周六下午三点核对，取消周五的时间。","记下发送户型图的要求。","暂不出价。"],
@@ -42,6 +54,11 @@ function update(){
   const done=checked.every(Boolean);
   byId("output").lang=draft.length?"en":document.documentElement.lang;
   byId("output").textContent=draft.length?draft.join(" "):t("逐条勾选你确认的要求。","Select the instructions you can confirm.");
+  byId("progress").replaceChildren(...checked.map(value=>{
+    const segment=document.createElement("span");
+    if(value)segment.className="done";
+    return segment;
+  }));
   byId("count").textContent=draft.length+" / "+checked.length+t(" 已确认"," reviewed");
   byId("status").textContent=done?"":t("核对全部要求后可复制或下载。","Review every instruction to copy or save.");
   byId("copy").disabled=byId("download").disabled=!done;

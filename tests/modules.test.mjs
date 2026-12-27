@@ -105,3 +105,39 @@ test('musical diagnostics preserve the original examples and reject incomplete c
   const shorter=original.ref.slice(1)
   assert.equal(music.align(original.ref,shorter,false).events.filter(e=>e.status==='missing').length,1)
 })
+
+test('both languages surface every tool with its audience and operational limits',()=>{
+  const lab=sandbox.TL_home(c)
+  const initial=c.state.lang
+  for(const lang of ['en','zh']){
+    c.state.lang=lang
+    const directory=lab.directory()
+    assert.equal(directory.length,7)
+    assert.equal(new Set(directory.map(x=>x.href)).size,7)
+    for(const product of directory){
+      assert.match(product.href,/^(#\/tools\/\w+|\/(en|hunt)\/\?lang=(zh|en))$/)
+      assert.ok(product.type&&product.limit&&product.summary)
+      assert.ok(['text','numbers','play'].includes(product.group))
+    }
+    for(const query of ['看房笔记','showing','圈圈寻宝','loopquest','DID'.toLowerCase()]){
+      assert.equal(directory.filter(item=>item.search.includes(query)).length,1)
+    }
+    const home=lab.render('#/')
+    assert.equal((home.match(/data-action="feature"/g)||[]).length,3)
+    assert.equal((home.match(/data-action="pick"/g)||[]).length,3)
+    assert.equal((lab.render('#/tools').match(/data-slug=/g)||[]).length,7)
+  }
+  c.state.lang=initial
+})
+
+test('the opening exercise and the reviewer agree on each correction',()=>{
+  const home=sandbox.TL_home(c),initial=c.state.lang
+  for(const lang of ['en','zh']){
+    c.state.lang=lang
+    const text=home.render('#/').match(/<blockquote>(.*?)<\/blockquote>/)[1].replace(/<\/?mark>/g,'')
+    const parsed=c.tools.voice.parse(text)
+    assert.equal(parsed.questions.length,0)
+    assert.deepEqual(Array.from(parsed.rows,row=>[row.id,row.kind]),[['61','open'],['62','hold'],['74','repair']])
+  }
+  c.state.lang=initial
+})
