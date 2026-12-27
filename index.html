@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bfgUkQpjG3wUvnP2RE1wlPoA05F4YZYw1fEv1wJj9uA=' 'sha256-kicpg0JceUIMAm/kzuLZeprME0I2B1AfcJqh3SDZtRg=' 'sha256-f4b2EwxFO2XD8PPKhwvnmMhJ+QKayMNCX+nMog3lINY=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-YAuLywCAx6y/anKvSADWymRSw1Qu0Rr+BswgDu4ApEU=' 'sha256-YVwFf/VF6Cr8TF0QeYdwdC/JNJ6ky1Ifd0B5T6SkXGY=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-Fuwy5DBMe/q0S2iASpRTKccSn4XO0sUmZozsrh1sA94=' 'sha256-BLAkoft0h/WIbJQRXKb67rwKZiEUr49+2x6E6Kq5yfw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bfgUkQpjG3wUvnP2RE1wlPoA05F4YZYw1fEv1wJj9uA=' 'sha256-kicpg0JceUIMAm/kzuLZeprME0I2B1AfcJqh3SDZtRg=' 'sha256-f4b2EwxFO2XD8PPKhwvnmMhJ+QKayMNCX+nMog3lINY=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-dbisRh4b9VA6ADU8gMvtf53qBydJAfoDTOj1y6DAy7Y=' 'sha256-YVwFf/VF6Cr8TF0QeYdwdC/JNJ6ky1Ifd0B5T6SkXGY=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-Fuwy5DBMe/q0S2iASpRTKccSn4XO0sUmZozsrh1sA94=' 'sha256-BLAkoft0h/WIbJQRXKb67rwKZiEUr49+2x6E6Kq5yfw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0b1929">
 <meta name="description" content="在 Tian AI Lab 试用七款双语产品。校对口述、撰写看房草稿、演练英语电话、分析数据、练耳或在地图上设计寻宝游戏。">
@@ -212,6 +212,7 @@ li+li{margin-top:6px}
 
 .rule-source{padding:13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:.89rem}
 .rule-source.selected{border-color:var(--green);background:var(--mint)}
+.access select[aria-invalid=true]{box-shadow:0 0 0 2px #cc5939}
 .rates{display:grid;grid-template-columns:minmax(70px,1fr) 1fr 1fr;align-items:center;gap:12px;text-align:center;font-size:.89rem}
 .rates b{font-weight:500;color:var(--muted)}
 .rates strong{color:var(--accent);text-align:left}
@@ -1124,10 +1125,32 @@ main.container #explore{padding-block:0}
   const {t,e,i,$,local,act,btn,opt,badge}=c
   const demo=()=>({a:'20',b:'26',c:'18',d:'23',denominator:false,shock:false})
   const init=()=>({id:cases[0].id,request:{...cases[0].request},did:demo()})
-  const valid=s=>c.exact(s,['id','request','did'])&&cases.some(f=>f.id===s.id)&&
-    c.exact(s.request,['date','contract','channel','phase','months'])&&Object.values(s.request).every(v=>c.str(v,48))&&
-    c.exact(s.did,['a','b','c','d','denominator','shock'])&&['a','b','c','d'].every(k=>c.str(s.did[k],24))&&
-    typeof s.did.denominator==='boolean'&&typeof s.did.shock==='boolean'
+  // Use the same case-specific choices in the form and the backup validator.
+  // The saved values are stable across languages, including the missing option.
+  const choices={contract:['DEMO-X'],channel:['Medical','Pharmacy'],phase:['initial','continuation']}
+  const options=(sample,key)=>[...new Set([sample.request[key],...choices[key],''])]
+  const labels={Medical:'医疗福利',Pharmacy:'药房福利',initial:'首次申请',continuation:'续期申请'}
+  const zh=v=>Object.hasOwn(labels,v)?labels[v]:v
+  const display=v=>t(zh(v),v)
+  const dateOK=x=>{
+    if(!c.str(x,10)||!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(x))return false
+    const day=new Date(x+'T00:00:00Z')
+    return Number.isFinite(day.valueOf())&&day.toISOString().slice(0,10)===x
+  }
+  const monthsOK=x=>/^[1-9]\d{0,3}$/.test(x)
+  const filled=(key,v)=>key==='date'?dateOK(v):key==='months'?monthsOK(v):!!v
+  // Unfinished numbers are editable drafts. Reject only strings that the
+  // single-line controls cannot preserve verbatim or cannot accept as input.
+  const draft=(v,n)=>c.str(v,n)&&!/[\0\r\n]/.test(v)
+  function valid(s){
+    if(!c.exact(s,['id','request','did'])||!c.exact(s.request,['date','contract','channel','phase','months'])||
+      !c.exact(s.did,['a','b','c','d','denominator','shock']))return false
+    const sample=cases.find(f=>f.id===s.id),r=s.request
+    return !!sample&&Object.keys(choices).every(k=>options(sample,k).includes(r[k]))&&
+      (r.date===''||dateOK(r.date))&&draft(r.months,4)&&
+      ['a','b','c','d'].every(k=>draft(s.did[k],24))&&
+      typeof s.did.denominator==='boolean'&&typeof s.did.shock==='boolean'
+  }
   const messages={
     missing:['字段缺失或月份无效。请补齐日期、合同、渠道、阶段和正整数月数。','Supply the date, contract, channel, phase and a positive whole month count.'],
     identity:['合同标识不完整或不一致。请人工核对两端的完整合同号。','Check the complete contract on both sides. Missing, masked or different identifiers cannot match.'],
@@ -1136,15 +1159,14 @@ main.container #explore{padding-block:0}
     met:['满足这项模拟期限条件。其他要求仍须人工核对。','The term component is met. Review all other requirements manually.'],
     over:['超过该模拟期限上限。仅适用于当前条件，需人工核对例外。','Above this term cap. Review applicable exceptions manually.']
   }
-  const dateOK=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
   const known=x=>x&&!/unknown|not provided|redacted|缺失|null|\*|^n\/a$/i.test(x.trim())
   function evaluate(s){
     const r=s.request,docs=cases.find(f=>f.id===s.id).rules
-    const eligible=docs.filter(f=>f.start<=r.date&&f.end>=r.date)
+    const eligible=dateOK(r.date)?docs.filter(f=>f.start<=r.date&&f.end>=r.date):[]
     const policy=eligible.length===1?eligible[0]:null
     const unknown=why=>({status:'Unknown',why,policy})
-    if(Object.values(r).some(v=>!v.trim())||!/^[1-9]\d{0,3}$/.test(r.months))return unknown('missing')
-    if(!dateOK(r.date)||!policy)return unknown('date')
+    if(Object.values(r).some(v=>typeof v!=='string'||!v.trim())||!monthsOK(r.months))return unknown('missing')
+    if(!policy)return unknown('date')
     if(!known(r.contract)||!known(policy.contract)||policy.contract!==r.contract)return unknown('identity')
     if(policy.channel!==policy.bodyChannel||policy.channel!==r.channel||r.phase!==policy.phase)return unknown('scope')
     return +r.months<=policy.cap?{status:'Y',why:'met',policy}:{status:'N',why:'over',policy}
@@ -1182,9 +1204,11 @@ main.container #explore{padding-block:0}
       pick('仅核对虚构期限，不用于诊疗或个人保障决策。','Fictional terms only. No clinical or individual coverage decision.'),
       pick('案例   ','Case   ')+s.id,
       pick('服务日期   ','Service date   ')+(s.request.date||empty),
-      pick('合同、渠道、阶段   ','Contract, channel, phase   ')+[s.request.contract,s.request.channel,s.request.phase].map(v=>v||empty).join(' / '),
+      pick('合同、福利渠道、阶段   ','Contract, channel, phase   ')+[s.request.contract,s.request.channel,s.request.phase].map(v=>v?pick(zh(v),v):empty).join(' / '),
       pick('申请月数   ','Requested months   ')+(s.request.months||empty),
-      ...docs.map(q=>q.ref+'   '+q.start+join+q.end+'   '+q.channel+' / '+q.bodyChannel+'   '+q.phase+
+      ...docs.map(q=>q.ref+'   '+q.start+join+q.end+'   '+
+        pick('首页 '+q.contract+' / '+zh(q.channel)+' / '+zh(q.phase)+'   条款页 '+zh(q.bodyChannel),
+          q.channel+' / '+q.bodyChannel+'   '+q.phase)+
         pick('   月数上限 ','   cap ')+q.cap+(q.row?pick('   证据行 ','   evidence row ')+q.row:'')),
       pick('期限结果   ','Term component   ')+status+'   '+pick(...messages[r.why]),'',
       pick('独立汇总示例   /   每万人','SEPARATE AGGREGATE EXAMPLE   /   PER 10,000'),
@@ -1197,12 +1221,12 @@ main.container #explore{padding-block:0}
   function ruleOutput(s){
     const v=evaluate(s),p=v.policy,src=cases.find(f=>f.id===s.id)
     return `<div class="row between"><h3>${t('期限分量','Term component')}</h3>${badge(t(({Y:'符合 · Y',N:'超出 · N',Unknown:'待核实 · Unknown'})[v.status],v.status),v.status==='Y'?'ok':'hold')}</div>
-      <div class="${v.status==='Unknown'?'warning':'note'}">${v.status!=='Unknown'?`<strong>${e(s.request.months)} ${v.status==='Y'?'≤':'>'} ${p.cap} ${t('个月','months')}</strong><br>`:''}${t(...messages[v.why])}</div>
+      <div id="term-reason" class="${v.status==='Unknown'?'warning':'note'}">${v.status!=='Unknown'?`<strong>${e(s.request.months)} ${v.status==='Y'?'≤':'>'} ${p.cap} ${t('个月','months')}</strong><br>`:''}${t(...messages[v.why])}</div>
       <div class="row between"><h3>${t('条件与证据','Terms and evidence')}</h3><span class="mono">${e(src.id)} ${local?' / '+t('逐例行 ','case row ')+src.row:''}</span></div>
       ${src.rules.map(q=>`<div class="rule-source stack tight ${q===p?'selected':''}">
        <div class="row between"><strong>${e(q.ref)} ${local?'· '+t('原文索引行 ','source row ')+q.row:''}</strong>${q===p?badge(t('日期命中','Date match'),'ok'):''}</div>
        <div>${q.start} → ${q.end} · ≤ ${q.cap} ${t('个月','months')}</div>
-       <small>${t('首页','Cover')}　${e(q.contract)} / ${q.channel} / ${q.phase}<br>${t('条款页','Terms')}　${q.bodyChannel}</small></div>`).join('')}
+       <small>${t('首页','Cover')}　${e(q.contract)} / ${e(display(q.channel))} / ${e(display(q.phase))}<br>${t('条款页','Terms')}　${e(display(q.bodyChannel))}</small></div>`).join('')}
        <p class="sub small">${t('仅判断虚构案例中的期限。其他条件、例外及全部实际保障均未核实。','Fictional term check only. Other conditions, exceptions and actual coverage remain unverified.')}</p>`
   }
   function chart(values){
@@ -1244,19 +1268,23 @@ main.container #explore{padding-block:0}
   }
   function render(s){
     const r=s.request,k=cases.find(f=>f.id===s.id),x=s.did
-    const drop=(id,label,vals)=>`<label>${label}<select data-rule="${id}">${[...new Set([k.request[id],...vals,''])].map(v=>opt(v,v||t('缺失','Missing'),r[id])).join('')}</select></label>`
+    const field=id=>{
+      const invalid=!filled(id,r[id])
+      return `data-rule="${id}" required aria-invalid="${invalid}"${invalid?' aria-describedby="term-reason"':''}`
+    }
+    const drop=(id,label)=>`<label>${label}<select ${field(id)}>${options(k,id).map(v=>opt(v,v?display(v):t('缺失','Missing'),r[id])).join('')}</select></label>`
     return `<section class="panel stack gap">
-      <div class="row between"><div class="stack tight"><div class="over">01 / Evidence</div><h2>${t('虚构条款核对','Fictional term check')}</h2></div>
+      <div class="row between"><div class="stack tight"><div class="over">01 / ${t('证据','Evidence')}</div><h2>${t('虚构条款核对','Fictional term check')}</h2></div>
       ${badge(local?t('修订版合成切片','Adapted synthetic subset'):t('原创虚构案例','Original example'),'ok')}</div>
       <div class="two gap"><div class="stack">
         <label>${t('选择案例','Case')}<select id="policy-case">${cases.map(d=>opt(d.id,d.id+' · '+(d.rules.some(q=>q.channel!==q.bodyChannel)?t('渠道冲突','Channel conflict'):!known(d.request.contract)?t('合同待核','Check contract'):t('期限变化','Term change')),s.id)).join('')}</select></label>
-        <div class="two">${drop('contract',t('虚构合同','Contract'),['DEMO-X'])}${drop('channel',t('福利渠道','Channel'),['Medical','Pharmacy'])}</div>
-        <div class="two">${drop('phase',t('阶段','Phase'),['initial','continuation'])}<label>${t('申请月数','Months requested')}<input inputmode="numeric" maxlength="4" data-rule="months" aria-invalid="${!/^[1-9]\d{0,3}$/.test(r.months)}" value="${e(r.months)}"></label></div>
-        <label>${t('服务日','Service date')}<input data-rule="date" type="date" value="${e(r.date)}"></label>
+        <div class="two">${drop('contract',t('虚构合同','Contract'))}${drop('channel',t('福利渠道','Channel'))}</div>
+        <div class="two">${drop('phase',t('阶段','Phase'))}<label>${t('申请月数','Months requested')}<input inputmode="numeric" maxlength="4" ${field('months')} value="${e(r.months)}"></label></div>
+        <label>${t('服务日','Service date')}<input ${field('date')} type="date" max="9999-12-31" value="${e(r.date)}"></label>
         <div class="row">${btn('restoreCase',t('重置条件','Reset case'),'ghost','reset')}</div>
       </div><div id="rule-output" class="stack" aria-live="polite">${ruleOutput(s)}</div></div></section>
       <section class="panel stack gap">
-      <div class="row between"><div class="stack tight"><div class="over">02 / Difference in differences</div><h2>${t('独立差分计算器','Independent comparison')}</h2></div>${badge(t('每万人 · 合成汇总数','Synthetic counts per 10,000'))}</div>
+      <div class="row between"><div class="stack tight"><div class="over">02 / ${t('双重差分','Difference in differences')}</div><h2>${t('独立差分计算器','Independent comparison')}</h2></div>${badge(t('每万人 · 合成汇总数','Synthetic counts per 10,000'))}</div>
       <div class="two gap"><div class="stack">
         ${fields(x)}
         <p class="sub small">${t('各填 0 到 10,000，可保留四位小数。修改不会影响上方条款。','Use 0 to 10,000 with up to four decimals. These inputs do not affect the term check.')}</p>
@@ -1283,8 +1311,13 @@ main.container #explore{padding-block:0}
     const load=id=>{s.id=id;s.request={...cases.find(k=>k.id===id).request};c.commit(['准入 · 更换条件','Access · updated terms'])}
     $('#policy-case').onchange=ev=>load(ev.target.value)
     root.querySelectorAll('[data-rule]').forEach(el=>el.oninput=()=>{
-      s.request[el.dataset.rule]=el.value
-      el.setAttribute('aria-invalid',String(!el.value||el.dataset.rule==='months'&&!/^[1-9]\d{0,3}$/.test(el.value)))
+      const key=el.dataset.rule
+      if(key==='date'&&el.value&&!dateOK(el.value))el.value=''
+      s.request[key]=el.value
+      const invalid=!filled(key,el.value)
+      el.setAttribute('aria-invalid',String(invalid))
+      if(invalid)el.setAttribute('aria-describedby','term-reason')
+      else el.removeAttribute('aria-describedby')
       $('#rule-output').innerHTML=ruleOutput(s);c.save()
     })
     bindRates(root,s.did,$('#calc-output'))

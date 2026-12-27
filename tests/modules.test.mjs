@@ -188,3 +188,83 @@ test('opening a project while keeping the current run needs clarification',()=>{
     assert.equal(voice.valid({text,analyzed:false,confirmed:[]}),true)
   }
 })
+
+test('access backups accept exactly the available choices for each example, including missing values',()=>{
+  const access=c.tools.access
+  for(const sample of config.dataset.access){
+    const s={...access.init(),id:sample.id,request:{...sample.request}}
+    for(const contract of [sample.request.contract,'DEMO-X','']){
+      for(const channel of ['Medical','Pharmacy','']){
+        for(const phase of ['initial','continuation','']){
+          assert.equal(access.valid({...s,request:{...s.request,contract,channel,phase}}),true)
+        }
+      }
+    }
+    for(const bad of [{contract:'DEMO-Z'},{channel:'医疗福利'},{channel:'medical'},{phase:'new'},{phase:null}]){
+      assert.equal(access.valid({...s,request:{...s.request,...bad}}),false)
+    }
+  }
+  const blue=access.init()
+  assert.equal(access.valid({...blue,id:'Cedar'}),false) // DEMO-A is not a choice on Cedar.
+  for(const months of ['','0','1e2','-']){
+    const draft={...blue,request:{...blue.request,months},did:{...blue.did,a:'.'}}
+    assert.equal(access.valid(draft),true)
+    assert.equal(access.evaluate(draft).status,'Unknown')
+    assert.equal(access.difference(draft.did).diff,null)
+  }
+  for(const months of ['12345','4\n','4\0',4]){
+    assert.equal(access.valid({...blue,request:{...blue.request,months}}),false)
+  }
+  for(const a of ['2\r0','2\n0','0'.repeat(25),20]){
+    assert.equal(access.valid({...blue,did:{...blue.did,a}}),false)
+  }
+})
+
+test('an invalid service date never marks a matching document, even inside the text range',()=>{
+  const access=c.tools.access,s=access.init()
+  for(const date of ['2032-02-30','2031-02-29','2032-04-31','2032-00-02','0000-01-01','2032-02-0x','2032-2-03','2032-03-01Z',null,20320301,'','2033-01-01']){
+    s.request.date=date
+    assert.equal(access.valid(s),date===''||date==='2033-01-01',date)
+    assert.equal(access.evaluate(s).status,'Unknown')
+    assert.equal(access.evaluate(s).policy,null)
+    assert.doesNotMatch(access.render(s),/日期命中|Date match/)
+  }
+  for(const [date,ref,status] of [
+    ['2032-01-01','Blue · A','Y'],['2032-02-29','Blue · A','Y'],['2032-05-31','Blue · A','Y'],
+    ['2032-06-01','Blue · B','N'],['2032-12-31','Blue · B','N']
+  ]){
+    s.request.date=date
+    assert.equal(access.valid(s),true)
+    assert.equal(access.evaluate(s).policy.ref,ref)
+    assert.equal(access.evaluate(s).status,status)
+  }
+})
+
+test('access fields announce restored omissions and localize evidence independently of the export language',()=>{
+  const access=c.tools.access,s=access.init(),initial=c.state.lang
+  try{
+    for(const lang of ['zh','en']){
+      c.state.lang=lang
+      for(const key of Object.keys(s.request)){
+        const draft={...s,request:{...s.request,[key]:''}}
+        assert.equal(access.valid(draft),true)
+        const markup=access.render(draft)
+        assert.match(markup,new RegExp('data-rule="'+key+'" required aria-invalid="true" aria-describedby="term-reason"'))
+        assert.match(markup,/id="term-reason"/)
+      }
+      const hill={...s,id:'Hill',request:{...s.request,channel:'Pharmacy',phase:'continuation'}}
+      const markup=access.render(hill)
+      assert.equal(access.evaluate(hill).status,'Unknown')
+      assert.match(markup,lang==='zh'?/value="Pharmacy" selected>药房福利</:/value="Pharmacy" selected>Pharmacy</)
+      assert.match(markup,lang==='zh'?/value="continuation" selected>续期申请</:/value="continuation" selected>continuation</)
+      assert.match(markup,lang==='zh'?/首页　DEMO-A \/ 医疗福利 \/ 首次申请<br>条款页　药房福利/:/Cover　DEMO-A \/ Medical \/ initial<br>Terms　Pharmacy/)
+      const zh=access.summary(hill,'zh'),en=access.summary(hill,'en')
+      assert.match(zh,/DEMO-A \/ 药房福利 \/ 续期申请/)
+      assert.match(zh,/Hill · A.*首页 DEMO-A \/ 医疗福利 \/ 首次申请.*条款页 药房福利/)
+      assert.doesNotMatch(zh,/Medical|Pharmacy|initial|continuation/)
+      assert.match(en,/DEMO-A \/ Pharmacy \/ continuation/)
+      assert.match(en,/Hill · A.*Medical \/ Pharmacy   initial/)
+      assert.match(en,/No clinical or individual coverage decision/)
+    }
+  }finally{c.state.lang=initial}
+})
