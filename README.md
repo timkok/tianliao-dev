@@ -32,6 +32,12 @@ The five practice tools accept fictional inputs. Their versioned local state use
 
 Showing Notes retains only example selections and display state within a tab. LoopQuest stores the latest game and ratings locally. It requests map tiles for the visible area and requires confirmation before sending search text to the place provider. Location is optional. Share links contain coordinates. Do not put real locations, private links or personal records in test fixtures, issues or screenshots.
 
+## Link previews
+
+The three public entry pages advertise separate 1200 × 630 PNGs in `cards/`. The image URLs and canonical addresses are constants. The cards never read a draft, local storage, a game or a location. An actual game invitation may still include a location in its URL. Review the link before sharing.
+
+The application runs without loading the images. To update the artwork, edit `scripts/social-cards.mjs` and run `node scripts/social-cards.mjs` with Inkscape 1.4, Liberation Sans and Noto Sans CJK SC installed. This optional export uses the existing fox mascot. Review the generated files, the image descriptions and all three pages before committing. No export tools are required in production.
+
 ## Release
 
 Review changes on a feature branch. Keep CNAME, .nojekyll, content security policy, existing indexed routes, local storage keys and game URL formats intact. Test the feature branch in both languages, including a narrow phone and a keyboard session. Submit for owner review before publishing. For rollback, revert the relevant commits newest first in a separate review branch, rerun checks and verify the served edition after the approved release. Do not delete stored user progress.
