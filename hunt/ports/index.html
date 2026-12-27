@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3e8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Port Scout • A quiet, illustrated scavenger hunt for Charleston and Savannah. Play on the road or from your seat.">
+<title>Port Scout · Charleston &amp; Savannah</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2310384b'/%3E%3Cpath d='M16 3L20 15 29 16 19 19 16 29 13 19 3 16 12 13Z' fill='%23ffc652'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#10384b;--jade:#126558;--paper:#fffefa;--cream:#f7f3e8;--rust:#af3e22;--gold:#ffc652;--edge:#d4ded7;--muted:#49636b;--p:22px}
+body{margin:0;font:17px/1.45 ui-rounded,"Avenir Next",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);-webkit-text-size-adjust:100%;min-height:100svh}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-decoration:none}
+button{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:9px 14px;background:none;font-weight:710;text-align:center;line-height:1.25}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #177aac;outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,3.2vw,38px);line-height:1.12;letter-spacing:-.042em;font-weight:810;text-wrap:balance}
+:lang(zh) h1{letter-spacing:.015em;line-height:1.24}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.02em}
+svg{display:block;flex:none}
+.wrap{width:min(100% - 42px,1030px);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom))}
+header,.bar,.foot,.mode,.tag,.stamphead,.rail{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:0 0 18px;gap:7px}
+.brand{display:inline-flex;align-items:center;font-size:27px;font-weight:920;line-height:1;letter-spacing:-1.25px;gap:9px;padding:0;margin-right:auto}
+.brand small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:780;letter-spacing:.21em;margin-top:6px;text-align:left}
+.ghost,.switch{background:var(--paper);border:1.5px solid #c4d3cd;font-size:15px}
+.lang{padding:7px 12px}
+.break{background:var(--ink);color:white;font-size:15px;padding:8px 15px}
+.bar{margin:0 0 20px;gap:6px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;gap:5px}
+.day{min-height:58px;position:relative;background:#e9e9de;padding:8px 5px;color:#405963;font-size:15px;font-weight:680;gap:8px}
+.day[aria-current]{background:var(--ink);color:white;font-weight:770}
+.day[aria-current] svg{color:#ffce63}
+.day b{display:grid;place-items:center;position:absolute;top:-6px;right:-3px;min-width:21px;height:21px;background:var(--gold);color:var(--ink);border:2px solid var(--cream);border-radius:50%}
+.day b svg,.day[aria-current] b svg{color:var(--ink)}
+.book{background:#ffdf9a;color:var(--ink);font-size:15px;align-self:stretch;padding:9px 17px}
+.card{border-radius:23px;background:var(--paper);border:1px solid #c9d1c5;box-shadow:0 5px 0 #173e4c0c;overflow:hidden}
+.game{display:grid;grid-template-columns:.95fr 1.05fr;align-items:start;gap:19px}
+.left{min-width:0}
+.panorama{width:100%;height:auto}
+.tag{padding:11px 17px;background:var(--ink);color:white;min-height:54px}
+.tag .place{font-size:16px;font-weight:710;display:flex;gap:9px;align-items:center;line-height:1.27}
+.tag .place svg{color:var(--gold)}
+.tag button{min-height:42px;color:white;font-size:15px;white-space:nowrap;padding:8px 10px;background:#ffffff21}
+.other{padding:20px}
+.other p,.fine,.intro{font-size:15px;color:var(--muted)}
+.other p{margin:4px 0 12px}
+.stoplist{display:grid;gap:7px}
+.stoplist button{display:flex;text-align:left;justify-content:flex-start;min-height:50px;gap:10px;background:#f2f4ee;padding:9px 12px;font-size:15px;overflow-wrap:anywhere}
+.stoplist button[aria-current]{color:var(--jade);background:#dff0e8;box-shadow:inset 0 0 0 1.5px var(--jade)}
+.stoplist button small{display:block;font-size:14px;font-weight:540;color:var(--muted);margin-top:3px}
+.stoplist .tail{margin-left:auto}
+.eyebrow{color:var(--rust);font-size:12px;font-weight:830;text-transform:uppercase;letter-spacing:.13em;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.main{padding:26px;min-width:0}
+.mode{margin:19px 0;background:#edf1eb;border-radius:13px;padding:4px;gap:2px}
+.mode button{flex:1;font-size:15px;padding:7px 4px;line-height:1.15;color:#3e5c60}
+.mode button[aria-pressed=true]{background:var(--jade);color:#fff}
+.task{font-size:20px;line-height:1.42;letter-spacing:-.01em;margin:14px 0 18px;font-weight:530}
+.options{display:grid;gap:10px}
+.option{font-size:18px;min-height:59px;background:#fff;border:1.7px solid #9cb7b1;box-shadow:0 2px 0 #ccdad2;justify-content:flex-start;gap:13px;text-align:left;overflow-wrap:anywhere}
+.option .key{background:#e8f2ee;border-radius:8px;min-width:30px;height:30px;color:#166352;display:grid;place-items:center;font-size:14px;font-weight:780}
+.option .end{margin-left:auto;color:#517670}
+.option.code{font-weight:820;letter-spacing:.09em;font-size:21px}
+.primary{background:var(--jade);color:white;min-height:52px}
+.gold{background:var(--gold);color:var(--ink);min-height:52px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:16px}
+.tools button,.link{font-size:15px;color:var(--jade);padding:9px 10px;gap:6px}
+.tools button:first-child{background:#e9f1ea}
+.link{padding:9px 3px}
+.bubble{background:#fff2cc;border-radius:13px;padding:13px 15px;margin:14px 0;font-size:16px;line-height:1.45}
+.bubble:empty{display:none}
+.foot{margin:16px 2px;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:6px}
+.foot span{display:flex;align-items:center;gap:6px}
+.foot button{color:inherit;font-size:14px;padding:6px 3px}
+.choices{display:grid;gap:10px;margin-top:18px}
+.confirm{display:flex;align-items:center;gap:13px;padding:14px 15px;margin-top:17px;border-radius:16px;background:#e0f1e9;color:#155845;overflow-wrap:anywhere}
+.confirm strong{display:block;font-size:20px;line-height:1.24}
+.confirm svg{flex-shrink:0}
+.stamphead{gap:16px;align-items:center}
+.stamphead .print{flex:none;width:86px;height:86px;display:grid;place-items:center;border-radius:50%;border:3px dashed var(--rust);color:var(--rust);transform:rotate(8deg);background:#fff7e4}
+.rail{border:1.5px solid #bcdad1;border-radius:17px;background:#ebf5f0;gap:2px;padding:10px;justify-content:space-evenly}
+.rail>svg{width:49%;max-width:218px;height:auto}
+.rail>div{display:grid;justify-items:center;gap:12px;text-align:center}
+.rail .gold{font-size:16px;min-height:56px;padding:10px}
+.sheet{padding:28px;max-width:750px;margin:0 auto}
+.sheet p{margin:12px 0 18px}
+.sheet .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px;gap:10px}
+.sheet .stoplist button{min-height:62px}
+.postcard{border:1px solid #c9d5c9;border-radius:17px;overflow:hidden;margin-top:15px}
+.postcard .panorama{background:#94d4df}
+.postbody{padding:16px}
+.postbody h2{font-size:24px}
+.postbody p{margin:8px 0}
+.postbody .eyebrow{justify-content:space-between}
+.record{padding:12px 0;border-top:1px dashed #b6c3bc;display:flex;align-items:center;gap:10px}
+.record .link{display:flex;text-align:left;font-size:16px;flex:1;justify-content:flex-start}
+.record button:last-child{font-size:14px}
+.sheet h2.space{margin:24px 0 12px}
+.quiet{min-height:85svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:510px;margin:auto;gap:19px}
+.quiet h1{font-size:clamp(30px,5vw,49px);font-weight:750}
+.quiet h2{font-size:24px;font-weight:560}
+.quiet .choices{width:min(100%,360px)}
+@media(hover:hover){button:hover{filter:brightness(.955)}.option:hover{background:#edf7f0;border-color:var(--jade)}.link:hover{text-decoration:underline}}
+@media(max-width:900px){.day{font-size:13px;gap:4px}.main{padding:20px}.game{gap:13px}.book{padding:8px 10px}.stamphead .print{width:66px;height:66px}.wrap{width:calc(100% - 32px)}}
+@media(max-width:759px){
+ .wrap{width:min(100% - 24px,530px);padding-top:calc(10px + env(safe-area-inset-top))}
+ header{margin-bottom:9px;gap:6px}
+ .brand{font-size:22px;gap:6px;letter-spacing:-1.1px}.brand small,.other{display:none}.brand svg{width:35px;height:35px}
+ .break,.lang{font-size:14px;gap:5px;padding:7px 11px}
+ .bar{gap:4px;margin-bottom:10px}.days{gap:4px}.day,.book{padding:6px 1px;font-size:11px;flex-direction:column;gap:3px;letter-spacing:-.02em;min-height:53px;border-radius:11px}
+ .book{min-width:15%}.day svg,.book svg{width:21px;height:21px}.day b svg{width:13px;height:13px}
+ .game{display:block}.card{border-radius:18px}.left{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:none}
+ .main{padding:17px;border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+ .tag{padding:5px 8px 5px 14px;min-height:50px;gap:6px}.tag .place{font-size:14px;gap:6px}.tag button{padding:6px 9px;font-size:14px;min-height:40px}
+ .eyebrow{font-size:11px;margin-bottom:6px;letter-spacing:.1em}.task{font-size:18px;line-height:1.36;margin:12px 0 14px}
+ .option{font-size:17px;min-height:51px;padding:9px 12px}.option.code{font-size:19px}
+ .options{gap:8px}.tools{margin-top:11px}.mode{margin:13px 0}.mode button{font-size:14px;min-height:40px}
+ .sheet{padding:17px}.stamphead .print{width:60px;height:60px}.stamphead .print svg{width:37px;height:37px}
+ .foot{font-size:13px;margin:9px 1px;justify-content:center;gap:4px 16px}.foot button{font-size:13px}
+ .rail{padding:6px}.rail .gold{font-size:15px}.rail>div{font-size:15px}
+ .record .link{font-size:15px}.record button:last-child{padding:7px 11px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 16px)}.main,.sheet{padding:14px}.day,.book{font-size:10.5px}.brand{font-size:20px}.brand svg{width:28px}.break,.lang{padding:7px 9px}.tag .place{font-size:13px}.task{font-size:17px}.mode button{font-size:13px}.tools button{padding:8px}.bar,.days{gap:3px}}
+@media(max-height:740px) and (max-width:759px){.left .panorama{max-height:119px;background:#94d4df}.main{padding-top:13px}.mode{margin:10px 0}.task{margin:10px 0 13px}.option{min-height:48px}.tools{margin-top:9px}}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<noscript>Enable JavaScript to play Port Scout. 请打开 JavaScript 以开始游戏。</noscript>
+<script id="logic">
+'use strict';
+const groups=[
+ ['Airport','机场','plane','A seat at the gate is enough.','在登机口坐着就可以玩。'],
+ ['Charleston','查尔斯顿','houses','Pick the place you can see.','选一个眼前的地方。'],
+ ['Oak & river','橡树与河港','oak','One tree or one boat is enough.','一棵树或一艘船都算。'],
+ ['Savannah','萨凡纳','rail','No train ticket needed.','没坐上火车也能玩。'],
+ ['Homeward','回程','lanes','Choose a last discovery.','选一个想带回家的发现。']
+];
+// Place, mission, real-world prompt, response options, answer (-1 = your choice),
+// hint, detail, optional puzzle. The last pair is the pictured fallback.
+const stops=[];
+function add(id,g,art,place,name,task,opts,answer,hint,note,bonus,extra,good,picture,pick){
+ stops.push({id,g,art,place,name,task,opts:opts.split('/'),answer,hint,note,bonus,extra:extra.split('/'),good,picture,pick})
+}
+add('gate',0,'plane','Departure gate|出发登机口','Three-letter code|三个字母的暗号','Find Charleston on a board or boarding pass. Which code goes with it?|在航班屏或登机牌上找 Charleston，旁边是哪三个字母？','SAV/CHS/CLT',1,'Charleston starts with C and H. Look for an S at the end of the code.|开头是 C、H，代码的最后一位是 S。','CHS is Charleston. A short code can fit on a tiny bag tag.|CHS 代表查尔斯顿。小小的行李条也印得下这个代号。','Put the letters of CHS in reverse order.|把 CHS 三个字母倒过来排。','SHC/HCS/SCH',0,'Look at the luggage tag in the picture. Match its letters.|看图里的行李牌，选一样的字母。',1);
+add('wings',0,'plane','Terminal window|候机楼窗边','Ground crew|地面小队','From your seat, spot something that helps a plane. What did you find?|坐在原位找一样帮助飞机的东西。你看到了哪一种？','Bag cart|行李车/Jet bridge|登机桥/Other|其他',-1,'Look for wheels near a plane or a corridor leading to a door.|看看飞机旁的车轮，或通向舱门的走廊。','The plane needs a whole team before it can leave.|飞机起飞前需要一整队人和设备配合。','A tug tows three carts. Each cart has four wheels. Count only the cart wheels.|拖车拉着三辆小车，每辆四个轮子。只算小车的轮子。','8/12/16',1,'Which object has tiny wheels under the plane in this picture?|看图，飞机下方哪样东西有小车轮？',0);
+add('row',1,'houses','Rainbow Row','House decoder|排屋密码','From the sidewalk, compare two neighboring houses. Which detail catches your eye?|站在人行道上看两栋相邻的房子。最先发现哪里不同？','Windows|窗户/Roofline|屋顶线/Doors|大门',-1,'Pick a pair. Follow one edge up with your eyes. Stay where you are.|选两栋，站在原地用眼睛沿着分界往上看。','You found a way to separate the houses without reading addresses.|不用看门牌号，你也能分辨两栋房子。','Four houses share a row. How many boundaries are between them?|四栋房子排成一行，中间有几处分界？','2/3/4',1,'Find the part that steps up and down along the tops of the houses.|看图，房子最上方哪条线有高有低？',1);
+add('fruit',1,'fruit','Waterfront Park','The crown clue|找王冠','Find the top of the fountain from the path. What shape sits up there?|从步道上看喷泉，顶上是什么形状？','A shell|贝壳/A bell|铃铛/A pineapple|菠萝',2,'Look for diamond shapes and a crown of spiky leaves.|找找菱形的格子和尖尖的叶冠。','The leaf crown is a good signal, even when the water is off.|即使没有喷水，叶冠也能帮你认出来。','Two sets of slanted lines cross on the fruit. What repeats?|两组斜线在果实上交叉。哪种图案不断重复？','Diamonds|菱形/Circles|圆形/Stars|星星',0,'Look at the picture. Which object has a leafy crown?|看图，哪个东西戴着叶子做的王冠？',2);
+add('market',1,'basket','Charleston City Market','Basket radar|编织雷达','From the edge of the market, spot a repeating pattern. Choose its shape.|站在集市边上找一组重复的图案。它像哪一种？','A spiral|螺旋/Stripes|条纹/A grid|方格',-1,'Look at a basket, fabric or a window. No need to enter the crowd.|看看篮子、布料或窗户，不用挤进人群。','Charleston’s sweetgrass baskets are made in coils. One long curve can make a whole basket.|查尔斯顿的甜草篮用一圈圈的草束盘成。长长的曲线变成一只篮子。','Which path can you trace without lifting your finger or jumping a gap?|哪条线可以一笔从中心画到外圈，不用跳过空隙？','Separate rings|分开的圆环/One spiral|一条螺旋线',1,'Trace the long curve on the front of the basket with your eyes. What is it?|用目光沿图中篮子正面的长曲线走。它像什么？',0);
+add('spokes',1,'wheel','Carriage stop|马车站','Wheel engineer|车轮工程师','Look at a carriage wheel from the sidewalk. Where do its spokes meet?|从人行道看马车车轮。辐条交在什么位置？','The rim|轮缘/The center|中心/Outside|轮外',1,'Follow two thin bars inward with your eyes. Keep your distance from the horse.|用目光沿着两根细杆往里看，和马匹保持距离。','The center is called the hub. The outside ring is the rim.|中间是轮毂，外面一圈是轮缘。','A wheel has 12 evenly spaced spokes. How many gaps in a quarter turn?|一圈均匀排列 12 根辐条。转四分之一圈跨过几个间隔？','3/4/6',0,'See the large wheel in the drawing? Follow two spokes until they meet.|看图里的大轮子。两根辐条在哪里相遇？',1);
+add('harbor',1,'ship','The Battery','Harbor lookout|港湾观察员','Stay on the path. Pick one thing that marks the horizon.|留在步道上，选一样能在天际线附近看到的东西。','A boat|船/A building|建筑/A cloud|云',-1,'Choose any outline against the sky. A roof counts too.|找天空前面的轮廓，屋顶也算。','An outline gives you a clue even when the details are too far away.|即使看不清细节，也可以靠轮廓辨认物体。','Which part of a distant ship would you usually see first over the horizon?|远处的船从地平线后出现时，通常先看见哪个部分？','The top|顶部/The bottom|底部',0,'Which object in the picture is carrying stacked boxes?|图中哪个物体装着层层叠叠的箱子？',0);
+add('oak',2,'oak','Angel Oak','One tree, many paths|一棵树，很多条路','Follow one low branch with your eyes. What shape do you spot?|用眼睛追踪一根低低的树枝。你看到什么形状？','Y fork|Y 形分叉/An arch|弧形/A zigzag|折线',-1,'Stay behind the barriers. Look for a branch splitting in two or bending down.|留在围栏外，找一分为二或向下弯的枝条。','One trunk can carry branches that spread as wide as a small grove.|从同一根树干长出的枝条，看上去像一小片树林。','One branch splits in two. Every tip splits again, then once more. How many tips?|一根树枝一分为二，每个枝头再分两次。最后几个枝头？','6/8/12',1,'Find the place where one thick trunk becomes two. Which letter fits?|看图，粗树干一分为二的地方像哪个字母？',0);
+add('road',2,'houses','Road stop · Beaufort optional|途中休息点，可选博福特','Plan a photo|取景导演','While stopped, choose a detail to frame for a family photo. No camera needed.|在休息点选一个你想让家人拍下的细节。不用拿相机。','A doorway|门口/A window|窗户/A tree|树',-1,'Make a frame with your hands, or simply point. No need to leave your seat.|双手比个框，或直接指一指，坐着也能做。','You chose what belongs inside the frame. That is what a photographer does.|决定什么留在画面里，是摄影师的工作。','Six windows fit across a photo. You crop a third off each side. How many remain?|照片里一排六扇窗。左右两边各裁掉原图的三分之一，还剩几扇？','1/2/3',1,'Look for glass rectangles on the upper floors in the drawing.|看图，楼上带玻璃的长方形是什么？',1);
+add('river',2,'ship','River Street','Cargo watch|货轮观察站','From a bench or a safe spot, find one repeating shape. No ship? Try a building.|在长椅或安全位置找重复的形状。没船就看建筑。','Boxes|箱子/Windows|窗户/Other|其他',-1,'No need to wait for a ship or go near the river. Look at one row at a time.|不用等船，也不用靠近河边。一次只看一排。','Stacking shapes in rows makes a big load easier to count.|把货物排成行，就容易估算一大批货有多少。','Imagine a stack 4 boxes wide and 3 high. Two boxes come off. How many stay?|想象四列三层货箱，卸下两箱，还剩几箱？','9/10/12',1,'What is stacked on the deck in the picture?|看图，船上堆着什么？',0);
+add('trolley',3,'trolley','Old Town Trolley','Route tracker|电车线路员','Spot a clue that tells people where a trolley goes. Tap what you found.|找一个说明电车去哪里的线索，点选你看到的那种。','A sign|标牌/A map|地图/A number|数字',-1,'A stop sign or route card works. You can stay seated.|站牌或路线卡也可以。坐着就行。','A map shows the whole route. One sign helps with the next decision.|地图显示整条线，标牌帮助你决定下一步。','The stops go A, B, C, D, then A again. Three stops after C is…|线路按 A、B、C、D 循环。从 C 出发，过三站到哪里？','A/B/D',1,'What is the rectangular board above the front windows?|看图，电车前窗上方的长方形板子是什么？',0);
+add('park',3,'park','Forsyth Park','Park designer|公园设计师','Pick the best rest stop you can see. Which feature helped you choose?|选一个看起来舒服的休息点。哪一点最吸引你？','Shade|树荫/A seat|座位/A view|景色',-1,'You can choose a place from where you are. You do not have to go there.|选一个看得见的地方就行，不用走过去。','Designers think about resting places as well as the paths between them.|设计公园时，既要考虑怎么走，也要考虑在哪里休息。','A bench faces east. The sun sets in the west. Is the sunset in front of you or behind you?|长椅朝东，太阳在西边落下。坐在椅子上，落日在前还是在后？','In front|前面/Behind|后面',1,'Find the bench in this drawing. What does it give you?|看图，长椅能为你提供什么？',1);
+add('rail',3,'rail','Georgia State Railroad Museum','Switch the track|转车台调度员','You control the model. Turn the rail until it lines up with track C.|你来调度模型。把中间的铁轨转到 C 线。','A/B/C',2,'The center track turns in place. Use the turn button until both ends match the dashed line.|中间的轨道会原地转。点旋转，直到两端与虚线对齐。','A turntable can line a rail vehicle up with a different track without a big loop. Look for tracks that fan out from a center.|转车台不用绕大圈，就能把车辆对准另一条轨道。现场可以找找从中心向外散开的轨道。','Our model turns 30° per tap. How many taps turn a locomotive a full 180°?|模型每次转 30°。让车头转 180° 要点几下？','3/6/12',1,'Find a round part on the engine in the picture. Then use the model below to line up track C.|先找图中机车的圆形零件，再用下方模型对准 C 线。',2);
+add('dino',3,'dino','Plant Riverside · Generator Hall','Trace the skeleton|骨架追踪员','Find the giant skeleton. Trace the row of bones from neck to tail with your eyes. What is it?|找到大骨架，用目光从脖子追到尾巴。这一排骨头叫什么？','Ribs|肋骨/Spine|脊柱/Teeth|牙齿',1,'The ribs curve down from it. Stay in one spot and look up only if comfortable.|肋骨从它的两侧向下弯。站稳再看，不想抬头可以看图。','The linked bones of the spine let a long body bend. The skeleton here is a replica.|很多小节相连，长长的身体才能弯曲。这里展示的是骨架模型。','A model has 10 bones in one chain. How many joints connect neighboring bones?|把十块骨头连成一条单链，相邻骨头之间有几个连接点？','9/10/11',0,'In the picture, which bones make the long line above the ribs?|图中肋骨上方的长线是哪一部分？',1);
+add('lights',3,'lights','Riverside lights|河畔灯饰','Light sequencer|灯光编排师','From a quiet spot, find two lights in a row. What is their spacing like?|在舒服的位置找一排灯。它们的间距怎么样？','Even|均匀/Uneven|不均匀/Hard to tell|看不清',-1,'No need to enter a crowd or stare at lights. You can use windows instead.|不用挤进人群或盯着灯看。换成窗户也可以。','A repeating spacing pattern can make a street look like a runway.|有规律的间距会让街道看起来像一条跑道。','A signal repeats short, short, long. Which is the eighth signal?|信号按「短、短、长」重复。第八个信号是什么？','Short|短/Long|长',0,'Look at the row of little lamps on the straight wire. Is their spacing even?|看图，直线上小灯的间隔一样吗？',0);
+add('tunnel',4,'lanes','Wormsloe · Oak Avenue','Vanishing point|消失点','From a designated viewing area, look between the rows of trees. What happens to the gap in the distance?|从指定观景处看两排树。远处的间隔看起来怎样？','Narrows|变窄/Widens|变宽',0,'Stay off the road. Compare the gap near you to the one at the far end, or use the picture.|不要站到车道上。比一比近处和远处的间隔，也可以看图。','Parallel rows can look as if they meet. The spot they seem to aim for is called a vanishing point.|平行的两排树看起来好像会合到一点，这个位置叫消失点。','Would the same effect appear on a straight pair of parallel train tracks?|两根笔直平行的铁轨也会有这种视觉效果吗？','Yes|会/No|不会',0,'Look at the gap between the trees in the drawing. What happens near the horizon?|看图，靠近地平线时，两排树之间的空隙怎样变化？',0);
+add('shell',4,'shell','Wormsloe · Tabby ruins','Material mystery|墙里的线索','From the visitor path, look for fan-shaped fragments in the old wall. What did they come from?|从参观步道看老墙，找扇形的碎片。它们来自什么？','Glass|玻璃/Oyster shells|牡蛎壳/Leaves|树叶',1,'Look for curved edges and ridges. Leave the wall untouched.|看看弧形的边和凸起的纹路。不必碰墙。','This building material is called tabby. Oyster shells were used to make it.|这种建筑材料叫 tabby，里面用到了牡蛎壳。','Two cities far apart both used shells in walls. Which clue best explains why?|相隔很远的两座城市都用贝壳砌墙。哪条线索更能解释原因？','Both near the coast|都靠海/Same street names|街道同名',0,'Look at the striped fan shapes in the drawing. Which material fits?|看图，有条纹的扇形碎片像哪一种材料？',1);
+add('squares',4,'park','Bull Street · Savannah','Square detective|广场侦察员','At any square, find one thing in the middle. What did you see?|任选一个广场，找一样靠近中心的东西。你看到了什么？','A monument|纪念物/A tree|树/Other|其他',-1,'Look from your current bench or sidewalk. One square is enough.|在原来的长椅或人行道看就行。一个广场就够了。','Going south on Bull Street, the three squares in this set are Johnson, Wright and Chippewa.|沿 Bull Street 往南看，这三个广场依次是 Johnson、Wright 和 Chippewa。','Start at Chippewa and travel north toward Johnson. Which of these comes between them?|从 Chippewa 向北回 Johnson，中间是哪一个广场？','Wright/Chippewa/Johnson',0,'The drawing has a bench under its canopy. What casts that shade?|图中长椅上方有一片阴影。是什么投下的？',1);
+add('return',4,'plane','Savannah airport|萨凡纳机场','The return signal|回程信号','Find the code for Savannah on a sign or a bag tag. Which one fits?|在标牌或行李牌上找萨凡纳机场的代号。是哪一个？','SAV/CHS/SEA',0,'Use the first three letters of Savannah.|取 Savannah 的前三个字母。','SAV marks Savannah. You can now tell the two airport codes apart.|SAV 代表萨凡纳。现在你能分辨两座港城的机场代号了。','Compare CHS and SAV. How many letters do they share, in any position?|比较 CHS 和 SAV，不管位置，有几个相同的字母？','0/1/2',1,'Match the code on the luggage tag in the picture.|选出图中行李牌上的代号。',0);
+const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const ink='#10384b',rust='#d45232',honey='#ffc652',ivory='#fff5da',jade='#288577';
+const path=(d,fill=ink,line='',sw=0)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+(line||'none')+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const line=(d,c=ink,w=4)=>path(d,'none',c,w);
+const R=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const C=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const E=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>';
+const group=(x,y,s,inner,angle=0)=>'<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+s+')">'+inner+'</g>';
+const txt=(x,y,s,c,size=24)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="850" letter-spacing="2">'+s+'</text>';
+function scene(s){
+ const art=s.art,night=art==='lights',forest=['lanes','park','oak'].includes(art);
+ let cloud=(x,y,k)=>group(x,y,k,path('M0 0q3-16 25-16 11-35 57-18 16 4 19 17 26-6 33 17Z',night?'#37586a':'#fff6de'));
+ let base=R(0,0,640,276,night?'#173c53':forest?'#bce1d6':'#93d5e5')+C(508,73,47,night?'#fff1bf':'#ffcf58')+cloud(52,61,.93)+cloud(262,100,.55)+cloud(459,109,1.17)+range(3,j=>group(375+j*26,41+Math.cos(j*2)*10,.85,line('M-8-3Q-2-3 0 3 3-3 10-3',ink,2.7)));
+ const ground=R(0,205,640,71,forest?'#aacc78':'#e4b873')+path('M0 230L162 213 296 239 455 223 640 249V276H0Z',forest?'#81ac64':'#dfa768');
+ const town=range(26,i=>{let y=127+(i*37)%49;return R(i*26,y,28,211-y,night?'#24475e':'#77afaf')+R(i*26+4,y-10,7,16,night?'#24475e':'#77afaf')});
+ const water=R(0,192,640,84,'#308da0')+range(30,i=>R(i*89%640,201+i*13%74,15+i*23%69,i%2?4:3,[ivory,'#5bc2bc','#0c6073'][i%3],3));
+ const shrub=(x,y,k,color=jade)=>group(x,y,k,C(0,0,32,color)+C(35,6,26,color)+C(-33,4,27,color)+R(-60,5,120,25,color));
+ const bench=group(220,185,1,line('M0 47v-37m124 37v-37M-7 29h138',ink,8)+range(3,j=>R(0,j*9-5,124,7,'#c75a36',2))+R(-6,23,138,7,'#ffbb50',3));
+ const wheel=(x,y,r,spokes=10)=>group(x,y,r/50,C(0,0,50,ink)+C(0,0,43,'#f5c267')+C(0,0,37,ivory)+range(spokes,i=>group(0,0,1,R(-2,-40,4,42,ink),i*360/spokes))+C(0,0,11,rust)+C(0,0,6,ink));
+ const tree=(x,y,k,fill=jade)=>group(x,y,k,C(0,-73,30,fill)+C(17,-50,33,fill)+C(-20,-53,34,fill)+C(0,-58,39,fill)+line('M0 0V-71M0-36l-16-19m17 5 11-9',ink,5));
+ const home=(x,y,w,color)=>group(x,y,w/92,R(0,0,92,240,color)+R(79,-18,10,20,'#a44e40')+path('M-5 0h102L83-17H9Z',ink)+R(-3,0,98,6,ivory)+range(4,i=>group(13+38*(i%2),20+44*Math.floor(i/2),1,R(-6,0,6,30,jade)+R(28,0,6,30,jade)+R(0,0,28,31,ivory)+R(4,3,20,25,ink)+R(13,3,2,25,ivory)+R(4,14,20,2,ivory)))+R(10,108,34,72,ivory)+R(14,112,26,67,'#28526a')+C(34,141,2,honey)+R(52,111,26,38,ivory)+R(56,114,18,31,ink));
+ let a=base+town+ground;
+ if(art==='plane'){
+  a=base+R(0,154,640,40,'#62999f')+R(0,167,640,105,'#477887')+R(0,191,640,67,'#28586c')+range(9,i=>R(i*84,233,52,6,ivory))+group(555,80,.85,R(-9,0,22,94,ink)+R(-16,-11,36,35,ivory)+path('M-14 0H20L29-21H-26Z',ink)+R(-28,-25,59,5,rust)+line('M0-24v-26',ink,3))+group(72,126,1,
+  path('M10-18 0-96H25L92-15Z',rust)+path('M10-75l10 45 31-14-9-10-18 7-6-28Z',ivory)+
+  path('M56-13 159-20 121-65 151-65 241-17Z','#447988')+path('M1-27Q36-23 89-24L314-24Q352-24 369-4 394 2 398 12Q399 29 331 30L106 30Q66 27 10 0Z',ivory)+path('M10 0Q71 15 109 14H397Q395 30 330 30H107Q47 22 10 0',rust)+path('M325-16H349L365-3H332Z',ink)+
+  range(13,j=>R(81+j*17,-11,8,11,ink,3))+R(307,-15,10,25,'#d8c8a9',2)+path('M225 4H285L137 61H98Z','#f3d9af',ink,2)+R(219,24,55,24,ink,9)+R(259,26,8,19,'#57878e',3)+wheel(312,40,10,0)+wheel(141,40,10,0))+
+  group(225,193,1,R(-3,5,107,10,ink,2)+R(3,-15,39,20,honey,4)+R(45,-24,31,29,'#4cb6ac',4)+R(78,-14,21,20,rust,2)+C(14,18,8,ink)+C(84,18,8,ink))+
+  group(485,162,.92,line('M0 18Q-64-36-11-57 42-72 27 15',ink,5)+path('M-5 0H110Q121 0 121 11V82H-5L-31 54V28Z',honey,ink,4)+C(-13,41,6,ink)+txt(56,53,s.id==='return'?'SAV':'CHS',ink,37)+range(14,i=>R(8+i*7,61,2+i%3,11,ink)),9)
+ }else if(art==='houses'){
+  a=base+range(7,i=>home(i*98-23,[82,58,79,49,84,66,86][i],99,['#eb9a72','#f9c3b8','#9ec9b5','#ffe2a0','#ed9879','#e6b8b4','#6bafaf'][i]))+R(0,233,640,40,'#dfae72')+R(0,240,640,8,'#fff3d5')+tree(608,236,1.55)+tree(26,242,1.36)
+ }else if(art==='fruit'){
+  a=base+town+water+shrub(85,187,1.4)+shrub(572,183,1.5)+group(320,20,1,
+  path('M-8 59-49 18-18 30-26 0-4 21 3-11 15 26 43 8 34 32 52 21 9 60Z','#12634d')+
+  R(-40,41,80,87,'#ffb83e',35)+range(3,i=>line('M'+(-32+18*i)+' '+(66-8*i)+'l'+(54-4*i)+' '+(54-4*i),'#a35724',4))+range(3,i=>line('M'+(32-18*i)+' '+(66-8*i)+'l-'+(54-4*i)+' '+(54-4*i),'#a35724',4))+
+  path('M-91 116H91Q80 145 24 147L43 178H-43L-24 147Q-76 144-91 116',ivory,ink,3)+path('M-157 175H157Q139 211 38 209L69 231H-69L-38 209Q-136 211-157 175',ivory,ink,3)+R(-98,112,196,10,'#398494',4)+R(-164,168,328,13,'#50b2b7',5)+range(2,i=>'<g transform="scale('+(i?-1:1)+' 1)">'+line('M54 115q48-88 84 39M59 113q78-52 92 49M108 181q74-63 89 38',ivory,5)+'</g>')+E(0,232,102,10,ink))
+ }else if(art==='ship'){
+  a=base+town+water+group(76,60,1,path('M-24 98H487L437 162H30Z',ink)+path('M13 142H454L437 162H30Z',rust)+R(9,31,77,67,ivory)+R(2,24,91,25,ivory)+R(12,29,71,9,ink)+R(24,4,35,20,ink)+R(24,4,35,7,rust)+line('M68 20v-34m-10 5h20',ink,4)+range(13,i=>group(92+(i%5)*70,71-28*Math.floor(i/5),1,R(0,0,68,26,[rust,honey,'#227c74','#f3dfb6'][i%4],2)+range(6,k=>R(4+k*11,3,3,20,'#18354333'))))+range(13,i=>C(38+29*i,116,4,'#ffe0a8')))+R(124,224,326,4,'#fff7db',2)
+ }else if(art==='basket'||art==='wheel'){
+  a=base+range(6,i=>home(i*120-32,86+i%2*14,119,['#f6ca94','#f8a38c','#afcebe'][i%3]))+ground;
+  if(art==='basket')a+=path('M78 228H566L519 92H124Z','#b36a3e')+R(80,60,475,28,'#bd5241',4)+range(13,i=>R(81+i*37,55,36,46,i%2?rust:ivory,8))+R(111,99,13,130,ink)+R(515,99,13,130,ink)+R(52,225,540,51,'#143d4b')+group(307,163,1,C(0,0,84,ink)+C(0,0,78,'#f7c067')+line('M0 0'+range(155,i=>' L'+(i*.465*Math.cos(i*.24)).toFixed(2)+' '+(i*.465*Math.sin(i*.24)).toFixed(2)),'#995021',5))+group(441,191,.85,R(-50,-6,100,42,'#ffe4a1',12)+E(0,-7,53,13,ink)+line('M-37-7Q0-98 37-7',honey,6));
+  else a+=group(153,116,1,path('M-6-43H260L304 36H9Z',ink)+R(6,-27,261,36,'#ffdf93')+R(90,-31,10,47,ink)+R(160,-31,10,47,ink)+R(0,0,362,52,'#bd462c',13)+R(0,3,360,9,honey)+wheel(44,63,79,12)+wheel(310,76,63,12)+line('M370 21L473 4',ink,8))
+ }
+
+ else if(art==='oak'){
+  a=base+range(10,i=>shrub(i*75,169+i%3*13,1.32,'#6eab76'))+ground+E(324,226,288,20,'#568d59')+
+   range(7,i=>shrub(20+100*i,66+Math.cos(i)*24,2.4,'#146754'))+
+   range(6,i=>shrub(20+118*i,12+Math.cos(i)*15,2.1,'#308568'))+
+   range(21,i=>line('M'+(i*35+18)+' '+(72+31*Math.cos(i))+'q-13 22 0 '+(28+i%4*10),'#89b691',5))+
+   range(2,i=>'<g transform="translate(320 223) scale('+(i?-1:1)+' 1)">'+
+    path('M-4 0Q-22-58 39-101Q83-126 151-95T267-82Q306-90 334-143Q303-103 247-100Q196-99 149-117Q110-132 90-132Q128-156 168-195Q92-148 39-133L5-108L-26-88V-10Z','#543831')+
+    line('M104-118Q172-130 205-171M195-150L260-150M236-91Q259-115 255-150M45-113Q76-150 61-198','#543831',11)+'</g>')+
+   path('M237 230Q284 217 288 146L349 148Q353 205 410 229Z','#543831')+line('M308 195Q325 148 299 130L254 100M332 204Q323 161 352 122L383 103','#97633a',7)
+ }else if(art==='lanes'){
+  a=base+R(0,130,640,144,'#7fba72')+path('M288 130H352L627 272H13Z','#ffe1a3')+
+   range(9,i=>{let k=.21*Math.pow(1.43,i),d=74*k,y=126+33*k;return range(2,j=>group(320+(j?d:-d),y,k,
+    shrub(0,-100,1.35,i%2?jade:'#206d59')+line('M0 1Q-4-67 2-105M0-56L-34-91M0-70L34-101',ink,9)+line('M-31-90q-6 15-1 27M19-85q3 16 0 22','#91b690',3)))})
+ }else if(art==='park'){
+  a=base+town+range(9,i=>shrub(i*85,184,1.2,'#448a70'))+ground+path('M0 252Q310 202 640 258V272H0Z','#f3cf8d')+
+   tree(516,212,1.57,'#519c72')+E(217,231,203,17,'#57916a')+shrub(187,46,2.99,'#196651')+shrub(306,59,1.95,'#227456')+shrub(241,22,2.6,'#348960')+
+   line('M169 218Q182 172 167 51M171 143L96 46M173 153L290 56M225 109L213 57',ink,20)+line('M120 66L127 119M315 74Q293 111 317 137','#80b699',6)+bench
+ }else if(art==='shell'){
+  const shell=group(0,0,1,path('M0 49L-50-5Q-39-52 4-45Q49-43 49-7Z',ivory,'#754b38',4)+range(5,j=>group(0,39,1,line('M0 0V-70','#d49557',5),-33+j*16.5))+C(0,40,6,'#ad7354'));
+  a=base+tree(58,144,1.5)+tree(509,139,1.65)+path('M0 129L88 92H219L257 69H381L407 91H546L610 133H640V272H0Z','#c29c72')+range(160,i=>C((i*41)%635,135+(i*63)%142,2+i%7,['#a37851','#e3cc9a','#8c6d53'][i%3]))+group(122,187,.82,shell,15)+group(313,172,1.63,shell,-22)+group(496,211,.89,shell,40)
+ }else if(art==='trolley'){
+  a=base+range(7,i=>home(i*105-36,91-i%3*19,106,['#f6ca94','#f8a38c','#afcebe'][i%3]))+ground+tree(573,228,2)+R(0,233,640,40,'#65808a')+
+   group(95,34,1,E(214,202,227,12,ink)+R(7,47,419,140,'#da5f26',18)+R(-8,34,446,15,ink,7)+R(10,107,413,63,'#13736a')+R(6,118,420,9,honey)+R(0,175,437,16,ink,5)+
+   R(3,2,157,44,'#963a26',8)+R(11,8,141,31,ink,4)+txt(83,31,'TOUR',ivory,22)+range(2,i=>R(18+i*67,56,61,57,'#afe2dc',6))+range(5,i=>R(168+i*51,56,45,57,ink,5)+R(171+i*51,60,39,40,'#9cd7db',3))+
+   R(150,49,8,126,ivory)+C(83,151,19,ink)+C(83,151,12,honey)+R(20,144,31,12,ivory,4)+R(110,144,29,12,ivory,4)+txt(283,158,'SAVANNAH',ivory,22)+wheel(185,184,25,0)+wheel(361,184,25,0))
+ }else if(art==='rail'){
+  a=base+town+ground+R(0,229,640,9,ink)+range(18,i=>R(i*37,238,22,7,'#704232'))+
+   group(69,42,1,E(260,194,250,11,'#976034')+R(13,0,152,135,'#963627',7)+R(-6,-3,184,14,ink,6)+R(26,20,125,54,honey,5)+range(2,i=>R(30+i*61,23,55,48,ink,6))+R(40,80,93,39,ink,6)+txt(86,109,'27',ivory,27)+
+   R(150,58,290,79,ink,28)+R(187,28,56,54,ink,17)+R(191,36,48,7,honey)+R(289,24,35,46,ink,12)+path('M367 59L353 6H409L397 59Z',ink)+R(348,-4,67,15,rust,4)+
+   range(3,i=>R(175+i*80,59,9,70,honey))+R(429,64,15,67,ink,5)+C(447,79,13,honey)+R(0,119,463,25,rust,4)+R(0,124,460,6,honey)+path('M458 144L510 182H436Z',rust,ink,4)+
+   range(3,i=>wheel(64+i*107,145,42,10))+wheel(380,163,24,6)+wheel(426,163,24,6)+line('M65 145L282 145',rust,8))
+ }else if(art==='dino'){
+  a=R(0,0,640,272,'#15384b')+range(7,i=>group(i*110-10,0,1,path('M-45 224V72Q0 0 45 72V224Z','#23516a')+line('M0 53V224M-45 120H45M-45 162H45','#10394e',5)))+R(0,225,640,50,'#457788')+line('M170 0V87M359 0V81M530 0V129','#68929e',2)+
+   range(2,i=>group(69+473*i,234,i?.78:1.04,path('M-43 0L-52-45-25-96 5-120 40-82 50-17 21 4Z','#9996d4')+path('M-31-10L-36-44-9-100 19-82 36-31 22-13Z','#573d84')+path('M-21-24L-10-68 8-46 18-56 17-19Z','#cbbee7')))+
+   range(2,i=>group(233+129*i,108,1,line('M0 0L-9 64L-2 108H17M24-6L48 44L29 104H49','#ccb98e',10)))+
+   range(10,i=>group(218+15*i,86+Math.pow(i-5,2)*1.1,1,line('M0 0Q-18 30 1 '+(68-Math.pow(i-5,2)*1.54),ivory,7)))+
+   line('M80 44C119 42 140 122 201 105Q291 63 373 103Q492 143 594 95',ivory,12)+
+   range(14,i=>R(195+i*14,76+Math.pow(i-6.5,2)*.54,9,19,'#ffeabe',3))+
+   path('M99 55L57 60 31 51 39 34 79 24 99 31Z',ivory)+C(77,40,7,ink)+C(44,44,3,ink)+line('M46 54H67',ink,3)
+ }else if(art==='lights'){
+  a=base+town+water+range(36,i=>R(i*18,169+i%3*6,8,9,honey,1))+line('M0 60H640','#081e2e',6)+range(9,i=>group(35+i*71,60,1,R(-4,0,8,19,ink)+C(0,35,25,'#ffcb5030')+C(0,35,15,honey)+C(0,35,8,ivory)))
+ }
+ return '<svg class="panorama" viewBox="0 0 640 272" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>'
+}
+
+const outlines={
+ plane:'M22 3c-1-1-2-1-4 1l-5 5-9-2-2 2 8 4-4 5-3-1-1 2 4 2 2 2 2-2-1-3 4-5 4 8 2-2-2-9 5-5q1-1 0-2Z',
+ houses:'M2 21V9l5-5 5 5v12M12 10l5-5 5 5v11M7 21v-5m10 5v-5M2 21h20M6 11h2m8 0h2',
+ oak:'M12 22V10m0 6-4-4m4 3 4-5M6 17c-5 0-6-7-2-8C3 4 9 3 10 4c3-4 9-1 9 3 6 2 4 10-1 10M8 22h8',
+ rail:'M5 16V6q0-3 3-3h8q3 0 3 3v10q0 2-3 2H8q-3 0-3-2ZM5 11h14M12 4v7m-4 4h1m6 0h1M9 18l-4 4m10-4 4 4M7 21h10',
+ lanes:'M2 12 12 3l10 9M5 10v11h5v-7h4v7h5V10',
+ pause:'M8 5v14M16 5v14',
+ play:'M6 4l13 8-13 8Z',
+ pin:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ pic:'M3 4h18v16H3ZM3 17l5-5 4 4 4-6 5 6M10 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+ list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',
+ check:'M4 12l5 5L20 6',
+ star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z',
+ book:'M6 3h14v18H6q-2 0-2-2V5q0-2 2-2ZM8 3v18m4-12h4m-4 4h3',
+ next:'M9 5l7 7-7 7',
+ go:'M4 12h16m-7-7 7 7-7 7',
+ back:'M20 12H4m7-7-7 7 7 7',
+ hint:'M9 18h6m-5 3h4M9 15c0-3-4-3-4-7a7 7 0 0 1 14 0c0 4-4 4-4 7',
+ save:'M12 3v12M7 10l5 5 5-5M3 16v5h18v-5',
+ turn:'M20 12a8 8 0 1 1-2-5l2 2M20 3v6h-6',
+ ship:'M4 18l-2-7 10-4 10 4-2 7M6 9V5h12v4M10 5V2h4v3m-2 2v11M2 21q2 2 5-1 5 3 10 0 3 3 5 1',
+ quiet:'M4 15v-5a8 8 0 1 1 16 0v5M4 12h4v8H6q-2 0-2-2ZM20 12h-4v8h2q2 0 2-2Z'
+};
+const icon=(k,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+(k==='pause'?3.7:2)+'" aria-hidden="true"><path d="'+outlines[k]+'"/></svg>';
+const mark='<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">'+C(24,24,23,ink)+C(24,24,18,honey)+C(24,24,15,ink)+group(24,24,1,path('M0-22L5-5 15 0 4 4 0 21-4 4-15 0-5-5Z',ivory)+path('M0-22L5-5 15 0H-15L-5-5Z','#f46e43')+C(0,0,3.5,ink),30)+'</svg>';
+const key='scout.ports.v1',root=document.getElementById('app'),find=id=>stops.find(s=>s.id===id);
+let mem={},persist=true;
+try{mem=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){persist=false}
+let zh=mem.zh===true,s=find(location.hash.slice(1))||find(mem.id)||stops[0],wins={},fav='',view='play',stage='task',paused=false,picture=false,help=false,miss=false,turn=0;
+for(const q of stops){
+ const r=mem.wins?.[q.id];
+ if(r&&Number.isInteger(r.choice)&&q.opts[r.choice])wins[q.id]={choice:r.choice,pic:r.pic===true,bonus:r.bonus===true};
+}
+if(wins[mem.fav]&&find(mem.fav))fav=mem.fav;
+if(wins[s.id])stage='done';
+let train=[],yardWon=mem.yardWon===true;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({id:s.id,zh,wins,fav,yardWon}))}catch(e){persist=false}
+}
+const t=v=>v?.split('|')[zh?1:0]??v?.split('|')[0]??'';
+const seg=g=>stops.filter(q=>q.g===g);
+const mini=['Airport|机场','Old town|老城','River|河港','Savannah|萨凡纳','Home|回程'];
+const b=(id,txt,cls='ghost',attr='')=>'<button type="button" data-act="'+id+'" class="'+cls+'" '+attr+'>'+txt+'</button>';
+const name=g=>groups[g][zh?1:0];
+const got=g=>seg(g).some(q=>wins[q.id]);
+function header(){
+ const days=groups.map((x,i)=>b('day:'+i,icon(x[2],22)+t(mini[i])+(got(i)?'<b>'+icon('check',13)+'</b>':''),'day','aria-label="'+name(i)+(got(i)?t(', stamped|，已集章'):'')+'" '+(s.g===i&&view!=='book'?'aria-current="step"':''))).join('');
+ return '<header><div class="brand">'+mark+'<div>Port Scout<small>Charleston + Savannah</small></div></div>'+b('lang',zh?'EN':'中文','lang ghost','lang="'+(zh?'en':'zh')+'"')+b('break',icon('pause',16)+t('Break|休息'),'break')+'</header><nav class="bar" aria-label="'+t('Choose a chapter|选择篇章')+'"><div class="days">'+days+'</div>'+b('book',icon('book',21)+t('Stamps|印章'),'book')+'</nav>'
+}
+function list(g){
+ return '<div class="stoplist">'+seg(g).map(q=>b('open:'+q.id,icon(wins[q.id]?'check':'pin',20)+'<span>'+t(q.place)+'<small>'+t(q.name)+'</small></span><span class="tail">'+icon('next',16)+'</span>','',q===s?'aria-current="location"':'')).join('')+'</div>'
+}
+const topBar=str=>'<div class="top"><h1 tabindex="-1">'+str+'</h1>'+b('back',icon('back',17)+t('Back|返回'))+'</div>';
+function menu(){
+ return '<section class="card sheet">'+topBar(name(s.g))+'<p>'+groups[s.g][zh?4:3]+' '+t('Pick any stop. One find is enough.|任意选一站，找一样就好。')+'</p>'+list(s.g)+'</section>'
+}
+function railGame(aligned=false){
+ const angle=aligned?2:turn;
+ const arm=(len,c)=>R(0,-6,len,12,c,1)+R(0,-3,len,6,'#ecf3e6');
+ const track=range(3,i=>group(123,107,1,arm(79,i===2?rust:ink)+group(97,0,1,C(0,0,15,i===2?honey:ivory)+txt(0,6,'ABC'[i],ink,17),30*i),-30*i));
+ const svg='<svg viewBox="0 0 250 202" role="img" aria-label="'+t('Model rail aligned with |模型铁轨已对准 ')+'ABC'[angle]+'">'+track+C(123,107,63,'#a7c8bc')+C(123,107,57,'#fff8dd')+group(123,107,1,'<path d="M-62 0H62" stroke="'+rust+'" stroke-dasharray="6 5" stroke-width="5"/>',-60)+group(123,107,1,R(-60,-10,120,20,ink,3)+range(9,i=>R(-54+13*i,-5,5,10,'#80b8ad'))+C(0,0,12,honey)+C(0,0,5,ink),-30*angle)+'</svg>';
+ if(aligned)return '<div class="rail" style="margin-top:10px">'+svg+'<strong>'+t('Track C aligned!|已对准 C 线！')+'</strong></div>';
+ return '<div class="rail">'+svg+'<div><strong role="status">'+t('Track |轨道 ')+'ABC'[angle]+' → C</strong>'+b('turn',icon('turn',20)+t('Turn 30°|转动 30°'),'gold')+'</div></div>'
+}
+const showHint=()=> (miss?'<strong>'+t('Try again. |再试一次。')+'</strong>':'')+(stage==='bonus'?t(tips[s.id]):picture&&s.id!=='rail'?t(picTips[s.id]):t(s.hint));
+const tips={
+ gate:'Start with S.|从 S 开始。',wings:'Add 4 + 4 + 4.|算一算 4 + 4 + 4。',row:'Two houses share one edge. Each new house adds one.|两栋房子有一处交界。每加一栋就多一处。',fruit:'Look for a tilted square.|找找斜着的方形。',market:'Start in the middle and wind outward.|从正中间一圈圈向外绕。',spokes:'Divide 12 into four equal groups.|把 12 平均分成四份。',harbor:'The low part stays hidden longer.|船身低的部分藏得更久。',oak:'Double the number three times, starting at 1.|从 1 开始，连续翻三次倍。',road:'A third of six is two. Crop two on each side.|六的三分之一是二。两边各裁掉两扇。',river:'Four times three, then subtract two.|四乘三，再减二。',trolley:'Count D as the first stop, A as the second.|D 是第一站，A 是第二站。',park:'West is the opposite of east.|西和东是相反的方向。',rail:'Two turns make 60°. Three pairs make 180°.|两下是 60°。三组就是 180°。',dino:'Two bones need one joint. Add one joint per extra bone.|两块骨头用一个关节，再多一块骨头，多一个关节。',lights:'Signals 3, 6 and 9 are long.|第 3、6、9 个是长信号。',tunnel:'Think of looking along two straight rows of trees.|想一想看两排笔直的树时的感觉。',shell:'Where can you find lots of shells?|哪里能找到许多贝壳？',squares:'Going south, it is Johnson, Wright, Chippewa.|从北到南是 Johnson、Wright、Chippewa。',return:'Find the letter at the end of CHS and the start of SAV.|对比 CHS 的最后一个字母和 SAV 的第一个字母。'
+};
+const picTips={
+ gate:'Read the yellow tag at the lower right.|看右下方黄色行李牌。',wings:'Look under the wing. The bags are on wheels.|看机翼下，行李下面有车轮。',row:'Follow the roofs, not the windows.|沿着屋顶看。',fruit:'A yellow fruit with green leaves.|一种有绿叶的黄色水果。',market:'The line winds around a center.|曲线围着中心一圈圈绕。',spokes:'The spokes point to the little dot in the middle.|辐条指向中间的小圆点。',harbor:'It floats on the water.|它漂在水里。',oak:'Draw the letter Y in the air.|在空中比画一下字母 Y。',road:'They let light inside a home.|它们让阳光照进屋里。',river:'Look at the colorful rectangles.|看彩色的长方形。',trolley:'The word TOUR is on it.|上面写着 TOUR。',park:'You can sit on it.|可以坐在上面。',dino:'It links the neck to the tail.|它把脖子和尾巴连起来。',lights:'Compare three gaps along the top row.|比比上面那一排中相邻的三个间隔。',tunnel:'The far end looks smaller.|远的一端看起来更小。',shell:'Imagine the hard covering of a sea creature.|想象海洋生物坚硬的外壳。',squares:'Follow the branches to the trunk.|顺着树枝看树干。',return:'Read the yellow tag at the lower right.|看右下方黄色行李牌。'
+};
+
+function question(){
+ const extra=stage==='bonus',rail=s.id==='rail'&&!extra;
+ const label=extra?t('Bonus · optional|加赛 · 自由选择'):t('Spot it|发现任务')+' · '+name(s.g);
+ const mode='<div class="mode">'+b('live',icon('eye',18)+t('Look around|看现场'),'','aria-pressed="'+(!picture)+'"')+b('pic',icon('pic',18)+t('Picture|看图'),'','aria-pressed="'+picture+'"')+'</div>';
+ const opt=rail?railGame():'<div class="options">'+(extra?s.extra:s.opts).map((o,i)=>b('answer:'+i,'<span class="key" aria-hidden="true">'+'ABC'[i]+'</span>'+t(o)+'<span class="end">'+icon('next',16)+'</span>','option'+(/^[A-Z]{3}$/.test(o)?' code':''))).join('')+'</div>';
+ return '<div class="eyebrow">'+label+'</div><h1 tabindex="-1">'+(extra?t('One more puzzle?|再解一道谜？'):t(s.name))+'</h1>'+(extra?'':mode)+'<p class="task">'+t(extra?s.bonus:picture?s.picture:s.task)+'</p>'+opt+
+  '<div role="status" class="bubble" id="feedback">'+(help?showHint():'')+'</div>'+
+  '<div class="tools">'+b('hint',icon('hint',17)+(help?t('Hide hint|收起提示'):t('Hint|提示')),'','aria-expanded="'+help+'"')+(extra?b('finish',t('Keep stamp|保留印章')+icon('check',17),''):b('skip',t('Skip|跳过')+icon('go',18),''))+'</div>'
+}
+function done(){
+ const w=wins[s.id],last=stops.indexOf(s)===stops.length-1,next=stops[stops.indexOf(s)+1];
+ const nextBtn=last?b('book',icon('book')+t('See my stamps|看我的印章'),'primary'):b('skip',t('Next · |下一站 · ')+t(next.place)+icon('go'),'primary');
+ const bonusBtn=w.bonus?'':b('bonus',icon('star')+t('Bonus puzzle|来道加赛题'),'gold');
+ const record=t(s.opts[w.choice]);
+ return '<div class="stamphead"><div><div class="eyebrow">'+name(s.g)+'</div><h1 tabindex="-1">'+(w.bonus?t('Bonus solved!|加赛解开了！'):t('Stamp earned!|收到印章了！'))+'</h1></div><div class="print">'+icon(groups[s.g][2],49)+'</div></div>'+
+  '<div class="confirm">'+icon('check',26)+'<div><span>'+t(s.name)+'</span><strong>'+record+'</strong></div></div>'+(s.id==='rail'&&!w.bonus?railGame(true):'')+
+  '<p class="task">'+t(s.note)+'</p>'+(w.bonus?'<p class="bubble">'+icon('star',18)+t(s.bonus)+' <b>'+t(s.extra[s.good])+'</b></p>':'')+
+  '<p class="fine">'+t('This stop is complete. You can stop here.|这一站完成了。现在就可以收工。')+'</p>'+
+  '<div class="choices">'+nextBtn+bonusBtn+'</div><div class="tools">'+b('replay',icon('turn',16)+t('Play again|重玩'),'')+
+  (last?b('yard',icon('rail',17)+t('Rail yard|编组站'),''):b('book',icon('book',17)+t('My stamps|我的印章'),''))+'</div>'
+}
+function play(){
+ return '<div class="game"><section class="card left">'+scene(s)+'<div class="tag"><div class="place">'+icon('pin',18)+t(s.place)+'</div>'+b('menu',icon('list',16)+t('Stops|选站'),'')+'</div><div class="other"><h2>'+name(s.g)+'</h2><p>'+groups[s.g][zh?4:3]+' '+t('Pick any stop.|任选一站。')+'</p>'+list(s.g)+'</div></section>'+
+ '<section class="card main">'+(stage==='done'?done():question())+'</section></div>'
+}
+function book(){
+ const saved=stops.filter(q=>wins[q.id]),f=find(fav)||saved[0];
+ return '<section class="sheet card">'+topBar(t('My stamps|我的印章'))+
+ (f?'<div class="postcard">'+scene(f)+'<div class="postbody"><div class="eyebrow">'+t('My postcard|我的明信片')+icon('star',19)+'</div><h2>'+t(f.place)+'</h2><p>'+t(f.name)+' · <b>'+t(f.opts[wins[f.id].choice])+'</b></p><div class="fine">'+t('Show someone your favorite find. A screenshot works, too.|把最喜欢的发现给家人看看，也可以截个图。')+'</div></div></div>':'<p>'+t('Pick any stop to start your collection. The picture counts too.|任选一站就能集章，看图也算。')+'</p>')+
+ '<div class="choices">'+b('yard',icon('rail')+t(yardWon?'Rail yard solved · Replay|火车编组已解开 · 重玩':'Bonus · Arrange the train|特别加赛 · 火车编组'),'gold')+'</div>'+
+ (saved.length?'<h2 class="space">'+t('Your finds|你的发现')+' · '+saved.length+'</h2>'+saved.map(q=>'<div class="record">'+icon(groups[q.g][2],22)+b('open:'+q.id,t(q.place)+(wins[q.id].bonus?icon('star',15):''),'link')+b('fav:'+q.id,f===q?icon('check',14)+t('On card|已选'):t('Use on card|做成卡片'),f===q?'primary':'ghost')+'</div>').join(''):'')+
+ '<div class="choices">'+b('back',icon('back',17)+t('Back to the hunt|继续寻宝'),'primary')+'</div></section>'
+}
+function yard(){
+ const car=(n,x)=>group(x,22,1,R(-38,55,76,6,ink,2)+R(-34,0,68,55,({'2':'#de6842','4':'#3d8a7d','7':'#ebb34b','9':'#3888ae'})[n]||'#d3e0d8',6)+range(2,j=>C(j?22:-22,62,8,ink))+C(0,27,19,ivory)+txt(1,36,n||'·',ink,25));
+ const ok=train.join('')==='9724',full=train.length===4;
+ return '<section class="sheet card">'+topBar(t('Rail yard|火车编组'))+'<p>'+t('Make a train. Tap the cars in order, from left to right.|点车厢号码，从左到右排一列火车。')+'</p><ol><li>'+t('Car 4 goes last.|4 号在最后。')+'</li><li>'+t('Car 7 is immediately before car 2.|7 号紧挨在 2 号前面。')+'</li><li>'+t('Car 9 is not next to car 4.|9 号和 4 号不相邻。')+'</li></ol>'+
+ '<svg width="100%" viewBox="0 0 344 111" role="img" aria-label="'+t('Cars |车厢 ')+train.join(', ')+'">'+R(0,0,344,110,'#e2f1ee',12)+R(0,92,344,6,ink)+range(4,j=>car(train[j],46+84*j))+'</svg>'+
+ (full?'<p class="bubble" role="status">'+(ok?t('Ready to roll! 9–7–2–4 is the only order that fits all three clues.|可以发车！只有 9–7–2–4 能同时满足三个条件。'):t('Check the clues. Undo one car or start again.|看看哪一条还没满足，可以撤回或重排。'))+'</p>':'<div class="tools">'+['2','4','7','9'].filter(n=>!train.includes(n)).map(n=>b('car:'+n,n,'primary','style="flex:1"')).join('')+'</div>')+
+ '<div class="tools">'+(train.length?b('undo',icon('back')+t('Undo|撤回'),''):'')+b('clear',icon('turn')+t('Reset cars|重排车厢'),'')+'</div><div class="choices">'+b('book',t('Back to stamps|回到印章册'),'primary')+'</div></section>'
+}
+function quiet(){
+ return '<main class="quiet">'+icon('pause',55)+'<h1 tabindex="-1">I need a break.</h1><h2 lang="zh">我想休息一下。</h2><p>Let’s find a quiet spot.<br><span lang="zh">我们找个安静的地方吧。</span></p><div class="choices">'+b('resume',icon('play',18)+t('Resume|继续'),'primary')+b('rest',t('Done for now|先玩到这里'),'ghost')+'</div></main>'
+}
+function render(focus=''){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ root.innerHTML=paused?quiet():header()+'<main>'+(view==='menu'?menu():view==='book'?book():view==='yard'?yard():play())+'</main>'+
+ '<footer class="foot"><span>'+icon('quiet',17)+t('No sound or timer. Play with an adult while stopped.|没有声音和倒计时。和大人一起，停稳再玩。')+'</span>'+b('download',icon('save',15)+t('Save offline copy|下载离线版'),'')+'</footer>'+
+ (!persist?'<p class="fine">'+t('Stamps last until you close or reload this page.|当前印章只保留到关闭或刷新页面。')+'</p>':'');
+ const node=focus?root.querySelector('[data-act="'+focus+'"]'):root.querySelector('h1');
+ if(node)node.focus({preventScroll:true});
+ if(!focus)window.scrollTo(0,0)
+}
+function openStop(q,replay=false){
+ if(!q)return;
+ s=q;view='play';paused=picture=help=miss=false;turn=0;stage=wins[q.id]&&!replay?'done':'task';
+ try{history.replaceState(null,'','#'+q.id)}catch(e){}
+ save();render()
+}
+function check(i){
+ if(stage==='done')return;
+ const extra=stage==='bonus',want=extra?s.good:picture?s.pick:s.answer;
+ if(want!==-1&&i!==want){
+  miss=help=true;render('answer:'+i);
+  const feedback=root.querySelector('#feedback');
+  if(feedback)feedback.scrollIntoView({block:'nearest'});
+  return
+ }
+ if(extra)wins[s.id].bonus=true;
+ else{wins[s.id]={choice:i,pic:picture,bonus:!!wins[s.id]?.bonus};if(!fav)fav=s.id}
+ stage='done';help=miss=false;save();render()
+}
+function download(){
+ const rootCopy=document.documentElement.cloneNode(true);
+ rootCopy.querySelector('#app').textContent='';
+ rootCopy.lang='en';
+ const blob=new Blob(['<!doctype html>\n',rootCopy.outerHTML],{type:'text/html;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='Port-Scout.html';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+root.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-act]');if(!btn)return;
+ const [cmd,arg]=btn.dataset.act.split(':');
+ switch(cmd){
+  case 'lang': zh=!zh;save();render('lang');return;
+  case 'break': paused=true;break;
+  case 'resume':paused=false;break;
+  case 'rest':paused=false;view='book';break;
+  case 'back':view=view==='yard'?'book':'play';break;
+  case 'book':view=view==='book'?'play':'book';break;
+  case 'yard':view='yard';train=[];break;
+  case 'car':
+   if(train.length<4&&['2','4','7','9'].includes(arg)&&!train.includes(arg))train.push(arg);
+   if(train.join('')==='9724'){yardWon=true;save()}
+   render('car:'+arg);return;
+  case 'clear':train=[];break;
+  case 'undo':train.pop();render('undo');return;
+  case 'fav':if(wins[arg]&&find(arg)){fav=arg;save()}break;
+  case 'day':{
+   const g=Number(arg);
+   if(s.g===g){view=view==='menu'?'play':'menu';break}
+   const q=seg(g).find(x=>!wins[x.id])||seg(g)[0];openStop(q);view='menu';break
+  }
+  case 'menu':view='menu';break;
+  case 'open':openStop(find(arg));return;
+  case 'skip':{const q=stops[stops.indexOf(s)+1];if(q){openStop(q);return}view='book';break}
+  case 'live':case 'pic':picture=cmd==='pic';help=miss=false;render(cmd);return;
+  case 'hint':
+   help=!help;miss=false;render('hint');if(help)root.querySelector('#feedback')?.scrollIntoView({block:'nearest'});return;
+  case 'answer':check(Number(arg));return;
+  case 'turn':if(++turn===2){check(2);return}render('turn');return;
+  case 'bonus':stage='bonus';help=miss=false;break;
+  case 'finish':stage='done';help=miss=false;break;
+  case 'replay':openStop(s,true);return;
+  case 'download':download();return;
+ }
+ render()
+});
+window.addEventListener('hashchange',()=>{const next=find(location.hash.slice(1));if(next)openStop(next)});
+save();render();
+
+</script>
+</body>
+</html>
