@@ -397,7 +397,7 @@ function quiet(){
 function render(focus=''){
  document.documentElement.lang=zh?'zh-CN':'en';
  root.innerHTML=paused?quiet():header()+'<main>'+(view==='menu'?menu():view==='book'?book():view==='yard'?yard():play())+'</main>'+
- '<footer class="foot">'+(location.protocol==='file:'?'':'<a href="/?lang='+(zh?'zh':'en')+'#/tools">'+t('Tian AI Lab tools|Tian AI Lab 工具箱')+'</a>')+'<span>'+icon('quiet',17)+t('No sound or timer. Play with an adult while stopped.|没有声音和倒计时。和大人一起，停稳再玩。')+'</span><span id="offline" class="'+(offline?'ready':'')+'">'+icon('check',15)+t('Offline ready|已可离线')+'</span>'+b('download',icon('save',15)+t('Save offline copy|下载离线版'),'')+'</footer>'+
+ '<footer class="foot">'+(location.protocol==='file:'?'':'<a href="../../?lang='+(zh?'zh':'en')+'#/tools">'+t('Tian AI Lab tools|Tian AI Lab 工具箱')+'</a>')+'<span>'+icon('quiet',17)+t('No sound or timer. Play with an adult while stopped.|没有声音和倒计时。和大人一起，停稳再玩。')+'</span><span id="offline" class="'+(offline?'ready':'')+'">'+icon('check',15)+t('Offline ready|已可离线')+'</span>'+b('download',icon('save',15)+t('Save offline copy|下载离线版'),'')+'</footer>'+
  (!persist?'<p class="fine">'+t('Stamps last until you close or reload this page.|当前印章只保留到关闭或刷新页面。')+'</p>':'');
  const node=focus?root.querySelector('[data-act="'+focus+'"]'):root.querySelector('h1');
  if(node)node.focus({preventScroll:true});
@@ -478,7 +478,10 @@ root.addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>{const next=find(location.hash.slice(1));if(next)openStop(next)});
 save();render();
 
-if(location.protocol==='https:'&&/^\/hunt\/ports\/(index\.html)?$/.test(location.pathname)&&'serviceWorker' in navigator){
+// The worker can control only this game directory, also under a site prefix.
+// A downloaded file stays self-contained and never registers a worker.
+if(window.isSecureContext && ['https:','http:'].includes(location.protocol) &&
+   /\/hunt\/ports\/(?:index\.html)?$/.test(location.pathname) && 'serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(async reg=>{
   await navigator.serviceWorker.ready;
   if(reg.scope!==new URL('./',location.href).href||!reg.active)return;

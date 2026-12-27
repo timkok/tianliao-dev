@@ -16,8 +16,8 @@ function ages(n){return Array.from({length:15},(_,i)=>'<option '+(n===i+4?'selec
 function segments(cl,items){return '<div class="'+cl+'">'+items.join('')+'</div>'}
 const ageSet=[[5,7],[8,10],[12,14]];
 function header(){
- document.documentElement.lang=en?'en':'zh-Hans';$('language').textContent=en?'中文':'EN';
- $('lab').href=en?'/?lang=en':'/?lang=zh';
+ document.documentElement.lang=en?'en':'zh-Hans';$('language').textContent=en?'中文':'EN';$('language').lang=en?'zh-Hans':'en';
+ $('lab').href=en?'../?lang=en':'../?lang=zh';
  $('lab').setAttribute('aria-label',t('圈圈寻宝 LoopQuest · 返回 Tian AI Lab','LoopQuest 圈圈寻宝 · Back to Tian AI Lab'));
  $('lab').title=t('返回 Tian AI Lab','Back to Tian AI Lab');
  document.title=t('圈圈寻宝','LoopQuest')+' · Tian AI Lab';
@@ -100,8 +100,13 @@ async function lookUp(s){
  try{
  let data=await getJSONorBytes('https://photon.komoot.io/api/?q='+encodeURIComponent(s)+'&limit=6',6500);
  if(id!==seq)return;
- let list=data.features.filter(f=>f.geometry.type==='Point'&&Math.abs(f.geometry.coordinates[1])<85).map(f=>{
- const x=f.properties,p=f.geometry.coordinates.slice(0,2).reverse(),n=x.name||x.street||x.city||s,i=tagKind(x.osm_value);
+ let list=data.features.filter(f=>{
+   const p=f?.geometry?.coordinates;
+   return f?.geometry?.type==='Point'&&Array.isArray(p)&&Number.isFinite(p[0])&&Math.abs(p[0])<=180&&
+     Number.isFinite(p[1])&&Math.abs(p[1])<85&&f.properties
+ }).slice(0,6).map(f=>{
+ const x=f.properties,p=f.geometry.coordinates.slice(0,2).reverse(),i=tagKind(x.osm_value);
+ const n=[x.name,x.street,x.city,s].find(label=>typeof label==='string'&&label.trim()).slice(0,100);
  const meta=[...new Set([x.city,x.state,x.country].filter(v=>v&&v!==n))].join(', ');
  return {p,e:n,z:n,meta,b:i==='leaf'?'park':i==='anchor'?'water':'auto',chosen:i&&x.name?{z:n,e:n,i,p,k:'osm'}:null}
  });
@@ -118,7 +123,7 @@ function placePrompt(text,failed=false){
   '<input class="input" id="justplace" aria-label="'+t('公共地名','Public place name')+'" maxlength="80" autocomplete="off" value="'+safe(text.slice(0,80))+'">'+
   btn('confirmplace',t(failed?'重试搜索':'搜索这个地名',failed?'Retry search':'Search this place'),'soft stretch')+
   btn('examples',t('离线示例','Built-in examples'),'stretch'));
- const field=$('justplace');
+ const field=$('justplace');field.dataset.retry=String(failed);
  field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();act('confirmplace')}};
  field.focus({preventScroll:true})
 }
@@ -141,7 +146,7 @@ function locate(){
  navigator.geolocation.getCurrentPosition(({coords:c})=>{
  if(id!==gpsSeq||$('shell').hidden||routeView)return;
  chooseArea({z:'我的附近',e:'Nearby',p:[c.latitude,c.longitude]});toast(t('请根据实际位置调整范围','Check the loop before playing.'))
- },()=>toast(t('未获取位置，请搜索或手动画圈','No location. Search or draw instead.')),{enableHighAccuracy:false,timeout:8200,maximumAge:30000})
+ },()=>{if(id===gpsSeq&&!$('shell').hidden&&!routeView)toast(t('未获取位置，请搜索或手动画圈','No location. Search or draw instead.'))},{enableHighAccuracy:false,timeout:8200,maximumAge:30000})
 }
 
 const catalog=Object.keys(book),badgeTypes=['leaf','house','tower','anchor','fruit','wave','chest'];
@@ -188,7 +193,7 @@ function unpackPlan(text){
 }
 function share(){
  shareURL=location.origin+location.pathname+'#q='+packPlan(game.plan);
- modal(t('用手机接着玩','Open on a phone'),'<p class="muted">'+t('扫码或复制链接，即可从第 1 关开始。链接含圈选坐标和地点，请只分享给同行人。不会附上年龄、输入的备注或反馈。','Scan or copy to start at clue one. The link includes area coordinates and places. Share only with your group. Ages, notes and ratings are omitted.')+'</p><div class="qrbox" id="qrbox"></div><input id="copytext" class="input" readonly aria-label="Link" value="'+safe(shareURL)+'"><div class="actions">'+btn('copy',t('复制链接','Copy link'),'prime')+(navigator.share?btn('send',ico('share')+t('分享','Share'),'quiet'):'')+'</div><div class="muted" id="copyStatus" role="status"></div>');
+ modal(t('用手机接着玩','Open on a phone'),'<p class="muted">'+t('扫码或复制链接，即可从第 1 关开始。链接含圈选坐标、地点、时长和玩法偏好，请只分享给同行人。不会附上年龄、输入的备注或反馈。','Scan or copy to start at clue one. The link includes coordinates, places, duration and play preferences. Share only with your group. Ages, notes and ratings are omitted.')+'</p><div class="qrbox" id="qrbox"></div><input id="copytext" class="input" readonly aria-label="'+t('寻宝链接','Hunt link')+'" value="'+safe(shareURL)+'"><div class="actions">'+btn('copy',t('复制链接','Copy link'),'prime')+(navigator.share?btn('send',ico('share')+t('分享','Share'),'quiet'):'')+'</div><div class="muted" id="copyStatus" role="status"></div>');
  try{
  let qr=qrcode(0,shareURL.length>1650?'L':'M');qr.addData(shareURL);qr.make();
  let n=qr.getModuleCount(),cv=document.createElement('canvas'),size=5;cv.width=cv.height=(n+8)*size;cv.style.width='min(100%, 330px)';let g=cv.getContext('2d');
@@ -249,7 +254,7 @@ function gameActions(action,v){
 async function act(a){
  let [action,arg]=a.split('-'),v=Number(arg);
  if(window.speechSynthesis)window.speechSynthesis.cancel();
- if(!['place','confirmplace','examples','dismiss'].includes(action)){$('results').hidden=true;seq++}
+ if(!['place','confirmplace','examples','dismiss','lang'].includes(action)){$('results').hidden=true;seq++}
  switch(action){
  case 'guide':return guide();
  case 'close':return shut();
@@ -264,11 +269,15 @@ async function act(a){
   return toast(ratings&&hunt&&link?t('已清除寻宝存档与反馈','Saved hunt and ratings cleared.'):t('无法清除全部记录，请检查浏览器存储设置。','Check browser storage. Some records could not be cleared.'))
  }
  case 'lang':{
+  const prompt=$('results').hidden?null:$('justplace');
   en=!en;
   const url=new URL(location.href);url.searchParams.set('lang',en?'en':'zh');
   history.replaceState(null,'',url);header();
   if(!$('play').hidden)return renderGame();
-  panel();toolbar();return redraw()
+  panel();toolbar();
+  if(prompt)placePrompt(prompt.value,prompt.dataset.retry==='true');
+  else if(!$('results').hidden){$('results').hidden=true;++seq}
+  return redraw()
  }
  case 'examples':return examples();
  case 'dismiss':seq++;$('results').hidden=true;return;
@@ -303,7 +312,12 @@ async function act(a){
  case 'home':return goMap();
  case 'resume':if(oldGame){game=oldGame;if(game.shared)history.replaceState(null,'',location.pathname+location.search+'#q='+packPlan(game.plan));return renderGame()}return;
  case 'share':return share();
- case 'copy':try{await navigator.clipboard.writeText(shareURL);$('copyStatus').textContent=t('链接已复制','Link copied')}catch{$('copytext').select();$('copyStatus').textContent=t('请长按复制上方链接','Select and copy the link')}return;
+ case 'copy':{
+  const status=$('copyStatus'),field=$('copytext');
+  try{await navigator.clipboard.writeText(shareURL);status.textContent=t('链接已复制','Link copied')}
+  catch{if(field.isConnected&&holder.open){field.select();status.textContent=t('请长按复制上方链接','Select and copy the link')}}
+  return
+ }
  case 'send':try{await navigator.share({title:t('圈圈寻宝','LoopQuest'),url:shareURL})}catch{}return;
  default:return gameActions(action,v)
  }
@@ -323,7 +337,7 @@ document.addEventListener('change',e=>{
 $('search').addEventListener('submit',e=>{e.preventDefault();$('query').blur();searchText()});
 $('query').addEventListener('focus',()=>{if(!$('query').value&&innerHeight>440)examples()});
 $('query').addEventListener('input',()=>{$('results').hidden=true;seq++});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!holder.open){$('results').hidden=true;if(mode)toggleMode('');if(expanded){expanded=false;panel()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!holder.open){++seq;$('results').hidden=true;if(mode)toggleMode('');if(expanded){expanded=false;panel()}}});
 window.addEventListener('hashchange',()=>{if(!linkGame())goMap()});
 connectMap();
 if(!linkGame()){

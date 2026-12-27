@@ -2,7 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Tian AI Lab builds bilingual tools for small teams. Test how Showing Notes catches a change of plans before a real estate agent follows up.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23084fba' d='M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z'/%3E%3Ccircle cx='29' cy='26' r='3' fill='%23fb764b'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://tianliao.dev/en/">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f6ef">
 <link rel="alternate" hreflang="en" href="https://tianliao.dev/en/">
@@ -61,6 +62,8 @@ input{accent-color:var(--teal);height:19px;width:19px;flex-shrink:0;margin:0}
 #status:empty{margin:0}
 #language{background:transparent}
 :lang(zh):is(h1,h2,blockquote){letter-spacing:0;line-height:1.38}
+h1:lang(zh){white-space:pre-line;font-size:clamp(2.4rem,4.62vw,4rem);max-width:none}
+mark:lang(zh){display:inline-block;max-width:100%}
 @media(max-width:950px){.intro{gap:4%}.book>div:first-child{align-items:flex-start;flex-direction:column}}
 @media(max-width:830px){
   .intro,.story{grid-template-columns:1fr;gap:26px;padding:32px 0}
@@ -88,16 +91,16 @@ input{accent-color:var(--teal);height:19px;width:19px;flex-shrink:0;margin:0}
 @media print{header,footer,.story,#review button,#saved,.note{display:none}.intro{display:block}.book{break-inside:avoid;box-shadow:none}}
 </style></head><body>
 <header>
-  <a class="brand" id="home" href="/?lang=en"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z"/><circle cx="29" cy="26" r="3" fill="#fb764b"/></svg><strong>Tian AI Lab</strong></a>
+  <a class="brand" id="home" href="../?lang=en"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z"/><circle cx="29" cy="26" r="3" fill="#fb764b"/></svg><strong>Tian AI Lab</strong></a>
   <nav>
     <a href="#demo" data-zh="试用">Try the demo</a>
     <a href="#about" data-zh="关于">About</a>
-    <a id="catalog" href="/?lang=en#/tools" data-zh="全部工具">All tools</a>
+    <a id="catalog" href="../?lang=en#/tools" data-zh="全部工具">All tools</a>
     <button id="language" lang="zh-Hans">中文</button>
   </nav>
 </header>
 <main><section class="intro"><div><span class="tag" data-zh="看房笔记 · 交互原型">Showing Notes / Interactive prototype</span>
-<h1 data-zh="看完房，买家改了什么主意？">What changed after the showing?</h1>
+<h1 data-zh="看完房，买家&#10;改了什么主意？">What changed after the showing?</h1>
 <p class="lead" data-zh="买家改了看房时间，又叮嘱先别出价。发出跟进消息前，逐条核对他的意思。">A buyer moves the next visit and asks you to hold off on an offer. Review both instructions before drafting your follow-up.</p>
 <p data-zh="选择一条虚构笔记，对照中英文原话。确认所有要求后，即可复制或下载英文草稿。">Select a fictional note in English or Chinese. Confirm every instruction to copy or download your English draft.</p>
 <p class="note" data-zh="演示使用预设案例和本地规则。不会联系客户或发送消息。">The demo uses preset rules and examples. It runs in your browser and never contacts a client.</p></div>
@@ -122,9 +125,9 @@ input{accent-color:var(--teal);height:19px;width:19px;flex-shrink:0;margin:0}
 <section class="story"><h2 data-zh="相关练习">Other experiments</h2><div>
   <p data-zh="试试口述派工校对，找出前后冲突的要求。也可以在电话演练中练习一段英文对话。">Try instruction review to catch conflicting requests, or phone practice to rehearse a difficult conversation.</p>
   <div class="row">
-    <a data-route="voice" href="/?lang=en#/tools/voice" data-zh="口述派工校对">Instruction review</a>
-    <a data-route="phone" href="/?lang=en#/tools/phone" data-zh="电话事务演练">Phone rehearsal</a>
-    <a data-route="" href="/?lang=en#/tools" data-zh="浏览全部工具">Browse all tools</a>
+    <a data-route="voice" href="../?lang=en#/tools/voice" data-zh="口述派工校对">Instruction review</a>
+    <a data-route="phone" href="../?lang=en#/tools/phone" data-zh="电话事务演练">Phone rehearsal</a>
+    <a data-route="" href="../?lang=en#/tools" data-zh="浏览全部工具">Browse all tools</a>
   </div>
 </div></section></main>
-<footer><span>Tian AI Lab, New Jersey</span><a href="mailto:hello@tianliao.dev">hello@tianliao.dev</a></footer><script src="./demo.js"></script></body></html>
+<footer><span>Tian AI Lab, New Jersey</span><a href="mailto:hello@tianliao.dev">hello@tianliao.dev</a></footer><script src="./demo.js?v=2"></script></body></html>

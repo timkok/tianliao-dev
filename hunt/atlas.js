@@ -89,10 +89,10 @@ function refreshFallback(){
  attributionError=[...photoTiles.values()].some(im=>im.complete&&!im.naturalWidth);
  mapNote()
 }
-function retryMap(){
+function retryMap(focus=true){
  failed.clear();attributionError=false;
  photoTiles.clear();$('raster').replaceChildren();
- mapNote();redraw();$('surface').focus({preventScroll:true})
+ mapNote();redraw();if(focus)$('surface').focus({preventScroll:true})
 }
 function tileP([x,y],tile,f){return geo([(tile.x+x/f.extent)/tile.n,(tile.y+y/f.extent)/tile.n])}
 function tagKind(value){
@@ -311,5 +311,5 @@ function connectMap(){
  el.addEventListener('keydown',e=>{let moves={ArrowLeft:[-65,0],ArrowRight:[65,0],ArrowUp:[0,-65],ArrowDown:[0,65]};
  if(moves[e.key]){e.preventDefault();let [x,y]=moves[e.key];V.c=world(coords(V.w/2+x,V.h/2+y));redraw()}
  if(e.key==='+'||e.key==='-')zoom(e.key==='+'?1:-1);if(e.key==='Enter'&&mode)trace([geo(V.c)]);if(e.key==='Escape')toggleMode('')});
- window.addEventListener('resize',()=>resizeMap(false));window.addEventListener('online',()=>{if(failed.size||attributionError)retryMap()})
+ window.addEventListener('resize',()=>resizeMap(false));window.addEventListener('online',()=>{if(failed.size||attributionError)retryMap(false)})
 }

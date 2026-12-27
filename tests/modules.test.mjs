@@ -115,7 +115,7 @@ test('both languages surface every tool with its audience and operational limits
     assert.equal(directory.length,7)
     assert.equal(new Set(directory.map(x=>x.href)).size,7)
     for(const product of directory){
-      assert.match(product.href,/^(#\/tools\/\w+|\/(en|hunt)\/\?lang=(zh|en))$/)
+      assert.match(product.href,/^(#\/tools\/\w+|\.\/(en|hunt)\/\?lang=(zh|en))$/)
       assert.ok(product.type&&product.limit&&product.summary)
       assert.ok(['text','numbers','play'].includes(product.group))
     }
@@ -140,4 +140,39 @@ test('the opening exercise and the reviewer agree on each correction',()=>{
     assert.deepEqual(Array.from(parsed.rows,row=>[row.id,row.kind]),[['61','open'],['62','hold'],['74','repair']])
   }
   c.state.lang=initial
+})
+
+test('the two summary languages and the chart report identical numeric results',()=>{
+  const tool=c.tools.access,state=tool.init()
+  Object.assign(state.did,{a:'20.25',b:'26',c:'18',d:'23',shock:true,denominator:true})
+  const zh=tool.summary(state,'zh'),en=tool.summary(state)
+  assert.match(zh,/双重差分 +0\.75/)
+  assert.match(en,/Difference in differences +0\.75/)
+  assert.match(zh,/同期冲击/)
+  assert.match(en,/concurrent shock/)
+  assert.match(tool.calcOutput(state.did),/aria-label="[^"]*20\.25 → 26[^"]*18 → 23"/)
+  state.did.b='10000.0001'
+  assert.match(tool.summary(state,'zh'),/无法计算/)
+  assert.doesNotMatch(tool.calcOutput(state.did),/<svg/)
+})
+
+test('malformed identifiers cannot revive an existing active rehearsal',()=>{
+  const phone=c.tools.phone,s=phone.init()
+  const job={...s,phase:'active',answers:[],wait:0,drops:0}
+  delete job.jobs
+  s.jobs=[job]
+  assert.equal(phone.valid(s),true)
+  assert.equal(phone.details(s).phase,'active')
+  assert.equal(phone.details({...s,code:'!'+s.code}).phase,'ready')
+  assert.equal(phone.valid({...s,jobs:[null]}),false)
+  assert.equal(phone.valid({...s,jobs:[{...job,store:99}]}),false)
+})
+
+test('opening a project while keeping the current run needs clarification',()=>{
+  const voice=c.tools.voice
+  for(const text of ['Open 61 without a restart','新开61不要重启']){
+    assert.ok(voice.parse(text).questions.length)
+    assert.equal(voice.valid({text,analyzed:true,confirmed:['61']}),false)
+    assert.equal(voice.valid({text,analyzed:false,confirmed:[]}),true)
+  }
 })

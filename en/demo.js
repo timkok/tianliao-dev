@@ -47,7 +47,9 @@ function save(){
   if(!storageOK)byId("saved").textContent=t("当前浏览器无法保存，离页前请下载草稿。","Progress cannot be saved. Download your draft before leaving.");
 }
 
+let revision=0;
 function update(){
+  revision++;
   const data=current(), checked=Array.from(byId("choices").querySelectorAll("input"),i=>i.checked);
   const draft=data.draft.filter((_,i)=>checked[i]);
   selected[byId("case").selectedIndex]=checked;
@@ -91,8 +93,8 @@ function localize(){
   for(const [el,english] of labels)el.textContent=t(el.dataset.zh,english);
   byId("language").textContent=t("EN","中文");
   byId("language").lang=t("en","zh-Hans");
-  byId("home").href="/?lang="+lang;
-  byId("catalog").href="/?lang="+lang+"#/tools";
+  byId("home").href="../?lang="+lang;
+  byId("catalog").href="../?lang="+lang+"#/tools";
   for(const el of document.querySelectorAll("[data-route]"))el.href=byId("catalog").href+(el.dataset.route?"/"+el.dataset.route:"");
   byId("case").setAttribute("aria-label",t("选择案例","Choose example"));
   byId("demo").setAttribute("aria-label",t("看房笔记演示","Showing Notes demo"));
@@ -114,10 +116,13 @@ byId("reset").onclick=()=>{
   byId("choices").querySelector("input").focus();
 };
 byId("copy").onclick=async()=>{
+  const before=revision;
   try{
     await navigator.clipboard.writeText(byId("output").textContent);
+    if(revision!==before)return;
     byId("status").textContent=t("已复制草稿，未发送。","Draft copied. Nothing was sent.");
   }catch{
+    if(revision!==before)return;
     const selection=getSelection(),range=document.createRange();
     range.selectNodeContents(byId("output"));selection.removeAllRanges();selection.addRange(range);
     byId("status").textContent=t("请用设备的复制命令，或下载 TXT 文件。","Use your device’s Copy command or save a text file.");

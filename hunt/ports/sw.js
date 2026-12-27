@@ -5,7 +5,7 @@ const CACHE = 'port-scout-shell-v1';
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const r = await fetch(SHELL, {cache:'reload', credentials:'omit'});
-    if (!r.ok || !r.headers.get('content-type')?.includes('text/html') ||
+    if (!r.ok || r.redirected || !r.headers.get('content-type')?.includes('text/html') ||
         !(await r.clone().text()).includes('<script id="logic">')) throw Error('Game not loaded');
     await (await caches.open(CACHE)).put(SHELL,r);
     await self.skipWaiting();
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
      (url.href !== SHELL && url.href !== SHELL + 'index.html')) return;
   const update = (async()=>{
     const r = await fetch(SHELL, {cache:'no-cache', credentials:'omit'});
-    if(r.ok && r.headers.get('content-type')?.includes('text/html') &&
+    if(r.ok && !r.redirected && r.headers.get('content-type')?.includes('text/html') &&
        (await r.clone().text()).includes('<script id="logic">')){
       await (await caches.open(CACHE)).put(SHELL,r.clone());
       return r;

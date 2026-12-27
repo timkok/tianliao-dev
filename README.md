@@ -1,6 +1,6 @@
 # Tian AI Lab
 
-The public lab is a static site. It has no server build, credentials, analytics or hosted model dependency. Open the repository root over HTTP to exercise the same root-relative paths as production.
+The public lab is a static site. It has no server build, credentials, analytics or hosted model dependency. Serve the repository root over HTTP. Product links also work when the site is mounted under a directory with a trailing slash.
 
 ```sh
 python3 -m http.server 3313 --bind 127.0.0.1
@@ -23,6 +23,8 @@ git diff --check
 ```
 
 The landing page is deliberately self-contained. Its nine modules define the UI helpers, catalog, five tools, router and embedded configuration. After reviewing edits to inline scripts, run `node scripts/csp.mjs --write`, then rerun the checks above. Do not add unrestricted script sources to work around a mismatch.
+
+The first stop for a visitor is the live reviewer, comparison or ear exercise. The interactive directory uses the same descriptions and limits as the full tools. To update a tool, edit its name, summary and limits in the final configuration and its bilingual keywords in `TL_home`. Keep the independent applications in `extras()` aligned with their actual behavior. The theme preference is separate from saved practice. The directory query and illustrative project choices remain in memory.
 
 ## Data boundaries
 

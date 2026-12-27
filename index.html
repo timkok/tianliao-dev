@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bfgUkQpjG3wUvnP2RE1wlPoA05F4YZYw1fEv1wJj9uA=' 'sha256-0YAjmGqlNH9LzCUgrNlEHt+REUymEg3Pt5L2d4GNt30=' 'sha256-db6qAdnpoLcxZ3Uq+rzL9UuZFhH+mEQ7OViSqii40PI=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-MNAXpBh7M6+/r5rlSeVTukyNjA2/SuJOBK+/mNGHr/s=' 'sha256-Y3Te3FU+ykefBqwd1+Xx2Xi5pPdpamMtP/hoSogc1uQ=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-1IjFFcCmhQPs+HzCBG2v/qn60XETqRGFeKx2F31aoiY=' 'sha256-BLAkoft0h/WIbJQRXKb67rwKZiEUr49+2x6E6Kq5yfw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bfgUkQpjG3wUvnP2RE1wlPoA05F4YZYw1fEv1wJj9uA=' 'sha256-kicpg0JceUIMAm/kzuLZeprME0I2B1AfcJqh3SDZtRg=' 'sha256-f4b2EwxFO2XD8PPKhwvnmMhJ+QKayMNCX+nMog3lINY=' 'sha256-heqzFU2QyK6oXEjJDCNXKf1g25y1nb2EqLHf2rZjPbo=' 'sha256-YAuLywCAx6y/anKvSADWymRSw1Qu0Rr+BswgDu4ApEU=' 'sha256-qFooYq/8qkY6XpzTd6vbB00nL5qkjbsJVNGVUVeFbxo=' 'sha256-5fdY1VKWXhCX4hNMOuBI6qMNIeeJ+NgZFFvPI+1zuD8=' 'sha256-2aszAnDXkCXU/MKakejjBHRikPSxFqnIcJrVN7nU7/M=' 'sha256-BLAkoft0h/WIbJQRXKb67rwKZiEUr49+2x6E6Kq5yfw='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0b1929">
 <meta name="description" content="在 Tian AI Lab 试用七款双语产品。校对口述、撰写看房草稿、演练英语电话、分析数据、练耳或在地图上设计寻宝游戏。">
@@ -208,6 +208,11 @@ li+li{margin-top:6px}
 .delta-group>div:nth-child(2){background:var(--mint);color:var(--green)}
 .delta-group>div:last-child{background:var(--ink);color:var(--paper)}
 .delta-group b{display:block;font-size:clamp(1.45rem,2.3vw,2rem);font-variant-numeric:tabular-nums}
+.chart-key{display:flex;justify-content:space-evenly;gap:6px 12px;flex-wrap:wrap;color:var(--accent);font-size:.88rem;font-variant-numeric:tabular-nums}
+.chart-key span{display:flex;align-items:center;gap:8px}
+.chart-key span:before{content:"";width:25px;border-top:3px solid}
+.chart-key span:last-child{color:var(--green)}
+.chart-key span:last-child:before{border-top-style:dashed}
 .slope{display:block;width:100%;height:auto;max-height:195px}
 @media(max-width:600px){.delta-group{gap:6px}.delta-group>div{padding:9px;font-size:.76rem}.rates{gap:7px}.rates input:not([type=checkbox]){padding-inline:4px}}
 
@@ -347,6 +352,8 @@ footer .mono{font-size:.82rem;letter-spacing:.08em}
 .stage .response{border-top:1px solid #ffffff29;padding-top:13px;color:#d1e0f2;font-size:.94rem;line-height:1.55;flex-wrap:nowrap;gap:10px}
 .stage .response .btn{color:#f4f8ff;border:0;background:none;min-height:36px;padding:7px;flex-shrink:0}
 .stage .response b{color:var(--signal);font-weight:600}
+.stage .response .answer-retry{color:#ffd599}
+.stage .picks .btn[aria-pressed=true]:not([data-kind=open]){background:#ffd599;border-color:#ffd599;color:#132034}
 .stage label{font-size:1rem}
 .stage input[type=range]{min-height:38px;accent-color:var(--neon)}
 .trial-chart{display:grid;gap:18px;margin-bottom:20px}
@@ -498,7 +505,7 @@ main.container #explore{padding-block:0}
 @media(max-width:720px){.product-guide{margin-bottom:17px}.product-nav .btn{min-height:44px}}
 @media print{#theme,.related{display:none!important}.hero{background:white;color:black}.stage{background:#112237}}
 </style></head>
-<body><div id="app"><noscript><main class="container"><h1>Tian AI Lab</h1><p>请开启 JavaScript 体验互动工具。 <span lang="en">Enable JavaScript to try the toolkit.</span></p><a href="/en/" lang="en">Showing Notes</a> · <a href="/hunt/">圈圈寻宝</a></main></noscript></div>
+<body><div id="app"><noscript><main class="container"><h1>Tian AI Lab</h1><p>请开启 JavaScript 体验互动工具。 <span lang="en">Enable JavaScript to try the toolkit.</span></p><a href="./en/" lang="en">Showing Notes</a> · <a href="./hunt/">圈圈寻宝</a></main></noscript></div>
 <div id="live" aria-live="polite" role="status" class="toast" hidden></div><dialog id="modal"></dialog>
 <script type="module">globalThis["TL_ui"] = function createUI(cfg) {
   const local = cfg.mode==='console', key='tian.lab.'+cfg.mode+'.state'
@@ -576,10 +583,10 @@ main.container #explore{padding-block:0}
   const {t,l,e,i,link,btn,cfg,act,$}=c
   const title=where=>where==='#/about'?t('数据与隐私','Data and privacy'):where==='#/tools'?t('工具目录','Tool directory'):t('双语交互实验室','Bilingual interactive lab')
   const extras=()=>[
-    {slug:'showing',href:t('/en/?lang=zh','/en/?lang=en'),icon:'book',name:t('看房笔记','Showing Notes'),
+    {slug:'showing',href:t('./en/?lang=zh','./en/?lang=en'),icon:'book',name:t('看房笔记','Showing Notes'),
      summary:t('房产经纪人对照买家原话，核对变更，再导出英文跟进草稿。','Review a buyer’s change of plans and export a follow-up draft in English.'),
      limit:t('两则预设案例，不发送消息。','Two sample notes. No message is sent.')},
-    {slug:'hunt',href:t('/hunt/?lang=zh','/hunt/?lang=en'),icon:'flag',name:t('圈圈寻宝','LoopQuest'),
+    {slug:'hunt',href:t('./hunt/?lang=zh','./hunt/?lang=en'),icon:'flag',name:t('圈圈寻宝','LoopQuest'),
      summary:t('家长在地图上画圈，选年龄和时长，生成一场亲子寻宝。','Draw a loop, set ages and time, then build a scavenger hunt for your family.'),
      limit:t('联网地图，定位可选。','Online map. Location is optional.')}
   ]
@@ -667,14 +674,15 @@ main.container #explore{padding-block:0}
   const decision=()=>{
     const row=decisions().find(r=>r.id===picked)
     if(!row)return t('哪个项目可以新开？','Which project can still start?')
-    return `<b>${row.kind==='open'?i('check',16):''} ${e(c.tools.voice.draftFor(row))}</b>`
+    const ok=row.kind==='open'
+    return `<b class="${ok?'answer-ok':'answer-retry'}">${ok?i('check',16)+t(' 答对了',' Correct'):t('再试试','Try again')} · ${e(c.tools.voice.draftFor(row))}</b>`
   }
   function voice(){
     const text=transcript()
     return `<div class="row between"><h2 class="row stage-title">${i('voice',22)} ${t('口述原文','Transcript')}</h2><span class="mono">${t('本地规则 · 文字演示','Local rules · Text demo')}</span></div>
       ${wave()}
       <blockquote>${e(text).replace(t('62 先别开','Hold 62'),s=>`<mark>${s}</mark>`)}</blockquote>
-      <div class="picks" role="group" aria-label="${t('选出可新开的项目','Choose a project to start')}">${decisions().map(r=>btn('pick',t('项目 ','Project ')+e(r.id),'','','data-id="'+r.id+'" aria-pressed="'+(r.id===picked)+'"')).join('')}</div>
+      <div class="picks" role="group" aria-label="${t('选出可新开的项目','Choose a project to start')}">${decisions().map(r=>btn('pick',t('项目 ','Project ')+e(r.id),'','','data-id="'+r.id+'" data-kind="'+r.kind+'" aria-pressed="'+(r.id===picked)+'"')).join('')}</div>
       <div class="response row between"><div id="decision" role="status">${decision()}</div>${btn('again',t('重试','Reset'),'ghost compact','reset')}</div>`
   }
   function comparison(){
@@ -800,9 +808,11 @@ main.container #explore{padding-block:0}
       field.oninput=()=>{query=field.value;filter()}
       act(root,{filter:el=>{group=el.dataset.key;filter()},clear:()=>{group='all';field.value=query='';filter();field.focus()}})
     }
-    act(root,{clean:()=>c.dialog(t('清除本地练习？','Clear local practice?'),`<p class="sub">${t('会重置五款工具的进度，请先备份想保留的内容。','This resets progress for all five tools. Back up anything you want to keep first.')}</p><br>${btn('resetDemo',t('确定重置','Confirm reset'),'primary')}`,box=>act(box,{resetDemo:()=>c.restore(c.fresh())}))})
   }
-  return {title,extras,init,validate,render,bind,directory}
+  function reset(){
+    picked='';value=26;query='';group='all';mode='voice'
+  }
+  return {title,extras,init,validate,render,bind,directory,reset}
 }
 </script>
 <script type="module">globalThis["TL_mod_phone"] = function phone(c,data){
@@ -817,17 +827,19 @@ main.container #explore{padding-block:0}
   const labels=()=>({ready:t('准备中','Ready'),active:t('演练中','Active'),queue:t('模拟排队','In queue'),dropped:t('已掉线','Disconnected'),follow:t('待跟进','Follow up'),owner:t('须本人处理','Owner required'),done:t('已核对','Checked')})
   function valid(s) {
     if(!c.exact(s,['scene','store','code','jobs'])||!scenes.includes(s.scene)||![0,1,2].includes(s.store)||!c.str(s.code,18)||!Array.isArray(s.jobs)||s.jobs.length>80)return false
-    return new Set(s.jobs.map(j=>key(j))).size===s.jobs.length&&s.jobs.every(j=>c.exact(j,['scene','store','code','phase','answers','wait','drops'])&&
+    return s.jobs.every(j=>c.exact(j,['scene','store','code','phase','answers','wait','drops'])&&
       scenes.includes(j.scene)&&[0,1,2].includes(j.store)&&caseOK(j.code)&&Object.hasOwn(labels(),j.phase)&&j.phase!=='ready'&&
       [j.wait,j.drops].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1000000)&&Array.isArray(j.answers)&&
       j.answers.every((a,k)=>data[j.scene][k]?.options.some(o=>a===o[0]))&&
       (!['active','queue','dropped'].includes(j.phase)||j.answers.length<data[j.scene].length)&&
-      (j.phase!=='done'||j.answers.length===data[j.scene].length&&j.answers.every((a,k)=>data[j.scene][k].options.some(o=>o[0]===a&&o[1]==='y'))))
+      (j.phase!=='done'||j.answers.length===data[j.scene].length&&j.answers.every((a,k)=>data[j.scene][k].options.some(o=>o[0]===a&&o[1]==='y'))))&&
+      new Set(s.jobs.map(j=>key(j))).size===s.jobs.length
   }
   const fill=s=>s.replaceAll('{date}','October 12').replaceAll('{time}','8:30 a.m.')
   const title=x=>x==='refund'?t('退款进度','Refund status'):t('租车咨询','Rental inquiry')
   const details=s=>{
-    const refund=s.scene==='refund',job=s.jobs.find(x=>key(s)===key(x)),phase=job?.phase||'ready'
+    const refund=s.scene==='refund',job=caseOK(s.code)?s.jobs.find(x=>key(s)===key(x)):null
+    const phase=job?.answers.includes('refundNo')&&job.phase==='active'?'follow':job?.phase||'ready'
     const questions=data[s.scene],answers=(job?.answers||[]).map((id,k)=>questions[k].options.find(a=>a[0]===id))
     const opening=refund?`Hi, could we check the existing review for case ${s.code}?`:
       `Hi, I’m checking the shuttle after a one-way rental return for case ${s.code}.`
@@ -853,19 +865,11 @@ main.container #explore{padding-block:0}
       'Status  '+d.phase,'Simulated wait (s)  '+(d.job?.wait||0),'Disconnects  '+(d.job?.drops||0),d.result,
       'Simulation only. No call, booking, payment or external action.'].join('\n')
   }
-  function render(s){
-    const {job,questions,answers,phase,opening,identity,result}=details(s)
+  function progress(s){
+    const {job,questions,answers,phase,result}=details(s)
     const active=phase==='active', n=answers.length, q=questions[n]
     const canResume=['follow','queue','dropped'].includes(phase)&&q&&!answers.some(a=>a[0]==='refundNo')
-    return `<div class="cols phone-grid">
-      <section class="panel stack">
-        <div class="row between"><h2>${t('练习案件','Practice case')}</h2>${badge(t('虚构 · 仅文字','Fiction · text only'))}</div>
-        <div class="scene-tabs">${scenes.map(k=>btn('scene',title(k),'','','aria-pressed="'+(k===s.scene)+'" data-key="'+k+'"')).join('')}</div>
-        <div class="two">
-          <label>${t('虚构商家','Fictional business')}<select id="merchant">${stores.map((v,k)=>opt(k,v+(k===1?t('（同店别名）',' (alias)'):''),s.store)).join('')}</select></label>
-          <label>${t('模拟案号','Fictional case ID')}<input id="case" aria-invalid="${!caseOK(s.code)}" ${caseOK(s.code)?'':'aria-describedby="case-error"'} maxlength="18" autocomplete="off" value="${e(s.code)}" spellcheck="false"></label>
-        </div>
-        <div id="assignment" class="stack tight">
+    return `<div id="assignment" class="stack tight">
         ${!caseOK(s.code)?`<p id="case-error" class="warning" role="alert">${t('输入 2–18 个字符，以英文字母开头，至少两个字母或数字，允许空格和短横线。','Use 2–18 characters. Start with a letter and include one more letter or digit. Spaces and hyphens are allowed.')}</p>`:''}
         <div class="row between">${btn('start',t('生成手卡并指派','Create card and assign'),'primary','check',caseOK(s.code)?'':'disabled')}
         ${s.jobs.length?btn('cases',t('案件记录','Cases')+' ('+s.jobs.length+')','ghost','book'):''}</div>
@@ -874,8 +878,8 @@ main.container #explore{padding-block:0}
         <div class="row small sub">${i('clock',16)} ${t('模拟等候','Wait')} ${job?.wait||0}s　${t('掉线','Drops')} ${job?.drops||0}　·　${n} / ${questions.length} ${t('答复','answers')}</div>
         <div class="progress" aria-hidden="true">${questions.map((r,k)=>`<span class="${k<n?'past':k===n?'current':''}"></span>`).join('')}</div>
         <div id="outcome" tabindex="-1" class="${phase==='done'?'notice':['owner','dropped','follow'].includes(phase)?'warning':'note'}" role="status">${result}</div>
-        ${active&&q?`<div class="stack tight"><strong>${e(fill(q.ask))}</strong><p class="sub small">${t('选择虚构商家的答复','Choose the simulated reply')}</p>
-          ${q.options.map(a=>btn('answer',`<span>${e(fill(a[2]))}${t('<small>'+e(a[3])+'</small>','')}</span>`,'answer','','data-key="'+e(a[0])+'"')).join('')}</div>`:''}
+        ${active&&q?`<div class="stack tight"><strong lang="en">${e(fill(q.ask))}</strong><p class="sub small">${t('选择虚构商家的答复','Choose the simulated reply')}</p>
+          ${q.options.map(a=>btn('answer',`<span><span lang="en">${e(fill(a[2]))}</span>${t('<small>'+e(a[3])+'</small>','')}</span>`,'answer','','data-key="'+e(a[0])+'"')).join('')}</div>`:''}
         <div class="row">
         ${active||phase==='queue'?btn('queue',t('排队 +30 秒','Queue +30 s'),'','clock')+btn('drop',t('模拟掉线','Disconnect')):''}
         ${canResume?btn('resume',phase==='queue'?t('模拟接起','Answer'):t('沿用原案继续','Resume case'),'primary','arrow'):''}
@@ -883,31 +887,56 @@ main.container #explore{padding-block:0}
         ${job&&!['owner','done'].includes(phase)?btn('owner',t('要求付款或核身','Payment or ID request'),'','lock'):''}
         </div>
         ${job&&n&&phase!=='owner'?btn('undoAnswer',t('撤回上条答复','Undo last reply'),'ghost compact','reset'):''}
-        ${job&&n?`<details open><summary>${t('已留证据','Saved evidence')} · ${n}</summary><ol class="sub">${answers.map((a,k)=>`<li>${e(fill(a[2]))} ${t(e(a[3]),'')}</li>`).join('')}</ol></details>`:''}
-      </section>
-      <aside class="stack"><section class="panel stack hand">
+        ${job&&n?`<details open><summary>${t('已留证据','Saved evidence')} · ${n}</summary><ol class="sub">${answers.map((a,k)=>`<li><span lang="en">${e(fill(a[2]))}</span> ${t(e(a[3]),'')}</li>`).join('')}</ol></details>`:''}`
+  }
+  function cue(s){
+    const {questions,answers,opening,identity}=details(s)
+    const n=answers.length
+    return `<section class="panel stack hand">
         <div class="hand-top stack"><div class="row between"><span class="mono">EN　/　${e(s.code)}</span>${i('phone',23)}</div>
         <p class="small">${e(stores[s.store])}　·　${title(s.scene)}</p>
-        <p class="identity">${identity}</p><blockquote>“${e(opening)}”</blockquote></div>
+        <p class="identity" lang="en">${identity}</p><blockquote lang="en">“${e(opening)}”</blockquote></div>
         <div class="hand-bottom stack">
-        <h3>${t('问题清单','Questions')}</h3><ol class="questions">${questions.map((r,k)=>`<li class="${k===n?'current':''}">${e(fill(r.ask))} ${k<n?i('check',15):''}</li>`).join('')}</ol>
+        <h3>${t('问题清单','Questions')}</h3><ol class="questions" lang="en">${questions.map((r,k)=>`<li class="${k===n?'current':''}">${e(fill(r.ask))} ${k<n?i('check',15):''}</li>`).join('')}</ol>
         <hr class="rule"><h3>${t('授权边界与转交','Boundaries and handoff')}</h3>
         <p class="sub">${t('只询问现有记录。不付款、不新增、不改约。遇核身、验证码、费用或同意要求，立即停止并交本人。','Ask about existing records only. No payments, requests or changes. Stop for identity checks, codes, fees or consent.')}</p>
         <div class="row">${btn('card',t('导出手卡','Export card'),'primary','download',caseOK(s.code)?'':'disabled')+btn('copy',t('复制','Copy'),'','copy',caseOK(s.code)?'':'disabled')}</div>
         </div></section>
-        <p class="sub small">${local?t('复用文字问题与答复。防重只在当前浏览器内生效，不跨设备。','Adapted question and reply data. Duplicate checks apply in this browser only.'):t('原创离线样例。没有拨号、录音或交易。','Original offline example. No calls, recording or transactions.')}</p>
-      </aside>
+        <p class="sub small">${local?t('复用文字问题与答复。防重只在当前浏览器内生效，不跨设备。','Adapted question and reply data. Duplicate checks apply in this browser only.'):t('原创离线样例。没有拨号、录音或交易。','Original offline example. No calls, recording or transactions.')}</p>`
+  }
+  function render(s){
+    return `<div class="cols phone-grid">
+      <section class="panel stack">
+        <div class="row between"><h2>${t('练习案件','Practice case')}</h2>${badge(t('虚构 · 仅文字','Fiction · text only'))}</div>
+        <div class="scene-tabs">${scenes.map(k=>btn('scene',title(k),'','','aria-pressed="'+(k===s.scene)+'" data-key="'+k+'"')).join('')}</div>
+        <div class="two">
+          <label>${t('虚构商家','Fictional business')}<select id="merchant">${stores.map((v,k)=>opt(k,v+(k===1?t('（同店别名）',' (alias)'):''),s.store)).join('')}</select></label>
+          <label>${t('模拟案号','Fictional case ID')}<input id="case" aria-invalid="${!caseOK(s.code)}" ${caseOK(s.code)?'':'aria-describedby="case-error"'} maxlength="18" autocomplete="off" value="${e(s.code)}" spellcheck="false"></label>
+        </div>
+        <div id="case-progress" class="stack">${progress(s)}</div>
+      </section>
+      <aside class="stack" id="cue">${cue(s)}</aside>
     </div>`
   }
   function bind(s,root){
-    const update=()=>{s.code=$('#case').value;s.store=Number($('#merchant').value);c.commit()}
-    $('#case').oninput=()=>{
-      const input=$('#case'),pos=input.selectionStart
-      s.code=input.value;c.commit()
-      $('#case').setSelectionRange(pos,pos)
+    const field=$('#case'),store=$('#merchant')
+    let job=details(s).job
+    // Keep the active field connected while typing. Replacing the whole page
+    // between keystrokes loses native undo, IME and the mobile keyboard.
+    const edit=()=>{
+      const wasValid=caseOK(s.code),wasJob=job
+      s.code=field.value;s.store=Number(store.value)
+      job=details(s).job
+      c.save()
+      const ok=caseOK(s.code)
+      field.setAttribute('aria-invalid',String(!ok))
+      if(ok)field.removeAttribute('aria-describedby')
+      else field.setAttribute('aria-describedby','case-error')
+      if(job!==wasJob||ok!==wasValid)$('#case-progress').innerHTML=progress(s)
+      $('#cue').innerHTML=cue(s)
     }
-    $('#merchant').onchange=update
-    const job=details(s).job
+    field.oninput=edit
+    store.onchange=edit
     function phase(next,desc){
       if(!job)return
       job.phase=next;c.commit(desc||['电话 · '+next,'Phone · '+next])
@@ -1120,20 +1149,32 @@ main.container #explore{padding-block:0}
     shock:['同期冲击可能解释变化，需要独立排查。','A concurrent shock may explain the change. Investigate separately.']
   }
   const caution=['差分是描述性比较。只有两个时点，无法验证平行趋势，也无法据此断言因果。','Descriptive comparison only. Two time points cannot verify parallel trends or establish causality.']
-  function summary(s){
+  function summary(s,locale='en'){
+    const pick=(zh,en)=>locale==='zh'?zh:en
     const r=evaluate(s),d=difference(s.did),x=s.did
     const docs=cases.find(f=>f.id===s.id).rules
-    return ['MARKET ACCESS   /   SYNTHETIC PRACTICE','Fictional terms only. No clinical or individual coverage decision.',
-      'Case   '+s.id,'Service date   '+(s.request.date||'Unknown'),'Contract, channel, phase   '+[s.request.contract,s.request.channel,s.request.phase].map(x=>x||'Unknown').join(' / '),
-      'Requested months   '+(s.request.months||'Unknown'),
-      ...docs.map(q=>q.ref+'   '+q.start+' to '+q.end+'   '+q.channel+' / '+q.bodyChannel+'   '+q.phase+'   cap '+q.cap+(q.row?'   evidence row '+q.row:'')),
-      'Term component   '+r.status+'   '+messages[r.why][1],'','SEPARATE AGGREGATE EXAMPLE   /   PER 10,000',
-      'Relaxed   '+(x.a||'NA')+' to '+(x.b||'NA')+'   change '+fmt(d.treated),'Control   '+(x.c||'NA')+' to '+(x.d||'NA')+'   change '+fmt(d.control),
-      'Difference in differences   '+(d.diff===null?'Unknown':d.diff),...d.flags.map(k=>reasons[k][1]),caution[1]].join('\n')
+    const empty=pick('未提供','Unknown'),join=pick(' 至 ',' to ')
+    const status=pick(r.status==='Unknown'?'待核实':r.status==='Y'?'符合':'超出',r.status)
+    return [
+      pick('市场准入   /   虚构练习','MARKET ACCESS   /   SYNTHETIC PRACTICE'),
+      pick('仅核对虚构期限，不用于诊疗或个人保障决策。','Fictional terms only. No clinical or individual coverage decision.'),
+      pick('案例   ','Case   ')+s.id,
+      pick('服务日期   ','Service date   ')+(s.request.date||empty),
+      pick('合同、渠道、阶段   ','Contract, channel, phase   ')+[s.request.contract,s.request.channel,s.request.phase].map(v=>v||empty).join(' / '),
+      pick('申请月数   ','Requested months   ')+(s.request.months||empty),
+      ...docs.map(q=>q.ref+'   '+q.start+join+q.end+'   '+q.channel+' / '+q.bodyChannel+'   '+q.phase+
+        pick('   月数上限 ','   cap ')+q.cap+(q.row?pick('   证据行 ','   evidence row ')+q.row:'')),
+      pick('期限结果   ','Term component   ')+status+'   '+pick(...messages[r.why]),'',
+      pick('独立汇总示例   /   每万人','SEPARATE AGGREGATE EXAMPLE   /   PER 10,000'),
+      pick('放宽组   ','Relaxed   ')+(x.a||empty)+join+(x.b||empty)+pick('   增量 ','   change ')+fmt(d.treated),
+      pick('对照组   ','Control   ')+(x.c||empty)+join+(x.d||empty)+pick('   增量 ','   change ')+fmt(d.control),
+      pick('双重差分   ','Difference in differences   ')+(d.diff===null?pick('无法计算','Unknown'):d.diff),
+      ...d.flags.map(k=>pick(...reasons[k])),pick(...caution)
+    ].join('\n')
   }
   function ruleOutput(s){
     const v=evaluate(s),p=v.policy,src=cases.find(f=>f.id===s.id)
-    return `<div class="row between"><h3>${t('期限分量','Term component')}</h3>${badge(v.status,v.status==='Y'?'ok':'hold')}</div>
+    return `<div class="row between"><h3>${t('期限分量','Term component')}</h3>${badge(t(({Y:'符合 · Y',N:'超出 · N',Unknown:'待核实 · Unknown'})[v.status],v.status),v.status==='Y'?'ok':'hold')}</div>
       <div class="${v.status==='Unknown'?'warning':'note'}">${v.status!=='Unknown'?`<strong>${e(s.request.months)} ${v.status==='Y'?'≤':'>'} ${p.cap} ${t('个月','months')}</strong><br>`:''}${t(...messages[v.why])}</div>
       <div class="row between"><h3>${t('条件与证据','Terms and evidence')}</h3><span class="mono">${e(src.id)} ${local?' / '+t('逐例行 ','case row ')+src.row:''}</span></div>
       ${src.rules.map(q=>`<div class="rule-source stack tight ${q===p?'selected':''}">
@@ -1143,13 +1184,26 @@ main.container #explore{padding-block:0}
        <p class="sub small">${t('仅判断虚构案例中的期限。其他条件、例外及全部实际保障均未核实。','Fictional term check only. Other conditions, exceptions and actual coverage remain unverified.')}</p>`
   }
   function chart(values){
-    const max=Math.max(...values,1),min=Math.min(...values,0)
-    const y=x=>115-(x-min)/(max-min)*88
-    return `<svg class="slope" viewBox="0 0 320 144" role="img" aria-label="${t('两组每万人变化','Both groups per 10,000')}">
-      ${[27,56,85,115].map(z=>`<path d="M24 ${z}H296" stroke="var(--line)" stroke-dasharray="4 4"/>`).join('')}
-      ${['var(--accent)','var(--green)'].map((color,j)=>`<path d="M40 ${y(values[j*2])} L280 ${y(values[j*2+1])}" stroke="${color}" stroke-width="3.5" stroke-dasharray="${j?'6 4':'none'}"/>
-        ${[0,1].map(k=>`<circle cx="${40+240*k}" cy="${y(values[j*2+k])}" r="5" stroke="white" stroke-width="2" fill="${color}"/>`).join('')}`).join('')}
-      <g fill="var(--muted)" font-size="12" text-anchor="middle"><text x="40" y="139">${t('调整前','Before')}</text><text x="280" y="139">${t('调整后','After')}</text></g></svg>`
+    const max=Math.max(...values,1)
+    const y=x=>120-x/max*94
+    const lines=[t('放宽组','Relaxed'),t('对照组','Control')].map((label,j)=>
+      label+' '+values[2*j]+' → '+values[2*j+1])
+    const alt=t('每万人调整前后','Before and after per 10,000')+' · '+lines.join(' · ')
+    return `<figure>
+      <figcaption class="chart-key" aria-hidden="true">${lines.map(line=>`<span>${e(line)}</span>`).join('')}</figcaption>
+      <svg class="slope" viewBox="0 0 346 155" role="img" aria-label="${e(alt)}">
+        ${[0,max/2,max].map(n=>`<path d="M77 ${y(n)}H323" stroke="var(--control)" stroke-dasharray="4 4"/>
+          <text x="69" y="${y(n)+4}" text-anchor="end" fill="var(--muted)" font-size="12">${Number(n.toFixed(4))}</text>`).join('')}
+        ${['var(--accent)','var(--green)'].map((color,j)=>`<path d="M86 ${y(values[j*2])}L308 ${y(values[j*2+1])}"
+          stroke="${color}" stroke-width="3" stroke-dasharray="${j?'6 4':'none'}"/>
+          ${[0,1].map(k=>{
+            const cx=86+222*k,cy=y(values[j*2+k])
+            return j?`<rect x="${cx-4.5}" y="${cy-4.5}" width="9" height="9" stroke="var(--paper)" fill="${color}"/>`:
+              `<circle cx="${cx}" cy="${cy}" r="7.5" stroke="var(--paper)" stroke-width="1.5" fill="${color}"/>`
+          }).join('')}`).join('')}
+        <g fill="var(--muted)" font-size="13" text-anchor="middle"><text x="86" y="147">${t('调整前','Before')}</text><text x="308" y="147">${t('调整后','After')}</text></g>
+      </svg>
+    </figure>`
   }
   function calcOutput(x,mini=false){
     const v=difference(x)
@@ -1188,7 +1242,12 @@ main.container #explore{padding-block:0}
         <label><input type="checkbox" id="shock" ${x.shock?'checked':''}>${t('存在同期冲击','Concurrent shock')}</label>
         <div class="row">${btn('resetRates',t('恢复示例','Reset example'),'ghost','reset')}</div>
       </div><div id="calc-output" class="stack" aria-live="polite">${calcOutput(x)}</div></div>
-      <hr class="rule"><div class="row between"><p class="sub">${t('英文摘要分别列出条款与差分判断。','The summary reports the two exercises separately.')}</p>${btn('summary',t('导出英文摘要','Export English summary'),'primary','download')}</div>
+      <hr class="rule"><div class="row between">
+        <p class="sub">${t('摘要分别列出条款与差分结果。','The summary reports the two exercises separately.')}</p>
+        <div class="row">${t(
+          btn('summaryZh','导出中文摘要','primary','download')+btn('summary','英文版','','download'),
+          btn('summary','Export English summary','primary','download')+btn('summaryZh','Chinese version','','download'))}</div>
+      </div>
       </section>`
   }
   function bindRates(root,x,out,mini=false) {
@@ -1211,7 +1270,8 @@ main.container #explore{padding-block:0}
     act(root,{
       restoreCase:()=>load(s.id),
       resetRates:()=>{s.did=demo();c.commit()},
-      summary:()=>{c.download('Access-'+s.id+'-EN.txt',summary(s));c.commit(['准入 · 导出英文摘要','Access · English summary'],false)}
+      summary:()=>{c.download('Access-'+s.id+'-EN.txt',summary(s));c.commit(['准入 · 导出英文摘要','Access · English summary'],false)},
+      summaryZh:()=>{c.download('Access-'+s.id+'-ZH.txt',summary(s,'zh'));c.commit(['准入 · 导出中文摘要','Access · Chinese summary'],false)}
     })
   }
   return {init,valid,evaluate,difference,render,bind,summary,fields,calcOutput,bindRates}
@@ -1266,7 +1326,7 @@ main.container #explore{padding-block:0}
       const unsupportedNegative=(!hold&&!negRestart&&/(?:不可|不允许|不得|不要|不再|禁止|别|无需|不必|不应|不想|不打算|不能|不能够|不会|请勿|勿|不准|暂不|未同意|不愿|拒绝|不同意|\b(?:not|never|no|avoid|without|cannot|\w+n['’]t)\b)/i.test(v))||
         (hold&&(repair||keep||check))||
         (/\b(?:not|no|never|\w+n['’]t)\s+(?:hold|pause|defer|cancel|skip|wait)\b|(?:别|不|勿)(?:要)?(?:暂缓|暂停|取消|推迟)/i.test(v))
-      const ambiguous=danger.test(v)||unsupportedNegative||(ids.length>1&&verbs.length>1)||ids.length>8||ids.some(id=>id==='00'||id.length>2)||
+      const ambiguous=danger.test(v)||unsupportedNegative||(negRestart&&open&&!keep)||(ids.length>1&&verbs.length>1)||ids.length>8||ids.some(id=>id==='00'||id.length>2)||
         (ids.length>1&&!/(?:和|与|及|、|跟|以及|\band\b|&)/i.test(v))||
         (ids.length>1&&(hold&&(repair||keep||check)||repair&&open||keep&&open))||
         (/重启|重跑|\brestart\b/i.test(v)&&!negRestart)||
@@ -1364,7 +1424,7 @@ main.container #explore{padding-block:0}
       <label>${t('输入或修改虚构指令','Enter or edit fictional instructions')}<textarea rows="5" maxlength="2000" id="transcript" spellcheck="false">${e(s.text)}</textarea></label>
       <div class="row between">${btn('review',t('校对指令','Review instructions'),'primary','check')+btn('empty',t('清空输入','Clear'),'ghost')}</div>
       <div class="stack tight" id="sourceText" ${s.analyzed?'':'hidden'}><h3>${t('原文定位','Source positions')}</h3>
-      <p class="highlight preline">${highlight(s.text,v)}</p><p class="sub small">${t('点击右侧原句查看对应位置。编号按原文字符位置标出。','Use a source excerpt to locate the words. Ranges are 1-based UTF-16 offsets.')}</p></div>
+      <p class="highlight preline">${highlight(s.text,v)}</p><p class="sub small">${t('点击原句查看对应位置。编号按原文字符位置标出。','Use a source excerpt to locate the words. Ranges are 1-based UTF-16 offsets.')}</p></div>
       <p class="sub small">${t('每句写明项目号。复杂条件、代词和多重否定请人工改写。仅生成草稿，不访问麦克风、不读取剪贴板、不执行派工。','State the ID in each clause. Rewrite complex conditions, pronouns and negations. Drafts only. No microphone, clipboard reads or dispatch.')}</p>
       </div><div class="panel stack" id="review-output">${output(s)}</div></div>`
   }
@@ -1682,13 +1742,29 @@ main.container #explore{padding-block:0}
   }
   c.validate=validate
   c.state=fresh()
-  let raw=null, damaged=false,previous=null,conflict=false
+  // A stricter reviewer can invalidate an old confirmation when the underlying
+  // transcript is now ambiguous. Keep the original untouched until the user
+  // explicitly chooses to keep the text and review those decisions again.
+  function pendingReview(value){
+    const tool=c.tools.voice,voice=value?.tools?.voice
+    if(!tool||!c.exact(voice,['text','analyzed','confirmed'])||voice.analyzed!==true||
+      !c.str(voice.text,2000)||!Array.isArray(voice.confirmed)||voice.confirmed.length<1||
+      voice.confirmed.length>99||new Set(voice.confirmed).size!==voice.confirmed.length)return
+    const result=tool.parse(voice.text)
+    const mentions=new Set(result.spans.flatMap(span=>span.ids))
+    if(!result.questions.length||voice.confirmed.some(id=>!mentions.has(id)||!/^\d{2}$/.test(id)||id==='00'))return
+    return validate({...value,tools:{...value.tools,voice:{text:voice.text,analyzed:false,confirmed:[]}}})
+  }
+  let raw=null, damaged=false,previous=null,conflict=false,reviewable=null
   try {
     previous=raw=localStorage.getItem(c.key)
     if(raw!==null)c.state=validate(JSON.parse(raw))
     localStorage.setItem(c.key+'.test','1');localStorage.removeItem(c.key+'.test')
   }catch(err){
-    try{ if(raw!==null)validate(JSON.parse(raw));c.blocked=true }catch{damaged=true}
+    try{ if(raw!==null)validate(JSON.parse(raw));c.blocked=true }catch{
+      damaged=true
+      try{reviewable=pendingReview(JSON.parse(raw))}catch{}
+    }
   }
   function readLanguage(){
     const lang=requestedLanguage()
@@ -1702,8 +1778,9 @@ main.container #explore{padding-block:0}
   }
   readLanguage()
   function warnings(){
-    return damaged?t('本地记录损坏，已暂停写入。可下载原始记录，再导入有效备份。','Damaged local data. Writes paused. Save the original and restore a valid backup.'):
-      conflict?t('另一窗口更新了记录，已暂停保存。先导出当前工作，再刷新。','Another window saved changes. Export this work and reload.'):
+    return conflict?t('另一窗口更新了记录，已暂停保存。先导出当前工作，再刷新。','Another window saved changes. Export this work and reload.'):
+      damaged&&reviewable?t('旧口述的确认项需要复核。已暂停保存，你可以保留原文和其他练习。','An earlier transcript needs a fresh review. Writes paused. Keep its original text and your other practice.'):
+      damaged?t('本地记录损坏，已暂停写入。可下载原始记录，再导入有效备份。','Damaged local data. Writes paused. Save the original and restore a valid backup.'):
       c.blocked?t('浏览器无法保存。当前工作只在内存中，离开前请导出。','Storage unavailable. Export your work before leaving.'):''
   }
   function showProblem(){
@@ -1723,7 +1800,7 @@ main.container #explore{padding-block:0}
       return true
     }catch{c.blocked=true;showProblem();return false}
   }
-  c.restore=value=>{
+  c.restore=(value,resetHome=false)=>{
     // Re-read before replacing anything, including when a second tab wrote
     // between file selection and confirmation.
     const next=validate(value)
@@ -1733,8 +1810,10 @@ main.container #explore{padding-block:0}
         if(localStorage.getItem(c.key)!==previous){conflict=true;$('#modal').close();showProblem();return false}
       }catch{c.blocked=true}
     }
-    next.lang=c.state.lang
-    c.state=next;damaged=false
+    const language=c.state.lang
+    c.state=next;damaged=false;reviewable=null
+    setLanguage(language)
+    if(resetHome)home.reset()
     c.save();render()
     return true
   }
@@ -1761,9 +1840,15 @@ main.container #explore{padding-block:0}
             const next=JSON.parse(await file.text())
             if(field.files[0]!==file||!box.isConnected)return
             if(!c.exact(next?.tools,mods.map(m=>m.slug))||mods.some(m=>!c.tools[m.slug]))throw Error()
-            candidate=validate(next)
+            let reviewNeeded=false
+            try{candidate=validate(next)}catch{
+              candidate=pendingReview(next)
+              if(!candidate)throw Error()
+              reviewNeeded=true
+            }
             result.innerHTML=`<p class="notice">${t('已验证文件格式。','Format verified.')} ${e(file.name)} · ${t('电话案件','Phone cases')} ${candidate.tools.phone.jobs.length} · ${t('已确认指令','Reviewed instructions')} ${candidate.tools.voice.confirmed.length}</p>
               <p class="warning">${t('替换将覆盖当前练习。请先备份你想保留的内容。','Your current practice will be replaced. Back up anything you want to keep first.')}</p>`
+            if(reviewNeeded)result.insertAdjacentHTML('beforeend',reviewNotice())
             accept.disabled=false
           }catch{
             if(field.files[0]!==file)return
@@ -1772,7 +1857,37 @@ main.container #explore{padding-block:0}
           }
         }
         act(box,{backup:c.backup,raw:()=>c.download('Tian-recovery-original.txt',raw),acceptBackup:()=>{
-          if(candidate&&c.restore(candidate))flash(c.blocked?t('已载入本页，但无法持久保存。','Loaded in memory only.'):t('已恢复五款工具的练习。','Practice restored for all five tools.'))
+          if(candidate&&c.restore(candidate,true))flash(c.blocked?t('已载入本页，但无法持久保存。','Loaded in memory only.'):t('已恢复五款工具的练习。','Practice restored for all five tools.'))
+        }})
+      })
+  }
+  const reviewNotice=()=>`<p class="warning">${t('这段旧口述现在有歧义。将保留原文及其他工具的进度，撤销这段口述的勾选。请重新校对后再导出。','Earlier transcript decisions are now ambiguous. Restoring keeps the text and other tools, clearing only its selections. Review the instructions again before exporting.')}</p>`
+  function clearAll(){
+    if(conflict||damaged){$('#save-alert').scrollIntoView({block:'center'});return}
+    c.dialog(t('清除本地练习？','Clear local practice?'),`
+      <p>${t('将重置五款工具和首页练习。看房笔记、寻宝和主题设置保留。','Reset all five practice tools and the opening exercises. Showing Notes, hunts and appearance stay unchanged.')}</p>
+      <div class="row reset-actions">${btn('backup',t('下载备份','Download backup'),'','download')+btn('resetDemo',t('确定重置','Confirm reset'),'primary','reset')}</div>`,box=>act(box,{backup:c.backup,resetDemo:()=>{
+        if(c.restore(fresh(),true))flash(t('已重置练习。','Practice reset.'))
+      }}))
+  }
+  const original=()=>c.download('Tian-recovery-original.txt',raw)
+  function repairData(keepText){
+    if(conflict||!damaged){showProblem();return}
+    c.dialog(t('处理旧记录','Recover local practice'),`
+      <div class="stack">
+        ${keepText?reviewNotice():`<p class="warning">${t('本机不可读取的记录将被当前页面的练习覆盖。若要从备份恢复，请取消并选择导入。','This page’s practice will replace unreadable data. To restore from a backup instead, cancel and choose Restore backup.')}</p>`}
+        <p>${t('继续前，请下载原件和需要保留的临时练习。','Download the original file and any temporary work you need before continuing.')}</p>
+        <div class="row">${btn('raw',t('下载原件','Download original'),'','download')+btn('backup',t('下载当前练习','Download current work'),'','download')}</div>
+        <label><input type="checkbox" id="accept-loss">${t('我已保留所需内容，同意替换本机记录。','I have saved what I need and agree to replace this device’s record.')}</label>
+        ${btn('replace',keepText?t('保留原文并重新校对','Keep the transcript for review'):t('确认替换','Confirm replacement'),'primary','','disabled')}
+      </div>`,box=>{
+        const accept=$('#accept-loss',box),replace=$('[data-action="replace"]',box)
+        accept.onchange=()=>replace.disabled=!accept.checked
+        act(box,{raw:original,backup:c.backup,replace:()=>{
+          if(!accept.checked||!damaged)return
+          if(!c.restore(keepText?reviewable:c.state,keepText))return
+          if(keepText)location.hash='#/tools/voice'
+          if(!c.blocked)flash(t('本机记录已更新。','Local practice updated.'))
         }})
       })
   }
@@ -1809,7 +1924,7 @@ main.container #explore{padding-block:0}
     }
   }
   prefersDark.addEventListener('change',color)
-  window.addEventListener('storage',ev=>{if(ev.key===themeKey){theme=ev.newValue||'';color()}})
+  window.addEventListener('storage',ev=>{if(ev.key===themeKey||ev.key===null){theme=ev.newValue||'';color()}})
   const brand=()=>`<a class="brand" href="#/">${c.logo}<span>Tian AI Lab</span></a>`
   const moreLinks=()=>home.extras().map(x=>link(x.href,x.name+i('diagonal',14),'ghost')).join('')+
     link('#/about',t('数据与备份','Data and backup'),'ghost')
@@ -1828,7 +1943,7 @@ main.container #explore{padding-block:0}
         ${btn('lang',t('EN','中文'),'language','globe','id="language" lang="'+t('en','zh-Hans')+'" aria-label="'+t('EN · English','中文')+'"')}
       </div></div></header>
     <div class="container warning row" id="save-alert" role="alert" ${warnings()?'':'hidden'}><span>${e(warnings())}</span>
-    ${damaged?btn('raw',t('保留损坏原件','Save damaged file'))+btn('clearBroken',t('留存后重新开始','Save and restart')):''}
+    ${damaged?btn('raw',t('下载原件','Download original'))+(reviewable?btn('reviewOld',t('复核旧口述','Review earlier text')):'')+btn('clearBroken',t('用当前练习替换','Use current work')):''}
     ${btn('backup',t('导出当前工作','Export current work'))+btn('import',t('导入备份','Restore backup'),'','',conflict?'hidden':'')+btn('reload',t('载入另一窗口的记录','Load changes from the other tab'),'','',conflict?'':'hidden')}</div>`
   function fallback(msg) {
     return `<section class="panel stack"><h1>${msg}</h1><p>${t('可以返回首页打开其他工具。遇到文件损坏时，请从已校验的压缩包恢复。','Return home to try another tool. Restore a verified copy if a file is damaged.')}</p>${link('#/',t('返回首页','Back home'),'primary','back')}</section>`
@@ -1930,8 +2045,8 @@ main.container #explore{padding-block:0}
     reload:()=>c.dialog(t('载入最新记录？','Load latest practice?'),`
       <p>${t('未保存的更改会丢失，请先下载当前工作。','Unsaved changes will be lost. Download current work first.')}</p>
       <div class="row reset-actions">${btn('backup',t('下载备份','Download backup'),'','download')+btn('confirm',t('重新载入','Reload'),'primary','reset')}</div>`,box=>act(box,{backup:c.backup,confirm:()=>location.reload()})),
-    raw:()=>c.download('Tian-recovery-original.txt',raw),
-    clearBroken:()=>{c.download('Tian-recovery-original.txt',raw);damaged=false;c.save();render()}
+    raw:original,clean:clearAll,
+    clearBroken:()=>repairData(false),reviewOld:()=>repairData(true)
   })
   document.addEventListener('click',ev=>{
     const anchor=ev.target.closest('a')
