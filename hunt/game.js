@@ -42,6 +42,23 @@ const vault='lq.hunt.v1',voteBox='lq.notes.v1';
 function readLocal(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function saveLocal(key,value){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
 let votes=readLocal(voteBox)||{},oldGame=readLocal(vault),savedOK=true;
+// Older saved games and shared tabs can outlive a release. Check the state
+// before offering resume, and leave unrecognized records alone until play.
+function validGame(g){
+ const p=g?.plan,coord=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&Math.abs(v[0])<=85&&Math.abs(v[1])<=180;
+ return p?.v===1&&Number.isSafeInteger(p.seed)&&Number.isInteger(p.minutes)&&p.minutes>=10&&p.minutes<=90&&
+  Array.isArray(p.cards)&&p.cards.length>=3&&p.cards.length<=10&&
+  Array.isArray(p.chapters)&&p.chapters.length>=1&&p.chapters.length<=5&&p.chapters.every(c=>c&&biomes.includes(c.b)&&Number.isInteger(c.minutes))&&
+  Array.isArray(p.areas)&&p.areas.length===p.chapters.length&&p.areas.every(a=>Array.isArray(a?.poly)&&a.poly.length>=3&&a.poly.length<=130&&a.poly.every(coord))&&
+  p.cards.every(c=>c&&Object.hasOwn(book,c.k)&&[0,1,2].includes(c.d)&&[-1,0,1,2].includes(c.bonus)&&
+   Number.isInteger(c.a)&&!!p.chapters[c.a]&&[0,1,2,3].includes(c.stamp)&&(!c.f||(coord(c.f.p)&&typeof c.f.e==='string')))&&
+  Number.isInteger(g.idx)&&g.idx>=0&&(['lock','finish'].includes(g.phase)?g.idx===p.cards.length:
+   ['intro','play','break'].includes(g.phase)&&g.idx<p.cards.length)&&
+  Array.isArray(g.log)&&Array.isArray(g.wrong)&&Array.isArray(g.combo)&&g.combo.every(n=>[0,1,2,3].includes(n))
+}
+const brokenGame=oldGame!==null&&!validGame(oldGame);
+if(brokenGame)oldGame=null;
+if(typeof votes!=='object'||Array.isArray(votes))votes={};
 function voteKey(c){return c.k+(c.f?'@'+c.f.p.map(n=>n.toFixed(4)).join(','):'')}
 function rate(c,v){votes[voteKey(c)]=v;let a=Object.entries(votes);if(a.length>200)votes=Object.fromEntries(a.slice(-200));return saveLocal(voteBox,votes)}
 function countCards(){return Math.max(3,zones.length,Math.min(10,Math.round(C.minutes/(C.rest?8:6))+1))}
@@ -113,7 +130,7 @@ function switchTask(reason){
  g.done=false;g.hint=false;g.bonus=false;g.wrong=[];g.rating='';renderGame()
 }
 const stamps=['leaf','star','anchor','key'],stampNames=[['树叶','Leaf'],['星星','Star'],['船锚','Anchor'],['钥匙','Key']];
-function stamp(i){return '<span class="stamp yes" aria-label="'+tx(stampNames[i])+'">'+ico(stamps[i])+'</span>'}
+function stamp(i){return '<span class="stamp yes" role="img" aria-label="'+tx(stampNames[i])+'">'+ico(stamps[i])+'</span>'}
 function summary(p,full=true){
  let html='',counter=0;
  for(let [a,ch] of p.chapters.entries()){
@@ -177,7 +194,7 @@ function lockScreen(g){
 }
 function renderGame(){
  const g=game,p=g.plan;
- if(!g.shared){oldGame=g;savedOK=saveLocal(vault,g)}else{try{sessionStorage.setItem('loop.link',JSON.stringify([location.hash,g]))}catch{}}
+ if(!g.shared){oldGame=g;savedOK=saveLocal(vault,g)}else{try{sessionStorage.setItem('loop.link',JSON.stringify([location.hash,g]));savedOK=true}catch{savedOK=false}}
  $('shell').hidden=true;$('play').hidden=false;$('toast').hidden=true;
  let h='<div class="game"><div class="topline">'+btn('home',ico('map')+t('地图','Map'))+'<strong>'+ (g.phase==='play'?(g.idx+1)+' / '+p.cards.length:t('圈圈寻宝','LoopQuest'))+'</strong>'+btn('lang',en?'中文':'EN')+'</div><div class="stage">';
  if(g.phase==='intro')h+=intro(p);
@@ -189,6 +206,11 @@ function renderGame(){
  }else{
  h+='<div class="center"><div class="scene">'+fox+'</div><div class="kicker">'+ico('star')+t('宝箱打开了','Treasure unlocked')+'</div><h1>'+t('你是寻宝达人！','Master explorer!')+'</h1><p>'+safe(gameTitle(p))+' · '+gameCount(p.cards.length)+'</p><div class="stamps">'+p.cards.map(c=>stamp(c.stamp)).join('')+'</div><p class="tip">'+t('最后的小礼物，轮流说出今天最想带回家的一个发现。','One last gift. Take turns sharing the discovery you want to remember.')+'</p></div>'+btn('again',t('再玩一次','Play again'),'prime stretch')+'<div class="actions">'+btn('home',t('另画一圈','New loop'))+btn('share',ico('share')+t('分享这一局','Share hunt'))+'</div>'
  }
- h+='</div><div class="safe">'+ico('heart')+(!savedOK&&!g.shared?t('浏览器未允许存档，请保持页面打开。','Saving unavailable. Keep this page open.'):t('停下再看屏幕，跟大人一起走。','Stop to read. Stay with your adult.'))+'</div></div>';
- $('play').innerHTML=h;window.scrollTo(0,0)
+ h+='</div><div class="safe">'+ico('heart')+(!savedOK?t('浏览器未允许存档，请保持页面打开。','Saving unavailable. Keep this page open.'):t('停下再看屏幕，跟大人一起走。','Stop to read. Stay with your adult.'))+'</div></div>';
+ const oldAction=document.activeElement?.dataset.act;
+ $('play').innerHTML=h;
+ const current=$('play').querySelector('h1');current.tabIndex=-1;
+ const target=['lang','hint','like','hard','swap','pass'].includes(oldAction)?$('play').querySelector('[data-act="'+oldAction+'"]'):null;
+ (target||current).focus({preventScroll:true});
+ if(!target)window.scrollTo(0,0)
 }

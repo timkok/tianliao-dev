@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f3e8">
+<meta name="theme-color" content="#f7f3e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c212c" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Port Scout • A quiet, illustrated scavenger hunt for Charleston and Savannah. Play on the road or from your seat.">
@@ -79,6 +80,7 @@ header{margin:0 0 18px;gap:7px}
 .bubble:empty{display:none}
 .foot{margin:16px 2px;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:6px}
 .foot span{display:flex;align-items:center;gap:6px}
+.foot a{color:var(--jade);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
 .foot button{color:inherit;font-size:14px;padding:6px 3px}
 .choices{display:grid;gap:10px;margin-top:18px}
 .confirm{display:flex;align-items:center;gap:13px;padding:14px 15px;margin-top:17px;border-radius:16px;background:#e0f1e9;color:#155845;overflow-wrap:anywhere}
@@ -131,6 +133,20 @@ header{margin:0 0 18px;gap:7px}
 @media(max-width:370px){.wrap{width:calc(100% - 16px)}.main,.sheet{padding:14px}.day,.book{font-size:10.5px}.brand{font-size:20px}.brand svg{width:28px}.break,.lang{padding:7px 9px}.tag .place{font-size:13px}.task{font-size:17px}.mode button{font-size:13px}.tools button{padding:8px}.bar,.days{gap:3px}}
 @media(max-width:385px){.longname{display:none}.shortname{display:inline}}
 @media(max-height:740px) and (max-width:759px){.left .panorama{max-height:119px;background:#94d4df}.main{padding-top:13px}.mode{margin:10px 0}.task{margin:10px 0 13px}.option{min-height:48px}.tools{margin-top:9px}}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#f2f8fc;--jade:#88e6c6;--paper:#132f3c;--cream:#0c212c;--rust:#ffb196;--edge:#416272;--muted:#bdd4dc}
+ .break,.day[aria-current],.tag{background:#234a61}
+ .gold,.day b,.day b svg,.day[aria-current] b svg,.book,.primary,.mode button[aria-pressed=true]{color:#10384b}
+ .day,.mode,.mode button:not([aria-pressed=true]),.stoplist button,.tools button:first-child,.option .key,.rail,.stamphead .print{background:#1c4051;color:var(--ink)}
+ .stoplist button[aria-current]{background:#14534e}
+ .option{background:#122d39;border-color:#6f94a2;box-shadow:0 2px #0b2633}
+ .option:hover{background:#16493f}
+ .option .end{color:var(--jade)}
+ .bubble{background:#513d20;color:#fff2cc}
+ #offline.ready{color:var(--jade)}
+ button:focus-visible,a:focus-visible{outline-color:#ffce63}
+}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -288,7 +304,8 @@ const mark='<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">'
 const key='scout.ports.v1',root=document.getElementById('app'),find=id=>stops.find(s=>s.id===id);
 let mem={},persist=true,offline=false;
 try{mem=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){persist=false}
-let zh=mem.zh===true,s=find(location.hash.slice(1))||find(mem.id)||stops[0],wins={},fav='',view='play',stage='task',paused=false,picture=false,help=false,miss=false,turn=0;
+const preferred=new URLSearchParams(location.search).get('lang');
+let zh=preferred==='zh'||(preferred!=='en'&&mem.zh===true),s=find(location.hash.slice(1))||find(mem.id)||stops[0],wins={},fav='',view='play',stage='task',paused=false,picture=false,help=false,miss=false,turn=0;
 for(const q of stops){
  const r=mem.wins?.[q.id];
  if(r&&Number.isInteger(r.choice)&&q.opts[r.choice])wins[q.id]={choice:r.choice,pic:r.pic===true,bonus:r.bonus===true};
@@ -307,7 +324,7 @@ const b=(id,txt,cls='ghost',attr='')=>'<button type="button" data-act="'+id+'" c
 const name=g=>groups[g][zh?1:0];
 const got=g=>seg(g).some(q=>wins[q.id]);
 function header(){
- const days=groups.map((x,i)=>b('day:'+i,icon(x[2],22)+tabName(i)+(got(i)?'<b>'+icon('check',13)+'</b>':''),'day','aria-label="'+name(i)+(got(i)?t(', stamped|，已集章'):'')+'" '+(s.g===i&&view!=='book'?'aria-current="step"':''))).join('');
+ const days=groups.map((x,i)=>b('day:'+i,icon(x[2],22)+tabName(i)+(got(i)?'<b>'+icon('check',13)+'</b>':''),'day','aria-label="'+t(mini[i])+' · '+name(i)+(i===3?t(' · Rail|'):'')+(got(i)?t(', stamped|，已集章'):'')+'" '+(s.g===i&&view!=='book'?'aria-current="step"':''))).join('');
  return '<header><div class="brand">'+mark+'<div>Port Scout<small>Charleston + Savannah</small></div></div>'+b('lang',zh?'EN':'中文','lang ghost','lang="'+(zh?'en':'zh')+'"')+b('break',icon('pause',16)+t('Break|休息'),'break')+'</header><nav class="bar" aria-label="'+t('Choose a chapter|选择篇章')+'"><div class="days">'+days+'</div>'+b('book',icon('book',21)+t('Stamps|印章'),'book')+'</nav>'
 }
 function list(g){
@@ -380,7 +397,7 @@ function quiet(){
 function render(focus=''){
  document.documentElement.lang=zh?'zh-CN':'en';
  root.innerHTML=paused?quiet():header()+'<main>'+(view==='menu'?menu():view==='book'?book():view==='yard'?yard():play())+'</main>'+
- '<footer class="foot"><span>'+icon('quiet',17)+t('No sound or timer. Play with an adult while stopped.|没有声音和倒计时。和大人一起，停稳再玩。')+'</span><span id="offline" class="'+(offline?'ready':'')+'">'+icon('check',15)+t('Offline ready|已可离线')+'</span>'+b('download',icon('save',15)+t('Save offline copy|下载离线版'),'')+'</footer>'+
+ '<footer class="foot">'+(location.protocol==='file:'?'':'<a href="../../?lang='+(zh?'zh':'en')+'#/tools">'+t('Tian AI Lab tools|Tian AI Lab 工具箱')+'</a>')+'<span>'+icon('quiet',17)+t('No sound or timer. Play with an adult while stopped.|没有声音和倒计时。和大人一起，停稳再玩。')+'</span><span id="offline" class="'+(offline?'ready':'')+'">'+icon('check',15)+t('Offline ready|已可离线')+'</span>'+b('download',icon('save',15)+t('Save offline copy|下载离线版'),'')+'</footer>'+
  (!persist?'<p class="fine">'+t('Stamps last until you close or reload this page.|当前印章只保留到关闭或刷新页面。')+'</p>':'');
  const node=focus?root.querySelector('[data-act="'+focus+'"]'):root.querySelector('h1');
  if(node)node.focus({preventScroll:true});
@@ -416,7 +433,14 @@ root.addEventListener('click',e=>{
  const btn=e.target.closest('button[data-act]');if(!btn)return;
  const [cmd,arg]=btn.dataset.act.split(':');
  switch(cmd){
-  case 'lang': zh=!zh;save();render('lang');return;
+  case 'lang':{
+   zh=!zh;
+   if(location.protocol!=='file:'){
+    const url=new URL(location.href);url.searchParams.set('lang',zh?'zh':'en');
+    history.replaceState(null,'',url)
+   }
+   save();render('lang');return
+  }
   case 'break': paused=true;break;
   case 'resume':paused=false;break;
   case 'rest':paused=false;view='book';break;
@@ -426,9 +450,10 @@ root.addEventListener('click',e=>{
   case 'car':
    if(train.length<4&&['2','4','7','9'].includes(arg)&&!train.includes(arg))train.push(arg);
    if(train.join('')==='9724'){yardWon=true;save()}
-   render('car:'+arg);return;
+   const next=['2','4','7','9'].find(n=>!train.includes(n));
+   render(next?'car:'+next:'undo');return;
   case 'clear':train=[];break;
-  case 'undo':train.pop();render('undo');return;
+  case 'undo':train.pop();render(train.length?'undo':'clear');return;
   case 'fav':if(wins[arg]&&find(arg)){fav=arg;save()}break;
   case 'day':{
    const g=Number(arg);
@@ -453,7 +478,10 @@ root.addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>{const next=find(location.hash.slice(1));if(next)openStop(next)});
 save();render();
 
-if(location.protocol==='https:'&&/^\/hunt\/ports\/(index\.html)?$/.test(location.pathname)&&'serviceWorker' in navigator){
+// The worker can control only this game directory, also under a site prefix.
+// A downloaded file stays self-contained and never registers a worker.
+if(window.isSecureContext && ['https:','http:'].includes(location.protocol) &&
+   /\/hunt\/ports\/(?:index\.html)?$/.test(location.pathname) && 'serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(async reg=>{
   await navigator.serviceWorker.ready;
   if(reg.scope!==new URL('./',location.href).href||!reg.active)return;
